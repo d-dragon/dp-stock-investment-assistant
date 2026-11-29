@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "eodDate": "2026-11-27",
+  "market": {
+    "vnindex": {
+      "priorClose": 1653.90,
+      "change": 24.22,
+      "changePct": 1.49,
+      "date": "2026-11-27",
+      "volumeShares": 585794350,
+      "valueVndBn": 11269,
+      "source": "src-stockbiz"
+    },
+    "hnx": {
+      "price": 228.11,
+      "change": 1.54,
+      "changePct": 0.68,
+      "source": "src-stockbiz"
+    },
+    "foreignNetHoSE": 560,
+    "proprietaryNetHoSE": -50,
+    "note": "Foreign ~560-611 HoSE; proprietary ~-36 to -66; liquidity ~11.3 tn"
+  },
+  "news_events": [
+    "VN-Index +24.22 to 1653.90 on 27/11 after -58pt dump prior, oil/gas/BDS lead",
+    "Foreign net buy ~560-611 bn HoSE, FPT +182, MBB +80, GMD -149",
+    "US Friday early close: S&P +1.60% 7297.49, Nasdaq Comp +2.31%, Dow +1.18%",
+    "Nikkei +2.11% 58711, HSI +2.11% 22695",
+    "DXY ~104, WTI ~83.1, Gold ~3668, BTC ~59190"
+  ],
+  "sentiment": {
+    "fireant": "thin weekend",
+    "f247": "thin",
+    "newf319": "thin community"
+  },
+  "gaps": [
+    "No official HOSE close for 29/11 (weekend)",
+    "Proprietary PDF not locked exact",
+    "Community sentiment thin",
+    "No new SBV page"
+  ]
+}
