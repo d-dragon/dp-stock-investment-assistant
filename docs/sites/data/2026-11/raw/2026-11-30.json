@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T08:35:00+07:00",
+  "market": {
+    "vnindex_prior": {"date": "2026-11-27", "price": 1653.90, "change": 24.22, "changePct": 1.49, "source": "src-stockbiz"},
+    "hnx_prior": {"price": 228.11, "changePct": 0.68, "source": "src-stockbiz"},
+    "foreign_hose": {"netVndBn": 562, "range": "560-611", "leader": "FPT ~182", "source": "src-stockbiz / src-vneconomy"},
+    "proprietary": {"netVndBn": -50, "range": "-36 to -66", "source": "src-vietnambiz / nmquan"},
+    "liquidity": {"valueVndBn": 11269, "volumeShares": 585794350, "source": "src-stockbiz"},
+    "us": {"spx": 7297.49, "spxPct": 1.60, "ndx": 24129.50, "ndxPct": 2.31, "dji": 50774.94, "djiPct": 1.18, "source": "src-barrons"},
+    "asia": {"nky": 58711.11, "nkyPct": 2.11, "hsi": 22694.77, "hsiPct": 2.11, "source": "src-bloomberg"},
+    "fx_commod": {"dxy": 104.04, "wti": 83.10, "xau": 3668, "btc": 59900, "usdvnd": 25450}
+  },
+  "news_events": [
+    "VN-Index recovery +1.49% on 27/11 after -3.42% prior",
+    "Foreign net buy after 7 sell sessions",
+    "US best week since Apr 2025 on AI/chip rebound",
+    "Asia tech rebound Nikkei/HSI +2.11%",
+    "Tariff negotiation US-VN positive tone from PM",
+    "Balance zone talk 1600-1670 for new week"
+  ],
+  "sentiment": {
+    "fireant": "Articles on balance zone 1600-1670, policy support",
+    "f247": "Thin over weekend, prior focus on vol dump",
+    "newf319": "Thin, no major prints",
+    "overall": "Community thin; color only, not prints"
+  },
+  "gaps": [
+    "No official HOSE close for 30/11 (preopen)",
+    "Proprietary range not single locked print",
+    "Some foreign prints 560 vs 611",
+    "DXY sources slight variance ~104.01-104.10",
+    "No fresh SBV/NSO prints for weekend",
+    "Community sentiment thin"
+  ]
+}
