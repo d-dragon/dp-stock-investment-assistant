@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T08:37:00+07:00",
+  "market": {
+    "vnPriorClose": 1652.64,
+    "vnChangePct": -0.08,
+    "foreignNetHoSEBn": -630,
+    "proprietaryNetBn": -138,
+    "liquidityVndBn": 10772,
+    "usSpx": 7344.73,
+    "usSpxPct": 0.65,
+    "nky": 60070.75,
+    "hsi": 22902.43,
+    "dxy": 104.42,
+    "btc": 59500
+  },
+  "news_events": [
+    "VN-Index closed nearly flat at 1,652.64 on 30/11 amid VIC pressure but bank/tech support",
+    "Foreign net sold ~630bn HoSE, concentrated on FUEVFVND and VIC",
+    "US markets rose on 30/11: S&P +0.65%, Nasdaq Comp +1.45%",
+    "Asia closed mixed-positive on 30/11: Nikkei ~60k, HSI +0.92%"
+  ],
+  "sentiment": {
+    "community": "thin",
+    "notes": "FireAnt/F247/newf319 discussion limited preopen"
+  },
+  "gaps": [
+    "Proprietary prints disagree across sources (-138 vs +287)",
+    "No official SBV page for 1/12",
+    "Community sentiment thin"
+  ]
+}
