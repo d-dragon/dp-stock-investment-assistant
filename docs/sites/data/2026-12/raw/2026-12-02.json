@@ -1,0 +1,67 @@
+{
+  "market": {
+    "vnindex_prior": {
+      "close": 1676.07,
+      "change": 23.43,
+      "changePct": 1.42,
+      "volume": 606429442,
+      "value_ty": 12753.39,
+      "source": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "close": 227.31,
+      "changePct": 0.45,
+      "source": "src-stockbiz"
+    },
+    "foreign_hose": {
+      "net_ty": -247,
+      "note": "HoSE ~247 tỷ bán ròng; TCB/MBB mua ròng, FUEVFVND bán mạnh",
+      "source": "src-stockbiz"
+    },
+    "proprietary_hose": {
+      "net_ty": -446.3,
+      "source": "src-vneconomy"
+    },
+    "us": {
+      "spx": 7404.2,
+      "spx_pct": 0.81,
+      "ndx": 24800.05,
+      "ndx_pct": 1.31,
+      "dji": 50935.33,
+      "dji_pct": 0.22,
+      "source": "src-bloomberg"
+    },
+    "asia": {
+      "nky": 60355.85,
+      "nky_pct": 0.47,
+      "hsi": 22800.89,
+      "hsi_pct": -0.44,
+      "source": "src-bloomberg"
+    },
+    "fx_commod": {
+      "dxy": 104.73,
+      "wti": 86.2,
+      "xau": 3612,
+      "btc": 59600,
+      "source": "src-barrons"
+    }
+  },
+  "news_events": [
+    "VN-Index +1.42% lên 1.676,07 phiên 1/12, ngân hàng và VIC dẫn dắt",
+    "Khối ngoại bán ròng ~247 tỷ HoSE",
+    "Tự doanh bán ròng 446 tỷ HoSE",
+    "US tech rebound, S&P +0.81% Nasdaq +1.31%",
+    "Dầu WTI tăng mạnh ~4.5% do tin Hormuz"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin",
+    "note": "Cộng đồng mỏng, tone tích cực nhẹ sau phiên tăng"
+  },
+  "gaps": [
+    "proprietary prints vary slightly by outlet",
+    "exact foreign HoSE vs 3 sàn differ by tens of tỷ",
+    "no official SBV page for 2/12 yet"
+  ]
+}
