@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-02T08:35:00+07:00",
+  "updatedAt": "2026-12-03T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-03",
+      "date": "2026-12-03",
+      "title": "Nhật ký 03/12 — Prior 1.669,74 điều chỉnh, ngoại bán ~1.510 tỷ, US mixed, mở cửa thứ Năm",
+      "status": "preopen",
+      "weekId": "2026-W49",
+      "weekPath": "2026-12/week-49.json",
+      "dayPath": "2026-12/d/2026-12-03.json",
+      "newsPath": "2026-12/n/2026-12-03.json",
+      "analysisPath": "2026-12/a/2026-12-03.md",
+      "path": "index.html#/2026-12-03"
+    },
     {
       "id": "daily-brief-2026-12-02",
       "date": "2026-12-02",
