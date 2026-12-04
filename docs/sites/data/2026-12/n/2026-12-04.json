@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-04",
+  "items": [
+    {
+      "id": "n-2026-12-04-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index mất 20 điểm xuống 1.649,74 phiên 3/12",
+      "url": "https://stockbiz.vn/tin-tuc/vn-index-lui-20-diem-co-phieu-cong-nghe-di-nguoc-dong/43020237",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-03T16:00:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Bất động sản và ngân hàng kéo giảm mạnh, công nghệ FPT đi ngược.",
+      "whyImpact": "Print chính xác định bias phiên tiếp theo."
+    },
+    {
+      "id": "n-2026-12-04-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại bán ròng ~975 tỷ HoSE, VIC VHM chủ đạo",
+      "url": "https://stockbiz.vn/tin-tuc/khoi-ngoai-xa-rong-hon-970-ty-dong-vn-index-mat-20-diem-vi-dong-tien-hut-hoi/43021586",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-03T17:46:00+07:00",
+      "tickers": [
+        "VIC",
+        "VHM"
+      ],
+      "excerpt": "Bán ròng mạnh tập trung bất động sản lớn.",
+      "whyImpact": "Dòng ngoại quyết định thanh khoản và tâm lý."
+    },
+    {
+      "id": "n-2026-12-04-003",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 3,
+      "kind": "news",
+      "board": "global",
+      "title": "US mixed: S&P +0,06% Nasdaq +0,34% Dow -0,20%",
+      "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-03T22:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Overnight US mixed, tech hỗ trợ nhẹ.",
+      "whyImpact": "Truyền dẫn risk appetite sang VN."
+    },
+    {
+      "id": "n-2026-12-04-004",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 4,
+      "kind": "news",
+      "board": "asia",
+      "title": "Nikkei +1,61% HSI -0,56%",
+      "url": "https://news.rthk.hk/rthk/en/component/k2/1880197-20261203.htm",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-03T15:30:00+07:00",
+      "tickers": [],
+      "excerpt": "Japan mạnh, Hong Kong yếu.",
+      "whyImpact": "Regional sentiment."
+    },
+    {
+      "id": "n-2026-12-04-005",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 5,
+      "kind": "macro",
+      "board": "global",
+      "title": "Vàng +2,6% BTC lao ~11% DXY ~105",
+      "url": "https://www.barrons.com/market-data",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-03T20:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Haven gold, crypto fear, dollar mạnh.",
+      "whyImpact": "FX và risk assets."
+    },
+    {
+      "id": "n-2026-12-04-006",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 6,
+      "kind": "community",
+      "board": "vn",
+      "title": "Cộng đồng thin trên FireAnt F247 newF319",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-04T07:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only, không phải print.",
+      "whyImpact": "Tone không quyết định tape."
+    },
+    {
+      "id": "n-2026-12-04-007",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 7,
+      "kind": "news",
+      "board": "vn",
+      "title": "Tự doanh bán ròng nhẹ ~60 tỷ HOSE",
+      "url": "https://vietnambiz.vn/",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-03T19:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Proprietary net sell nhẹ.",
+      "whyImpact": "Ba nhóm nhà đầu tư."
+    },
+    {
+      "id": "n-2026-12-04-008",
+      "impact": "low",
+      "impactScore": 35,
+      "rank": 8,
+      "kind": "macro",
+      "board": "vn",
+      "title": "USD/VND ổn định ~25.450",
+      "url": "https://www.sbv.gov.vn/",
+      "sourceId": "src-nhnn",
+      "publishedAt": "2026-12-04T08:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Tỷ giá trung tâm ổn.",
+      "whyImpact": "Macro nền."
+    }
+  ]
+}
