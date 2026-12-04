@@ -1,0 +1,65 @@
+{
+  "market": {
+    "vnindex_prior": {
+      "price": 1649.74,
+      "change": -20.0,
+      "changePct": -1.2,
+      "value_ty": 12875,
+      "source": "src-stockbiz multiple"
+    },
+    "hnx_prior": {
+      "price": 224.84,
+      "changePct": -0.23,
+      "source": "src-stockbiz"
+    },
+    "foreign_hose_ty": -975,
+    "note": "HoSE ~974-976, VIC 404 VHM 385",
+    "source": "src-stockbiz src-vneconomy",
+    "proprietary_hose_ty": -60,
+    "note2": "approx -59 to -69",
+    "source2": "src-vietnambiz",
+    "us": {
+      "spx": 7405.98,
+      "changePct": 0.06,
+      "dji": 51156.87,
+      "changePct_dji": -0.2,
+      "ndx": 24773.02,
+      "changePct_ndx": 0.34
+    },
+    "asia": {
+      "nky": 61609.9,
+      "changePct": 1.61,
+      "hsi": 22536.62,
+      "changePct_hsi": -0.56
+    },
+    "commodities": {
+      "wti": 84.2,
+      "changePct": -3.0,
+      "xau": 3756,
+      "changePct_xau": 2.6,
+      "dxy": 105.05,
+      "changePct_dxy": 0.2
+    },
+    "btc": 52500,
+    "changePct_btc": -11.0
+  },
+  "news_events": [
+    "VN-Index -20 pts to 1649.74, real estate banks drag, tech FPT up",
+    "Foreign net sell ~975 ty HoSE, VIC/VHM dominant",
+    "US mixed SPX flat Nasdaq +0.34% Dow -0.2%",
+    "Nikkei +1.61% HSI -0.56%",
+    "Gold +2.6% BTC sharp drop on quantum/AI crypto fears",
+    "DXY ~105"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin",
+    "note": "Community color only"
+  },
+  "gaps": [
+    "proprietary detail varies",
+    "exact volume shares",
+    "SBV page not fetched"
+  ]
+}
