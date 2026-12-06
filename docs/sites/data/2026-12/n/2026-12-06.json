@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-06",
+  "items": [
+    {
+      "id": "n-2026-12-06-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index +9,81 điểm lên 1.659,55 phiên 4/12, hồi phục nhờ cầu chiều",
+      "url": "https://stockbiz.vn/tin-tuc/vn-index-tang-gan-10-diem/43040265",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-04T20:06:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Đóng cửa 1.659,55, +0,59%. Ngân hàng, bán lẻ, công nghệ dẫn dắt.",
+      "whyImpact": "Print chính locked multiple sources, nền cho pre-open Chủ Nhật."
+    },
+    {
+      "id": "n-2026-12-06-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại mua ròng ~165 tỷ HoSE, FPT dẫn đầu ~169 tỷ",
+      "url": "https://cafef.vn/khoi-ngoai-dao-chieu-mua-rong-phien-vn-index-tang-diem-rot-hon-tram-ty-gom-mot-co-phieu-hot-188261204152253111.chn",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-04T15:22:00+07:00",
+      "tickers": [
+        "FPT",
+        "TCB",
+        "MBB"
+      ],
+      "excerpt": "Đảo chiều sau chuỗi bán, tập trung FPT TCB MBB.",
+      "whyImpact": "Dòng ngoại positive sau bán ròng dài."
+    },
+    {
+      "id": "n-2026-12-06-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "news",
+      "board": "global",
+      "title": "US SPX -1,47% Nasdaq -2,37% Friday, AI/NVDA filing delay",
+      "url": "https://www.moneycontrol.com/news/business/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries-14096556.html",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-05T16:15:00+07:00",
+      "tickers": [
+        "SPX",
+        "NDX"
+      ],
+      "excerpt": "Risk-off overnight, Nasdaq deeper on tech.",
+      "whyImpact": "Gap risk cho phiên mở cửa thứ Hai."
+    },
+    {
+      "id": "n-2026-12-06-004",
+      "impact": "high",
+      "impactScore": 80,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei -2,70% HSI -1,17% phiên Asia risk-off",
+      "url": "https://www.bloomberg.com/asia",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-05T16:00:00+07:00",
+      "tickers": [
+        "NKY",
+        "HSI"
+      ],
+      "excerpt": "Asia weak, HSI fourth down day.",
+      "whyImpact": "Truyền tải sang VN open."
+    },
+    {
+      "id": "n-2026-12-06-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "macro",
+      "board": "vn",
+      "title": "NHNN hoán đổi 2 tỷ USD, bơm ~49.000 tỷ VND ngày 4/12",
+      "url": "https://stockbiz.vn/tin-tuc/nong-ngan-hang-nha-nuoc-hoan-doi-thanh-cong-2-ty-usd-bom-gan-50000-ty-dong-ra-thi-truong-trong-ngay-412/43031926",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-04T12:52:00+07:00",
+      "tickers": [],
+      "excerpt": "FX swap 180 ngày, cung ứng thanh khoản.",
+      "whyImpact": "Hỗ trợ hệ thống ngân hàng."
+    },
+    {
+      "id": "n-2026-12-06-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "news",
+      "board": "global",
+      "title": "DXY ~104,9, WTI ~83,1, vàng ~3.783",
+      "url": "https://www.barrons.com/market-data",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-05T20:00:00+07:00",
+      "tickers": [
+        "DXY",
+        "WTI",
+        "XAU"
+      ],
+      "excerpt": "Commodities mixed, dollar firm.",
+      "whyImpact": "FX và hàng hóa cho VN."
+    },
+    {
+      "id": "n-2026-12-06-007",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 7,
+      "kind": "market",
+      "board": "vn",
+      "title": "Thanh khoản HoSE ~653,8 triệu CP, giá trị ~13.588 tỷ",
+      "url": "http://en.stockbiz.vn/HistoricalIndices.aspx",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-04T16:00:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Tăng so với phiên trước.",
+      "whyImpact": "Liquidity cải thiện nhẹ."
+    },
+    {
+      "id": "n-2026-12-06-008",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 8,
+      "kind": "community",
+      "board": "vn",
+      "title": "Community FireAnt/F247/newF319 thin weekend",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-06T08:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only, no locked print.",
+      "whyImpact": "Không phải print."
+    }
+  ]
+}

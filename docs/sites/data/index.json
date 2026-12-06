@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-05T08:35:00+07:00",
+  "updatedAt": "2026-12-06T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-06",
+      "date": "2026-12-06",
+      "title": "Nhật ký 06/12 — Prior 1.659,55 hồi phục, ngoại mua ~165 tỷ, US/Asia risk-off, nghỉ Chủ Nhật",
+      "status": "preopen",
+      "weekId": "2026-W49",
+      "weekPath": "2026-12/week-49.json",
+      "dayPath": "2026-12/d/2026-12-06.json",
+      "newsPath": "2026-12/n/2026-12-06.json",
+      "analysisPath": "2026-12/a/2026-12-06.md",
+      "path": "index.html#/2026-12-06"
+    },
     {
       "id": "daily-brief-2026-12-05",
       "date": "2026-12-05",
