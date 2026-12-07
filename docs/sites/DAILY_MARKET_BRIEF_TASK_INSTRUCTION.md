@@ -23,6 +23,7 @@
 ## Changelog
 
 | Date | Version | Change |
+| 2026-12-07 | 2.6.1 | Run 2026-12-07: Monday preopen; VN prior 1.659,55 locked StockBiz/multiple; foreign ~+165 HoSE; proprietary ~+348 VietnamBiz; US S&P -1.47% Nasdaq -2.37% AI/NVDA; Nikkei -2.70% HSI -1.17%; DXY ~104.9; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-06 | 2.6.1 | Run 2026-12-06: Sunday preopen; VN prior 1.659,55 locked StockBiz/multiple; foreign ~+165 HoSE; proprietary not locked; US S&P -1.47% Nasdaq -2.37% AI/NVDA; Nikkei -2.70% HSI -1.17%; DXY ~104.9; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-05 | 2.6.1 | Run 2026-12-05: Saturday preopen; VN prior 1.659,55 locked StockBiz/multiple; foreign ~+165 HoSE; proprietary PDF not locked; US S&P ~-1.5% Nasdaq deeper AI/jobs; Nikkei -2.70% HSI -1.17%; DXY ~104.9; community thin; day/n/raw/a/week/catalog pushed via gh. |
 | 2026-12-01 | 2.6.1 | Run 2026-12-01: Tuesday preopen; VN prior 1.652,64 locked StockBiz/multiple; foreign ~-630 HoSE; proprietary prints disagree; US S&P +0.65% Nasdaq Comp +1.45%; Nikkei ~60k HSI +0.92%; DXY ~104.42; community thin; day/n/raw/a/week/catalog pushed via git. |
