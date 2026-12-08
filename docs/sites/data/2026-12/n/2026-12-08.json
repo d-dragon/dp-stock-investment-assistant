@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "items": [
+    {
+      "id": "n-2026-12-08-001",
+      "impact": "high",
+      "impactScore": 90,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index -1,75 về 1.657,80 phiên 7/12, giằng co thanh khoản thấp",
+      "url": "https://stockbiz.vn/en/news/large-cap-stocks-weigh-on-the-vn-index-as-foreign-investors-continue-net-buying/43059252",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-07T19:42:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Đóng cửa 1657.80, breadth 328 tăng/377 giảm.",
+      "whyImpact": "Prior close locked for Tuesday open"
+    },
+    {
+      "id": "n-2026-12-08-002",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại mua ròng ~51 tỷ HoSE, HPG/FPT dẫn đầu",
+      "url": "https://vietnambiz.vn/hai-co-phieu-bi-tu-doanh-xa-rong-gan-nghin-ty-dong-2026127174751612.htm",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-07T20:01:00+07:00",
+      "tickers": [
+        "HPG",
+        "FPT"
+      ],
+      "excerpt": "Mua ròng thứ hai liên tiếp, ~51 tỷ HoSE.",
+      "whyImpact": "Foreign flow positive but modest"
+    },
+    {
+      "id": "n-2026-12-08-003",
+      "impact": "high",
+      "impactScore": 82,
+      "rank": 3,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh bán ròng ~809 tỷ HOSE, KBC/BWE lớn",
+      "url": "https://vietnambiz.vn/hai-co-phieu-bi-tu-doanh-xa-rong-gan-nghin-ty-dong-2026127174751612.htm",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-07T20:01:00+07:00",
+      "tickers": [
+        "KBC",
+        "BWE"
+      ],
+      "excerpt": "Bán ròng đột biến, đảo chiều so phiên 4/12.",
+      "whyImpact": "Proprietary supply pressure"
+    },
+    {
+      "id": "n-2026-12-08-004",
+      "impact": "high",
+      "impactScore": 80,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "SPX -1,02% về 7.222, Nasdaq Comp -1,49% phiên 7/12 AI/NVDA",
+      "url": "https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-07T22:00:00+07:00",
+      "tickers": [
+        "SPX",
+        "NDX"
+      ],
+      "excerpt": "NVDA delay filing, TSLA merger talks end.",
+      "whyImpact": "Overnight risk-off for Asia/VN"
+    },
+    {
+      "id": "n-2026-12-08-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei -0,54% về ~59.623, HSI +0,36% về 22.352",
+      "url": "https://armenpress.am/en/article/1267639",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-07T17:00:00+07:00",
+      "tickers": [
+        "NKY",
+        "HSI"
+      ],
+      "excerpt": "Asia mixed, AI pressure on Japan.",
+      "whyImpact": "Regional tone"
+    },
+    {
+      "id": "n-2026-12-08-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY ~104,66-104,68, WTI ~81, vàng ~3.800",
+      "url": "https://portfolio-terminal.com/markets/us-dollar-index",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-07T21:00:00+07:00",
+      "tickers": [
+        "DXY",
+        "WTI",
+        "XAU"
+      ],
+      "excerpt": "Dollar firm, commodities mixed.",
+      "whyImpact": "FX/commodity transmission"
+    },
+    {
+      "id": "n-2026-12-08-007",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 7,
+      "kind": "news",
+      "board": "vn",
+      "title": "ETF cơ cấu tháng 12: VHM/NVL/MSN hút vốn, VIC/FTS bán",
+      "url": "https://fireant.vn/bai-viet/vhm-nvl-msn-duoc-du-bao-hut-them-von-etf-trong-thang-12/43058193",
+      "sourceId": "src-fireant",
+      "publishedAt": "2026-12-07T16:40:00+07:00",
+      "tickers": [
+        "VHM",
+        "NVL",
+        "MSN"
+      ],
+      "excerpt": "VanEck review 11/12.",
+      "whyImpact": "Event risk mid-month"
+    },
+    {
+      "id": "n-2026-12-08-008",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 8,
+      "kind": "community",
+      "board": "vn",
+      "title": "Community thin; F247 chờ Fed, kiên nhẫn cầm hàng",
+      "url": "https://f247.com/t/nhan-dinh-thi-truong-ngay-8-12-cho-fed-xong-dong-tien-se-khoi-thong-kien-nhan-cam-hang-luc-nay/882162",
+      "sourceId": "src-f247",
+      "publishedAt": "2026-12-07T17:50:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only, not a print.",
+      "whyImpact": "Not a print"
+    },
+    {
+      "id": "n-2026-12-08-009",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 9,
+      "kind": "news",
+      "board": "global",
+      "title": "BTC quanh 46.900-47.600 sau hồi cuối tuần",
+      "url": "https://finance.yahoo.com/quote/BTC-USD/",
+      "sourceId": "src-yahoo-btc",
+      "publishedAt": "2026-12-08T07:00:00+07:00",
+      "tickers": [
+        "BTC"
+      ],
+      "excerpt": "Risk asset bounce then fade.",
+      "whyImpact": "Crypto color"
+    }
+  ]
+}

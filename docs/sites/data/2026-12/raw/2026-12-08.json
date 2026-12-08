@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-08",
+  "briefKind": "eod_prev+overnight+preopen",
+  "market": {
+    "vnindex_prior": {
+      "date": "2026-12-07",
+      "price": 1657.8,
+      "change": -1.75,
+      "changePct": -0.11,
+      "source": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "price": 226.51,
+      "changePct": 0.37
+    },
+    "foreign_hose_net_vnd_bn": 51,
+    "proprietary_hose_net_vnd_bn": -809,
+    "hose_value_vnd_bn": 14069,
+    "hose_volume_m": 635
+  },
+  "news_events": [
+    "VN-Index -1.75 to 1657.80 on 7/12, breadth mixed, liquidity low",
+    "Foreign net buy ~51 HoSE (HPG/FPT lead)",
+    "Proprietary sell ~809 HoSE (KBC/BWE large)",
+    "US SPX -1.02% NDX/Nasdaq deeper AI/NVDA/TSLA",
+    "Nikkei -0.54% HSI +0.36%",
+    "DXY ~104.65-104.68, WTI ~81, XAU ~3800, BTC ~47k"
+  ],
+  "sentiment": {
+    "community": "thin",
+    "note": "F247 wait-for-Fed; FireAnt/newF319 thin"
+  },
+  "gaps": [
+    "proprietary PDF not fully parsed; community thin; some commodity prints disagree"
+  ]
+}
