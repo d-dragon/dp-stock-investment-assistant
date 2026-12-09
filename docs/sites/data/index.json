@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-08T08:35:00+07:00",
+  "updatedAt": "2026-12-09T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-09",
+      "date": "2026-12-09",
+      "title": "Nhật ký 09/12 — Prior 1.642,96 mất mốc 1.650, ngoại ~-1.990 tỷ, tự doanh ~-2.068 tỷ, US rebound trước FOMC, mở cửa thứ Tư",
+      "status": "preopen",
+      "weekId": "2026-W50",
+      "weekPath": "2026-12/week-50.json",
+      "dayPath": "2026-12/d/2026-12-09.json",
+      "newsPath": "2026-12/n/2026-12-09.json",
+      "analysisPath": "2026-12/a/2026-12-09.md",
+      "path": "index.html#/2026-12-09"
+    },
     {
       "id": "daily-brief-2026-12-08",
       "date": "2026-12-08",

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-09",
+  "items": [
+    {
+      "id": "n-2026-12-09-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index -14,84 về 1.642,96 phiên 8/12, mất mốc 1.650",
+      "url": "https://stockbiz.vn/tin-tuc/chung-khoan-ngay-812-ap-luc-ban-lan-rong-vn-index-lui-duoi-moc-1650-diem/43076996",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-08T17:55:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Áp lực bán lan rộng, thanh khoản tăng mạnh.",
+      "whyImpact": "Official prior close locked"
+    },
+    {
+      "id": "n-2026-12-09-002",
+      "impact": "high",
+      "impactScore": 90,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Ngoại bán ròng ~1.990 tỷ HoSE, tập trung MCH ~1.900",
+      "url": "https://www.tinnhanhchungkhoan.vn/nha-dau-tu-nuoc-ngoai-tro-lai-ban-rong-manh-trong-phien-812-tam-diem-la-mch-post402848.html",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-08T16:30:00+07:00",
+      "tickers": [
+        "MCH"
+      ],
+      "excerpt": "Chấm dứt chuỗi mua ròng 2 phiên.",
+      "whyImpact": "Foreign flow extreme"
+    },
+    {
+      "id": "n-2026-12-09-003",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 3,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh bán ròng ~2.068 tỷ HOSE, GEE/MCH/GEX lớn",
+      "url": "https://vietnambiz.vn/tu-doanh-manh-tay-xa-ba-co-phieu-voi-tong-quy-mo-gan-2200-ty-dong-202612817455527.htm",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-08T17:38:00+07:00",
+      "tickers": [
+        "GEE",
+        "MCH",
+        "GEX"
+      ],
+      "excerpt": "GEE 849, MCH 708, GEX 616.",
+      "whyImpact": "Proprietary extreme"
+    },
+    {
+      "id": "n-2026-12-09-004",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "SPX +0,48% Nasdaq +0,84% tech rebound trước FOMC",
+      "url": "https://www.reuters.com/business/wall-st-futures-edge-up-ai-firms-recover-fed-focus-2026-12-08/",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-08T22:00:00+07:00",
+      "tickers": [
+        "SPX",
+        "NDX"
+      ],
+      "excerpt": "MSFT dẫn dắt, Fed watch.",
+      "whyImpact": "Overnight risk-on"
+    },
+    {
+      "id": "n-2026-12-09-005",
+      "impact": "medium",
+      "impactScore": 75,
+      "rank": 5,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei +0,65% HSI +0,97% Asia rebound",
+      "url": "https://mlq.ai/news/softbank-jumps-75-as-nikkei-and-kospi-close-higher-after-nvidia-slide/",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-08T17:00:00+07:00",
+      "tickers": [
+        "NKY",
+        "HSI"
+      ],
+      "excerpt": "SoftBank +7,5%.",
+      "whyImpact": "Regional positive"
+    },
+    {
+      "id": "n-2026-12-09-006",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 6,
+      "kind": "news",
+      "board": "vn",
+      "title": "MCH giảm sàn -6,99%",
+      "url": "https://www.dnse.com.vn/senses/tin-tuc/vn-index-noi-rong-da-giam-khoi-ngoai-ban-rong-manh-co-phieu-mch-35309612",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-08T15:50:00+07:00",
+      "tickers": [
+        "MCH"
+      ],
+      "excerpt": "Foreign concentrated sell.",
+      "whyImpact": "Large-cap drag"
+    },
+    {
+      "id": "n-2026-12-09-007",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 7,
+      "kind": "macro",
+      "board": "vn",
+      "title": "USDVND trung tâm 25.689 giảm 6 đồng",
+      "url": "https://www.sbv.gov.vn/",
+      "sourceId": "src-nhnn",
+      "publishedAt": "2026-12-09T06:00:00+07:00",
+      "tickers": [
+        "USDVND"
+      ],
+      "excerpt": "NHNN central rate.",
+      "whyImpact": "FX"
+    },
+    {
+      "id": "n-2026-12-09-008",
+      "impact": "low",
+      "impactScore": 50,
+      "rank": 8,
+      "kind": "community",
+      "board": "vn",
+      "title": "Cộng đồng thin trên FireAnt/newF319",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-09T07:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only.",
+      "whyImpact": "Community"
+    }
+  ]
+}
