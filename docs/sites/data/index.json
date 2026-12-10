@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-09T08:35:00+07:00",
+  "updatedAt": "2026-12-10T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-10",
+      "date": "2026-12-10",
+      "title": "Nhật ký 10/12 — Prior 1.671,98 hồi phục mạnh nhờ tin thương mại Mỹ, ngoại ~+429 tỷ, tự doanh ~+159 tỷ, Fed hike flat, mở cửa thứ Năm",
+      "status": "preopen",
+      "weekId": "2026-W50",
+      "weekPath": "2026-12/week-50.json",
+      "dayPath": "2026-12/d/2026-12-10.json",
+      "newsPath": "2026-12/n/2026-12-10.json",
+      "analysisPath": "2026-12/a/2026-12-10.md",
+      "path": "index.html#/2026-12-10"
+    },
     {
       "id": "daily-brief-2026-12-09",
       "date": "2026-12-09",

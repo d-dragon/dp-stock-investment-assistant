@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "market": {
+    "vnindex_prior": 1671.98,
+    "foreign_net": 428.7,
+    "proprietary_net": 159,
+    "hose_value": 14371,
+    "us_spx": 7258.07,
+    "fed_hike": true
+  },
+  "news_events": [
+    "VN-Index +1.77% on trade deal news",
+    "Foreign net buy after sell",
+    "Fed +25bp flat close"
+  ],
+  "sentiment": {
+    "community": "positive on trade news, thin overall"
+  },
+  "gaps": [
+    "Retail net not locked",
+    "Exact volume confirmation varies"
+  ]
+}
