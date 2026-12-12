@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-12",
+  "market": {
+    "vnindex_prior": {
+      "price": 1660.1,
+      "change": -11.93,
+      "changePct": -0.71,
+      "volumeM": 620.1,
+      "valueBn": 13915,
+      "source": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "price": 226.83,
+      "changePct": -0.36,
+      "source": "src-vietstock"
+    },
+    "foreignNetHoSeBn": -734,
+    "foreignNet3SanBn": -744,
+    "proprietaryNetHoSeBn": -771,
+    "note": "HDB foreign sell ~521 tỷ; KBC proprietary negotiated ~692 tỷ"
+  },
+  "news_events": [
+    "VN-Index closes 1.660,10 after broad selling, near support",
+    "Foreign net sell heavy on HDB",
+    "Proprietary net sell dominated by KBC negotiated",
+    "US mixed Friday: SPX +0.28% Nasdaq +1.09% after prior -2.9% day",
+    "Nikkei -3.76% HSI -0.88% on Asia risk-off",
+    "DXY ~105.49 firm; WTI ~77 down ~6%; gold ~3753 +0.2%",
+    "HNX stocks to move to HOSE from 28/12"
+  ],
+  "sentiment": {
+    "fireant": "thin, data pages show close confirmation",
+    "f247": "thin",
+    "newf319": "thin",
+    "tone": "cautious, liquidity improved but selling pressure dominant"
+  },
+  "gaps": [
+    "proprietary PDF not fully parsed; community threads thin; no official D close (weekend)"
+  ]
+}
