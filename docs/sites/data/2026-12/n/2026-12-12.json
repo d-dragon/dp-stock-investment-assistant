@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "items": [
+    {
+      "id": "n-2026-12-12-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index đóng cửa 1.660,10 điểm, giảm 11,93 điểm (-0,71%)",
+      "url": "https://stockbiz.vn/tin-tuc/vn-index-lui-ve-1660-diem/43130590",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-11T16:32:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Áp lực bán diện rộng, thanh khoản HoSE 13.915 tỷ, 115 tăng / 198 giảm.",
+      "whyImpact": "Prior close locked, support test near 1.660"
+    },
+    {
+      "id": "n-2026-12-12-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại bán ròng ~734 tỷ HoSE, HDB ~521 tỷ",
+      "url": "https://stockbiz.vn/tin-tuc/khoi-ngoai-manh-tay-xa-hon-500-ty-dong-mot-co-phieu-ngan-hang-trong-phien-cuoi-tuan/43128728",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-11T15:57:00+07:00",
+      "tickers": [
+        "HDB",
+        "FPT"
+      ],
+      "excerpt": "3 sàn bán ròng ~744 tỷ; FPT mua ròng 109 tỷ.",
+      "whyImpact": "Foreign flow extreme on one bank name"
+    },
+    {
+      "id": "n-2026-12-12-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh bán ròng ~771 tỷ HOSE, KBC negotiated ~692 tỷ",
+      "url": "https://vietnambiz.vn/hose.html",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-11T18:02:00+07:00",
+      "tickers": [
+        "KBC"
+      ],
+      "excerpt": "Chủ yếu thỏa thuận; khớp lệnh chỉ ~71 tỷ bán ròng.",
+      "whyImpact": "Proprietary print dominated by one industrial park name"
+    },
+    {
+      "id": "n-2026-12-12-004",
+      "impact": "medium",
+      "impactScore": 72,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "S&P 500 +0,28% Nasdaq Composite +1,09% Dow -0,31% phiên 11/12",
+      "url": "https://portfolio-terminal.com/markets/stock-market-close/december-11-2026",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-11T21:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Hồi phục nhẹ sau phiên bán mạnh 10/12.",
+      "whyImpact": "Overnight transmission mixed after risk-off"
+    },
+    {
+      "id": "n-2026-12-12-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei -3,76% về 57.564, HSI -0,88% về 22.227",
+      "url": "https://news.rthk.hk/rthk/en/component/k2/1881179-20261211.htm",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-11T16:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Asia risk-off mạnh, chip/AI related.",
+      "whyImpact": "Regional sentiment for Monday open"
+    },
+    {
+      "id": "n-2026-12-12-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY ~105,49, WTI ~77 giảm ~6%, vàng ~3.753",
+      "url": "https://tradingeconomics.com/united-states/currency",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-11T22:00:00+07:00",
+      "tickers": [],
+      "excerpt": "USD firm gần high; oil drop lớn.",
+      "whyImpact": "FX and commodity transmission"
+    },
+    {
+      "id": "n-2026-12-12-007",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 7,
+      "kind": "news",
+      "board": "vn",
+      "title": "Gần 300 mã HNX chuyển sang HOSE từ 28/12",
+      "url": "https://stockbiz.vn/tin-tuc/gan-300-co-phieu-sap-chuyen-sang-hose-luat-choi-thay-doi-ra-sao/43128944",
+      "sourceId": "src-vneconomy",
+      "publishedAt": "2026-12-11T16:21:00+07:00",
+      "tickers": [],
+      "excerpt": "Biên độ ±7%, tạm dừng 24-25/12.",
+      "whyImpact": "Structural market change ahead"
+    },
+    {
+      "id": "n-2026-12-12-008",
+      "impact": "low",
+      "impactScore": 45,
+      "rank": 8,
+      "kind": "community",
+      "board": "vn",
+      "title": "FireAnt/F247/newF319 thin, xác nhận close 1.660",
+      "url": "https://fireant.vn/thi-truong",
+      "sourceId": "src-fireant",
+      "publishedAt": "2026-12-11T19:03:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment cautious, liquidity improved but pressure remains.",
+      "whyImpact": "Color only, not print"
+    },
+    {
+      "id": "n-2026-12-12-009",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 9,
+      "kind": "news",
+      "board": "vn",
+      "title": "Dầu khí BSR GAS dẫn dắt giảm ~3%, PNJ tím",
+      "url": "https://stockbiz.vn/tin-tuc/vn-index-lui-ve-1660-diem/43130590",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-11T16:30:00+07:00",
+      "tickers": [
+        "BSR",
+        "GAS",
+        "PNJ"
+      ],
+      "excerpt": "23/30 VN30 giảm; breadth 115/198.",
+      "whyImpact": "Sector leaders of the decline"
+    },
+    {
+      "id": "n-2026-12-12-010",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 10,
+      "kind": "macro",
+      "board": "vn",
+      "title": "Tỷ giá trung tâm USD/VND 25.689 không đổi",
+      "url": "https://gia.ai.vn/ty-gia-trung-tam",
+      "sourceId": "src-nhnn",
+      "publishedAt": "2026-12-12T08:05:00+07:00",
+      "tickers": [],
+      "excerpt": "Áp dụng 12/12.",
+      "whyImpact": "FX stability"
+    }
+  ]
+}
