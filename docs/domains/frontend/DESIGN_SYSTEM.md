@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Version** | 0.3.2 (draft) |
+| **Version** | 0.3.3 (draft) |
 | **Status** | Draft |
 | **Product Owner** | Phan Duy |
 | **Maintainer** | UX Designer |
@@ -22,6 +22,9 @@
 | 0.3 | 2026-11-13 | Review round (Phan Duy decisions 2026-11-13): `state.success`, `state.warn`, `state.danger` re-tuned so every state/market pair is ≥ 10 dE2000 in both themes (was 3.2–9.2); `ai.suggested` / `ai.confirmed` given values and `data-origin` values fixed (`ai` / `investor`); chart candles carry a shape cue (hollow up / filled down); lint backstop narrowed to arbitrary **colour** values; vi-VN first for copy and labels; ADR-FRONTEND-003/004/005/007 cited as Accepted; Storybook and visual regression marked Proposed (adoption via TECHNICAL_DESIGN) |
 | 0.3.1 | 2026-11-13 | Be Vietnam Pro v1.002 checked: no `tnum` feature and proportional digits, so all numbers use `mono` = **IBM Plex Mono** (full Vietnamese set incl. `₫`); price-board number format, percent in price rows with the dot, volume `1,234,500`, ₫ totals `25,300,000 ₫`, Storybook in M-000 per ADR-FRONTEND-008, Chart.js data charts themed from tokens (Phan Duy, 2026-11-13) |
 | 0.3.2 | 2026-11-18 | M-000 launch theme is dark only. Light values, theme switching, and the contrast script move to M-001 (Phan Duy, 2026-11-17). Numbers use the board formatters; `Intl` is for dates |
+| 0.3.3 | 2026-12-15 | §9: launch UI chrome in English by default, data and information in Vietnamese (Product Owner, 2026-12-14; DWF-029; ADR-FRONTEND-005 amendment 2026-12-15). §3.6: "AI gợi ý" and "Đã xác nhận" kept as Vietnamese data labels, with English translations for the English catalogue |
+| 0.3.5 | 2026-12-15 | §9: the chart labels "Today" and "Candle HH:mm" are English chrome (Product Owner, 2026-12-15 13:57, DWF-038) |
+| 0.3.4 | 2026-12-15 | §3.6, §9: short provenance tags ("AI", "Verified") and sample-data tags ("Sample") are English chrome (Product Owner, 2026-12-15, DWF-038) |
 
 ## 1. Principles
 
@@ -141,9 +144,9 @@ The copilot / AI has no brand hue. AI-suggested vs investor-confirmed is a **das
 | Token | Dark | Light | Use |
 |-------|------|-------|-----|
 | `ai.suggested.edge` | `#9AA3AE` (= `surface.text2`) | `#5A6470` (= `surface.text2`) | 1 px **dashed** edge (4 / 3 dash) on AI-produced content |
-| `ai.suggested.label` | `#9AA3AE` | `#5A6470` | Label "AI gợi ý" (vi-VN; en "AI suggested") with a Lucide `sparkles` icon |
+| `ai.suggested.label` | `#9AA3AE` | `#5A6470` | Label "AI", a short English chrome tag (was "AI gợi ý"; Product Owner, 2026-12-15, DWF-038) with a Lucide `sparkles` icon |
 | `ai.confirmed.edge` | `#E6E8EB` (= `surface.text`) | `#14181D` (= `surface.text`) | 1 px **solid** edge once the investor confirms |
-| `ai.confirmed.label` | `#E6E8EB` | `#14181D` | Label "Đã xác nhận" (vi-VN; en "Confirmed") with a Lucide `check` icon |
+| `ai.confirmed.label` | `#E6E8EB` | `#14181D` | Label "Verified", a short English chrome tag (was "Đã xác nhận"; Product Owner, 2026-12-15, DWF-038) with a Lucide `check` icon |
 
 Measured edge contrast (card / bg): suggested 6.91 / 7.47 dark, 6.01 / 5.51 light; confirmed 14.38 / 15.53 dark, 17.82 / 16.34 light. All clear SC 1.4.11.
 
@@ -195,7 +198,7 @@ Honour `prefers-reduced-motion`: no decorative animation, instant state change, 
 | `PriceCell` | The only place a last / mark / reference price takes `market.*`. Colour + arrow or sign. Values as supplied by the Backend. |
 | `Delta` | The only place a change or percent takes `market.*`. Colour + sign (and arrow where it helps). |
 | `StatusBadge` | The only place `state.*` is used. Icon + label, always. Storybook interaction tests assert both. |
-| AI provenance chip | Dashed edge + "AI gợi ý" vs solid edge + "Đã xác nhận" (§3.6). `data-origin="ai"` / `data-origin="investor"`. Never hue alone. |
+| AI provenance chip | Dashed edge + "AI" vs solid edge + "Verified" (§3.6). `data-origin="ai"` / `data-origin="investor"`. Never hue alone. |
 | Stream message | States: empty (prompt hint), loading (typing frame), streaming (token stream + stop), error (message retry), **interrupted + retry**. Interrupted means the connection dropped or stopped; the investor retries. The action is labelled **"Tạo lại" (Regenerate)**, not "Resume": with no resume contract, a retry runs the request again. Automatic resume via `Last-Event-ID` is Transition and needs a Backend contract change. |
 | Chart frame | M-001 proof of concept (SR-1.3.5, approved 2026-11-10) behind the `ChartEngine` adapter ([ADR-FRONTEND-004](./DECISIONS/ADR-FRONTEND-004-CHART-ENGINE-ADAPTER.md), Accepted 2026-11-13): Research Sandbox only; symbol, range, price series, volume, `market.*` theme. The adapter keeps a marker API, but no M-001 content uses it (evidence markers arrive with M-003). **Candles never rely on colour alone:** up candles are hollow (outline in `market.up`), down candles are filled (`market.down`), and the crosshair readout shows O / H / L / C with a signed change. **Ref / ceiling / floor price lines are rendered as supplied by the Backend**; the Frontend never computes bands (they differ by exchange: HOSE ±7%, HNX ±10%, UPCoM ±15%; UPCoM reference = previous day's average price). From M-001, a **fixed, non-overlapping corner slot** is reserved for TradingView attribution (built-in logo or link, required by Lightweight Charts). At M-006 the frame enhances and **yields** space to the Decision gate (SR-1.3.4). |
 | Data charts | **Chart.js** is included for non-price charts such as allocation, metrics and comparisons (Phan Duy, 2026-11-13). The price chart stays on the `ChartEngine` adapter. Both chart kinds take colours from tokens through one shared chart theme (no literal colours), use `mono` for axis numbers and the same number formats as DESIGN_LOCK §8, and never rely on colour alone (direct labels or patterns, plus a table or text summary for screen readers). Which milestone ships the first one follows the roadmap. |
@@ -204,7 +207,7 @@ Honour `prefers-reduced-motion`: no decorative animation, instant state change, 
 
 - Calm, factual, short. Name the object, the figure and the state. Do not dramatise a move the investor can already see.
 - The investor decides. AI output is advice or a draft, never a verdict. Provenance is always visible (§3.6, §8).
-- **Launch UI language is vi-VN** (Phan Duy, 2026-11-13); copy is written in Vietnamese first, with English kept as the second catalogue.
+- **Launch UI language: chrome in English, data and information in Vietnamese** (Product Owner, 2026-12-14; supersedes the 2026-11-13 vi-VN launch rule by the [ADR-FRONTEND-005](./DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md) amendment of 2026-12-15, DWF-029). Chrome is the text of the app's controls and structure: buttons, tabs, zone titles, tooltips, placeholders, control status text and time-range pills, and the chart labels "Today" and "Candle HH:mm" (Product Owner, 2026-12-15). Data and information stay Vietnamese: market data and market labels (Trần, TC, Sàn), insight and evidence content and AI answers. Short fixed tags are chrome and English: provenance tags on AI content ("AI", "Verified") and sample-data tags ("Sample") (Product Owner, 2026-12-15, DWF-038). Rule of thumb: if the text changes with the symbol, track content or AI answer, it is data. The Vietnamese catalogue remains the source for data strings. Split: [UX_UI_DESIGN_WORKFLOW.md](./UX_UI_DESIGN_WORKFLOW.md) §5.1.
 - **Prices use the price-board format** (Phan Duy, 2026-11-13): thousands of VND, two decimals, dot decimal (`25.30`). Change and percent inside `PriceCell`/`Delta` use the dot too (`+6.98%`), and volume groups with a comma (`1,234,500`), so in a price row a dot always means a decimal (Phan Duy, 2026-11-13). ₫ totals use comma grouping too (`25,300,000 ₫`). Prose and dates use `vi-VN`. Rules: [DESIGN_LOCK.md](./DESIGN_LOCK.md) §8.
 - Translatable from day one: no hard-coded user-facing strings; `t()` for copy; one format helper. Numbers use the board formatters in [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) §8.3 (dot decimal, comma grouping). Dates use `Intl` with `vi-VN` and `Asia/Ho_Chi_Minh`. Allow ~30% longer Vietnamese than the English source; no concatenated fragments that break in translation ([ADR-FRONTEND-005](./DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md), Accepted 2026-11-13; library adoption is Future).
 

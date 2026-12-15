@@ -1,0 +1,2316 @@
+/*
+ * Fine-grain Option D. fonts.css loads Be Vietnam Pro 400 only.
+ * Weight 600 is limited to text at 13px and up (brand, card titles, header price).
+ * Smaller text stays 400 because the 500 and 600 files are not in the repo.
+ */
+
+.od-root,
+.od-root *,
+.od-root *::before,
+.od-root *::after {
+  box-sizing: border-box;
+}
+
+.od-root {
+  --od-raised: color-mix(in srgb, var(--surface-card) 88%, var(--surface-text));
+  --od-well: color-mix(in srgb, var(--surface-card) 70%, var(--surface-bg));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--surface-bg);
+  color: var(--surface-text);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-root [hidden] {
+  display: none !important;
+}
+
+.od-root p,
+.od-root h2,
+.od-root h3,
+.od-root ul,
+.od-root ol {
+  margin: 0;
+}
+
+.od-root ul,
+.od-root ol {
+  padding: 0;
+  list-style: none;
+}
+
+.od-root button,
+.od-root textarea,
+.od-root select,
+.od-root input {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--surface-text);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-root button {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.od-root button:hover {
+  border-color: var(--accent);
+}
+
+.od-root button:active {
+  background: var(--surface-bg);
+}
+
+.od-root button:focus,
+.od-root textarea:focus,
+.od-root select:focus,
+.od-root input:focus,
+.od-root .od-split:focus,
+.od-root .od-scrollable:focus {
+  outline: none;
+}
+
+.od-root button:focus-visible,
+.od-root textarea:focus-visible,
+.od-root select:focus-visible,
+.od-root input:focus-visible,
+.od-root .od-scrollable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.od-root .od-split:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.od-root button[aria-pressed='true'],
+.od-root button[aria-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.od-root textarea,
+.od-root input::placeholder {
+  color: var(--surface-text2);
+}
+
+.od-root textarea::placeholder {
+  color: var(--surface-text2);
+}
+
+.od-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+.od-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.od-root .od-kicker {
+  color: var(--surface-text2);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.od-root .od-section {
+  color: var(--surface-text2);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.od-symbol {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-z2 {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  min-width: 0;
+  padding: 0 8px;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-z2 [role='tablist'] {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.od-root .od-z2 [role='tab'] {
+  min-height: 28px;
+  padding: 4px 8px;
+  color: var(--surface-text2);
+  font-weight: 400;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.od-root .od-z2 [role='tab']:hover,
+.od-root .od-z2 [role='tab']:active {
+  color: var(--surface-text);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.od-root .od-z2 [role='tab'][aria-selected='true'],
+.od-root .od-z2 [role='tab'][aria-selected='true']:hover,
+.od-root .od-z2 [role='tab'][aria-selected='true']:active {
+  color: var(--surface-text);
+  font-weight: 400;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.od-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.od-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--surface-bg);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.od-brand-name {
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.od-meta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.od-meta-on {
+  border: 2px solid var(--accent);
+}
+
+.od-meta-k,
+.od-meta-sep {
+  color: var(--surface-text2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-meta-v {
+  color: var(--surface-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.od-track-mark {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.od-z2-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.od-search {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 168px;
+  align-items: center;
+  gap: 4px;
+  width: 168px;
+  min-width: 120px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  color: var(--surface-text);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  background: transparent;
+  border: 0;
+}
+
+.od-search input::-webkit-search-cancel-button,
+.od-search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.od-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.od-search-icon {
+  display: inline-flex;
+  color: var(--surface-text2);
+}
+
+.od-kbd {
+  color: var(--surface-text2);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-root .od-icon-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+}
+
+.od-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--surface-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-line);
+  border-radius: 24px;
+}
+
+.od-workspace {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.od-market {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.od-z1,
+.od-z4 {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-z1 {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  overflow: auto;
+}
+
+.od-z1-rail,
+.od-z4-rail {
+  overflow: hidden;
+}
+
+.od-zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.od-z1-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.od-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.od-lanes,
+.od-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.od-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-lane-active {
+  background: color-mix(in srgb, var(--surface-text) 8%, var(--surface-card));
+  border-color: var(--surface-text);
+}
+
+.od-lane-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.od-lane-title {
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-muted {
+  color: var(--surface-text2);
+  font-weight: 400;
+}
+
+.od-letter {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-lane-active .od-letter {
+  border-color: var(--surface-text);
+}
+
+.od-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border: 1px solid var(--surface-text2);
+  border-radius: 4px;
+}
+
+.od-dot-fill {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.od-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-stage-mark {
+  flex: 0 0 auto;
+  color: var(--surface-text2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-root .od-rail-btn {
+  width: 100%;
+  height: 100%;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.od-split {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  touch-action: none;
+}
+
+.od-root .od-split:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.od-split-v {
+  width: 100%;
+  height: 100%;
+  cursor: col-resize;
+  box-shadow: inset -1px 0 0 var(--surface-line);
+}
+
+.od-split-h {
+  width: 100%;
+  height: 100%;
+  cursor: row-resize;
+  box-shadow: inset 0 -1px 0 var(--surface-line);
+}
+
+.od-split-z1 {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
+
+.od-split-chart {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.od-split-z4 {
+  grid-column: 4;
+  grid-row: 1 / -1;
+}
+
+.od-chart {
+  display: flex;
+  flex-direction: column;
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-chart-head {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-chart-head-slim {
+  flex-wrap: nowrap;
+  height: 36px;
+  overflow: hidden;
+}
+
+.od-chart-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.od-chart-toggle button,
+.od-root .od-pills button,
+.od-chart-collapse,
+.od-max {
+  min-height: 24px;
+}
+
+.od-chart-collapse,
+.od-max {
+  margin-left: auto;
+}
+
+.od-root .od-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.od-root .od-pills button {
+  padding: 2px 6px;
+  color: var(--surface-text2);
+  background: transparent;
+}
+
+.od-root .od-pills button[aria-pressed='true'] {
+  color: var(--surface-bg);
+  font-weight: 400;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.od-root .od-pills button[aria-pressed='true']:active {
+  color: var(--surface-bg);
+  background: var(--accent);
+}
+
+.od-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.od-sim {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--surface-text);
+  white-space: nowrap;
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-sample {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  color: var(--surface-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.od-price {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-chart-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.od-ohlc {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-ohlc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.od-dock {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.od-dock-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.od-last-tag {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  padding: 0 4px;
+  color: var(--surface-bg);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.od-tv {
+  position: absolute;
+  right: 4px;
+  bottom: 1px;
+  z-index: 1;
+  padding: 0 4px;
+  color: var(--surface-text2);
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-insight {
+  display: flex;
+  flex-direction: column;
+  grid-column: 3;
+  grid-row: 3;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-insight-max {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  z-index: 5;
+  background: var(--surface-card);
+  border-radius: 0;
+}
+
+.od-insight-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-insight-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+}
+
+.od-insight-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.od-insight-lead p {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.od-insight-max .od-insight-scroll {
+  flex: 1 1 auto;
+}
+
+.od-insight-max .od-evidence {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  align-items: stretch;
+}
+
+.od-insight-max .od-card:last-child {
+  grid-column: auto;
+}
+
+.od-insight-max .od-card {
+  height: 100%;
+  min-height: 0;
+}
+
+.od-insight-max .od-card > .od-kicker:last-child {
+  margin-top: auto;
+}
+
+.od-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-card[data-origin='ai'] {
+  border-left: 1px dashed var(--surface-text2);
+}
+
+.od-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.od-card .od-origin,
+.od-bubble .od-origin {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--surface-text);
+}
+
+.od-card .od-origin-ai,
+.od-bubble .od-origin-ai {
+  color: var(--surface-text2);
+}
+
+.od-card h3 {
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-card p {
+  font-size: 12px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.od-spark {
+  display: block;
+  width: 100%;
+  height: 40px;
+  min-height: 32px;
+}
+
+.od-spark-lg {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 160px;
+  max-height: 200px;
+}
+
+.od-spark-lg .od-spark {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.od-root .od-continue {
+  align-self: flex-start;
+  padding: 4px 8px;
+  color: var(--surface-bg);
+  font-weight: 400;
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: 999px;
+}
+
+.od-root .od-continue:hover,
+.od-root .od-continue:active {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.od-z4 {
+  display: flex;
+  flex-direction: column;
+  grid-column: 5;
+  grid-row: 1 / -1;
+  overflow: hidden;
+}
+
+.od-z4-head,
+.od-model-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-z4-head {
+  justify-content: space-between;
+}
+
+.od-model-row label {
+  color: var(--surface-text2);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.od-z4-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.od-root .od-model-row select {
+  height: 24px;
+  padding: 0 4px;
+  background: var(--surface-bg);
+}
+
+.od-model-flow {
+  margin-left: auto;
+}
+
+.od-thread {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+}
+
+.od-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.od-msg-investor {
+  align-items: flex-end;
+}
+
+.od-bubble {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.od-bubble p {
+  font-size: 12px;
+  line-height: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.od-bubble-investor {
+  max-width: 85%;
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+}
+
+.od-bubble-ai {
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+  border-left: 1px dashed var(--surface-text2);
+}
+
+.od-answering {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+}
+
+.od-composer {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--surface-line);
+}
+
+.od-toolrow {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+.od-toolrow button {
+  min-height: 24px;
+  padding: 2px 8px;
+}
+
+.od-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.od-composer-row textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 8px;
+  resize: vertical;
+  background: var(--surface-bg);
+}
+
+.od-popover {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 240px;
+  padding: 8px;
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.od-menu-item,
+.od-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-menu-item {
+  justify-content: flex-start;
+}
+
+.od-tool-icon {
+  display: block;
+  flex: 0 0 auto;
+  color: var(--surface-text);
+}
+
+.od-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.od-chip {
+  padding: 2px 6px;
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-title {
+  color: var(--surface-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.od-lead,
+.od-empty {
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.od-root button.od-ghost,
+.od-root .od-icon-btn,
+.od-root .od-step button,
+.od-root .od-rail-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.od-root button.od-ghost {
+  border-color: var(--surface-line);
+}
+
+.od-root button.od-ghost:hover,
+.od-root button.od-ghost:active,
+.od-root .od-icon-btn:hover,
+.od-root .od-icon-btn:active {
+  background: color-mix(in srgb, var(--surface-text) 8%, transparent);
+  border-color: var(--surface-line);
+}
+
+.od-root button.od-primary,
+.od-root .od-icon-btn.od-primary {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.od-root button.od-primary:hover,
+.od-root button.od-primary:active,
+.od-root .od-icon-btn.od-primary:hover,
+.od-root .od-icon-btn.od-primary:active {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.od-root button:disabled {
+  color: var(--surface-text2);
+  background: transparent;
+  border-color: var(--surface-line);
+  cursor: not-allowed;
+}
+
+.od-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.od-step button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.od-step-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--surface-text);
+}
+
+.od-step-current button {
+  background: var(--od-raised);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.od-step-current .od-step-mark {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.od-root .od-step-future button,
+.od-step-future .od-step-mark {
+  color: var(--surface-text2);
+}
+
+.od-step-done .od-step-mark {
+  color: var(--accent);
+}
+
+.od-step-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.od-insight-span {
+  grid-row: 1;
+}
+
+.od-insight-rail {
+  grid-row: 2;
+  flex-direction: row;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.od-insight-only .od-insight-rail {
+  grid-row: 1;
+}
+
+.od-z1-rail,
+.od-z4-rail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.od-z1-rail .od-rail-btn,
+.od-z4-rail .od-rail-btn,
+.od-insight-rail .od-rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.od-chart-head-slim {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border-bottom: 0;
+}
+
+.od-insight-head .od-max {
+  margin-left: 0;
+}
+
+.od-insight-head .od-icon-btn:first-of-type {
+  margin-left: auto;
+}
+
+.od-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.od-kpis li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  background: var(--od-well);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-kpis .od-num {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.od-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  color: var(--surface-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  border: 1px solid var(--surface-line);
+  border-radius: 4px;
+}
+
+.od-plot,
+.od-plot-compact {
+  width: 100%;
+  min-width: 0;
+}
+
+.od-plot-compact {
+  height: 64px;
+}
+
+.od-plot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.od-insight-max .od-evidence {
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.od-insight-max .od-card > .od-plot,
+.od-insight-max .od-card > .od-plot-block,
+.od-insight-max .od-card > .od-heat-block {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 160px;
+}
+
+.od-insight-max .od-plot {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 160px;
+}
+
+.od-insight-max .od-plot-block > .od-plot {
+  flex: 1 1 auto;
+}
+
+.od-insight-max .od-heat-block {
+  flex: 1 1 auto;
+}
+
+.od-insight-max .od-heat {
+  flex: 1 1 auto;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.od-heat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.od-heat-legend {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--surface-text2);
+}
+
+.od-swatch-up {
+  background: color-mix(in srgb, var(--market-up) 48%, var(--surface-card));
+}
+
+.od-swatch-down {
+  background: color-mix(in srgb, var(--market-down) 48%, var(--surface-card));
+}
+
+.od-swatch-flat {
+  background: color-mix(in srgb, var(--surface-text2) 16%, var(--surface-card));
+}
+
+
+.od-plot-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.od-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.od-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.od-heat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.od-heat-lg {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-height: 120px;
+}
+
+.od-heat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 4px;
+}
+
+.od-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--surface-bg) 72%, transparent);
+}
+
+.od-backdrop-sheet {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.od-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  color: var(--surface-text);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-dialog-sheet {
+  width: min(440px, 100%);
+  height: 100%;
+  border-radius: 0;
+}
+
+.od-dialog:focus {
+  outline: none;
+}
+
+.od-dialog:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.od-dialog-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-dialog-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+}
+
+.od-dialog-body > p {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.od-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.od-sources,
+.od-source-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.od-source-block h4 {
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-source-block input,
+.od-source-block textarea,
+.od-source-block select {
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--surface-bg);
+}
+
+.od-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: var(--od-raised);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-drop:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.od-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.od-table th,
+.od-table td {
+  padding: 4px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.od-table th {
+  color: var(--surface-text2);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.od-table caption {
+  padding: 4px 0;
+  color: var(--surface-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+}
+
+/* Final: cool accent is the default (Product Owner, 2026-12-15). Bone stays a reserved alternate.
+   --accent-cool is a design-lab custom property; promotion into src tokens happens at D9. */
+.od-root {
+  --accent-cool: #4e627a;
+  --accent: var(--accent-cool);
+}
+
+.od-root[data-accent='bone'] {
+  --accent: #d8cdbb;
+}
+
+/* r4: collapse controls that would close the last open centre panel */
+.od-root button[aria-disabled='true'],
+.od-root button[aria-disabled='true']:hover,
+.od-root button[aria-disabled='true']:active {
+  color: var(--surface-text2);
+  background: transparent;
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.od-root .od-step-nav button:disabled,
+.od-root .od-step-nav button:disabled:hover {
+  color: color-mix(in srgb, var(--surface-text2) 55%, var(--surface-card));
+  background: transparent;
+  border-color: color-mix(in srgb, var(--surface-line) 55%, transparent);
+  opacity: 0.7;
+}
+
+/* r4: rail icons at the top of every rail, including the collapsed assistant rail */
+.od-z1-rail,
+.od-z4-rail {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+/* .od-z4 is a column flex container, so the vertical axis is justify-content. */
+.od-z4-rail {
+  justify-content: flex-start;
+}
+
+.od-z4-rail .od-rail-btn {
+  align-self: flex-start;
+  flex: 0 0 auto;
+  height: 28px;
+  margin-top: 0;
+}
+
+/* r4: data sources segmented control */
+.od-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  padding: 2px;
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-line);
+  border-radius: 6px;
+}
+
+.od-root .od-seg [role='tab'] {
+  min-height: 28px;
+  padding: 4px 6px;
+  color: var(--surface-text2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.od-root .od-seg [role='tab']:hover {
+  color: var(--surface-text);
+  background: color-mix(in srgb, var(--surface-text) 8%, transparent);
+}
+
+.od-root .od-seg [role='tab'][aria-selected='true'] {
+  color: var(--surface-text);
+  background: var(--od-raised);
+  border-color: var(--surface-line);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.od-method-panel {
+  width: 100%;
+}
+
+.od-queue {
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-line);
+}
+
+.od-status-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.od-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+}
+
+.od-status-queued {
+  background: color-mix(in srgb, var(--surface-text2) 16%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--surface-text2) 45%, var(--surface-card));
+}
+
+.od-status-parsing {
+  background: color-mix(in srgb, var(--state-info) 20%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--state-info) 60%, var(--surface-card));
+}
+
+.od-status-mapping {
+  background: color-mix(in srgb, var(--state-warn) 20%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--state-warn) 60%, var(--surface-card));
+}
+
+.od-status-ready {
+  background: color-mix(in srgb, var(--state-success) 20%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--state-success) 60%, var(--surface-card));
+}
+
+.od-status-failed {
+  background: color-mix(in srgb, var(--state-danger) 20%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--state-danger) 60%, var(--surface-card));
+}
+
+.od-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--state-info) 40%, transparent);
+  border-top-color: var(--state-info);
+  border-radius: 50%;
+  animation: od-spin 0.9s linear infinite;
+}
+
+@keyframes od-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .od-spinner {
+    animation: none;
+  }
+}
+
+.od-root button.od-link {
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+}
+
+.od-root button.od-link:hover,
+.od-root button.od-link:active {
+  color: var(--surface-text);
+  background: transparent;
+}
+
+.od-mapping {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.od-mapping-actions {
+  justify-content: flex-end;
+}
+
+.od-field-error {
+  padding: 6px 8px;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+  background: color-mix(in srgb, var(--state-danger) 14%, var(--surface-card));
+  border-left: 2px solid var(--state-danger);
+  border-radius: 4px;
+}
+
+.od-swatch-up {
+  background: color-mix(in srgb, color-mix(in srgb, var(--market-up) 62%, var(--surface-text2)) 38%, var(--surface-card));
+}
+
+.od-swatch-down {
+  background: color-mix(in srgb, color-mix(in srgb, var(--market-down) 62%, var(--surface-text2)) 38%, var(--surface-card));
+}
+
+.od-swatch-flat {
+  background: color-mix(in srgb, var(--surface-text2) 14%, var(--surface-card));
+}
+
+/* ===== r5: ambient background, density, controls, hover/focus ===== */
+
+.od-root {
+  --od-hairline: color-mix(in srgb, var(--surface-text) 9%, transparent);
+  --od-hairline-strong: color-mix(in srgb, var(--surface-text) 18%, transparent);
+  --od-panel: color-mix(in srgb, var(--surface-card) 74%, transparent);
+  --od-panel-raised: color-mix(in srgb, var(--surface-card) 62%, transparent);
+  --od-hover: color-mix(in srgb, var(--surface-text) 7%, transparent);
+  --od-glow-a: color-mix(in srgb, var(--market-floor) 26%, transparent);
+  --od-glow-b: color-mix(in srgb, var(--state-info) 20%, transparent);
+  --od-glow-c: color-mix(in srgb, var(--state-success) 12%, transparent);
+  --od-ease: 140ms ease;
+  min-height: 0;
+  background-color: var(--surface-bg);
+  background-image:
+    radial-gradient(ellipse 60% 55% at 12% 8%, var(--od-glow-a), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 88% 30%, var(--od-glow-b), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 105%, var(--od-glow-c), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Translucent panels over the glow, hairline borders, no heavy shadows */
+.od-z1,
+.od-z4,
+.od-chart,
+.od-insight {
+  background: var(--od-panel);
+  border-color: var(--od-hairline);
+  box-shadow: none;
+}
+
+.od-z2 {
+  background: color-mix(in srgb, var(--surface-card) 60%, transparent);
+  border-bottom-color: var(--od-hairline);
+}
+
+.od-card,
+.od-kpis li,
+.od-lane,
+.od-bubble,
+.od-bubble-investor,
+.od-drop,
+.od-popover {
+  background: var(--od-panel-raised);
+  border-color: var(--od-hairline);
+  box-shadow: none;
+}
+
+.od-dialog {
+  background: color-mix(in srgb, var(--surface-card) 92%, transparent);
+  border-color: var(--od-hairline-strong);
+}
+
+.od-insight-max {
+  background: color-mix(in srgb, var(--surface-card) 94%, var(--surface-bg));
+}
+
+.od-chart-head,
+.od-ohlc,
+.od-insight-head,
+.od-z4-head,
+.od-model-row,
+.od-composer,
+.od-dialog-head,
+.od-queue {
+  border-color: var(--od-hairline);
+}
+
+/* Density: zone headers 13px semibold, labels 11px */
+.od-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.od-z1-body {
+  gap: 6px;
+  padding: 8px;
+}
+
+.od-lanes,
+.od-steps {
+  gap: 4px;
+}
+
+.od-lane {
+  padding: 6px 8px;
+}
+
+.od-insight-scroll {
+  gap: 6px;
+  padding: 8px;
+}
+
+.od-evidence {
+  gap: 6px;
+}
+
+.od-card {
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+.od-kpis {
+  gap: 6px;
+}
+
+.od-kpis li {
+  gap: 2px;
+  padding: 6px 8px;
+}
+
+.od-thread {
+  gap: 6px;
+}
+
+.od-dialog-body {
+  gap: 6px;
+}
+
+.od-sources,
+.od-source-block {
+  gap: 6px;
+}
+
+/* List and table rows about 28px */
+.od-table th,
+.od-table td {
+  height: 28px;
+  padding: 4px 6px;
+  border-bottom-color: var(--od-hairline);
+}
+
+.od-step button {
+  min-height: 28px;
+}
+
+/* Collapsed zones: the whole rail or strip is the expand control */
+.od-zone-collapsed {
+  cursor: pointer;
+  transition: background-color var(--od-ease), border-color var(--od-ease);
+}
+
+.od-zone-collapsed:hover {
+  background: color-mix(in srgb, var(--surface-text) 6%, var(--od-panel));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--od-hairline));
+}
+
+.od-zone-collapsed .od-rail-btn,
+.od-zone-collapsed .od-rail-icon {
+  pointer-events: none;
+}
+
+.od-root .od-rail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--surface-text);
+}
+
+.od-root .od-zone-collapsed:focus {
+  outline: none;
+}
+
+.od-root .od-zone-collapsed:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Controls: pills and segmented buttons */
+.od-root button,
+.od-root textarea,
+.od-root select,
+.od-root input {
+  border-color: var(--od-hairline-strong);
+  border-radius: 6px;
+}
+
+.od-root button {
+  border-radius: 999px;
+}
+
+.od-root .od-icon-btn {
+  border-radius: 999px;
+}
+
+.od-root .od-pills,
+.od-chart-toggle {
+  gap: 2px;
+  padding: 2px;
+  background: color-mix(in srgb, var(--surface-bg) 55%, transparent);
+  border: 1px solid var(--od-hairline);
+  border-radius: 999px;
+}
+
+.od-root .od-pills button,
+.od-chart-toggle button {
+  min-height: 22px;
+  padding: 1px 8px;
+  color: var(--surface-text2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.od-root .od-pills button:hover,
+.od-chart-toggle button:hover {
+  color: var(--surface-text);
+  background: var(--od-hover);
+  border-color: transparent;
+}
+
+.od-root .od-pills button[aria-pressed='true'],
+.od-root .od-pills button[aria-pressed='true']:hover,
+.od-chart-toggle button[aria-pressed='true'],
+.od-chart-toggle button[aria-pressed='true']:hover {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.od-root button.od-ghost {
+  background: color-mix(in srgb, var(--surface-text) 3%, transparent);
+  border-color: var(--od-hairline-strong);
+}
+
+.od-root button.od-primary,
+.od-root .od-icon-btn.od-primary {
+  border-radius: 999px;
+}
+
+.od-seg {
+  border-radius: 999px;
+  border-color: var(--od-hairline);
+  background: color-mix(in srgb, var(--surface-bg) 55%, transparent);
+}
+
+.od-root .od-seg [role='tab'] {
+  border-radius: 999px;
+  color: var(--surface-text2);
+}
+
+.od-root .od-seg [role='tab'][aria-selected='true'] {
+  color: var(--surface-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+/* Text tabs with an underlined active state */
+.od-root .od-z2 [role='tab'] {
+  border-radius: 0;
+  transition: color var(--od-ease), border-color var(--od-ease);
+}
+
+.od-root .od-z2 [role='tab'][aria-selected='true'] {
+  border-bottom-color: var(--accent);
+}
+
+/* Chips */
+.od-chip,
+.od-sample,
+.od-badge,
+.od-sim,
+.od-status {
+  border-radius: 999px;
+  border-color: var(--od-hairline-strong);
+}
+
+.od-status {
+  font-size: 11px;
+}
+
+/* Inputs */
+.od-search,
+.od-meta {
+  background: color-mix(in srgb, var(--surface-bg) 55%, transparent);
+  border-color: var(--od-hairline-strong);
+  border-radius: 6px;
+}
+
+.od-search {
+  border-radius: 999px;
+}
+
+.od-root .od-source-block input,
+.od-root .od-source-block textarea,
+.od-root .od-source-block select,
+.od-root .od-mapping select,
+.od-composer-row textarea {
+  background: color-mix(in srgb, var(--surface-bg) 55%, transparent);
+  border-color: var(--od-hairline-strong);
+  border-radius: 6px;
+}
+
+.od-drop {
+  border-style: dashed;
+  border-color: var(--od-hairline-strong);
+}
+
+/* Thin overlay scrollbars, thumb visible on hover */
+.od-root,
+.od-root * {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.od-root *:hover,
+.od-root *:focus-within {
+  scrollbar-color: color-mix(in srgb, var(--surface-text) 28%, transparent) transparent;
+}
+
+.od-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.od-root ::-webkit-scrollbar-track,
+.od-root ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.od-root ::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.od-root *:hover::-webkit-scrollbar-thumb,
+.od-root *:focus-within::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--surface-text) 28%, transparent);
+}
+
+/* Hover: subtle lift, 140ms */
+.od-root button,
+.od-card,
+.od-lane,
+.od-step button,
+.od-table tbody tr,
+.od-chip,
+.od-menu-item {
+  transition: background-color var(--od-ease), border-color var(--od-ease), color var(--od-ease);
+}
+
+.od-root button:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--od-hairline-strong));
+}
+
+.od-root button.od-ghost:hover,
+.od-root .od-icon-btn:hover {
+  background: var(--od-hover);
+}
+
+.od-card:hover {
+  background: color-mix(in srgb, var(--surface-text) 5%, var(--od-panel-raised));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--od-hairline));
+}
+
+.od-lane:hover,
+.od-step button:hover {
+  background: var(--od-hover);
+}
+
+.od-table tbody tr:hover {
+  background: var(--od-hover);
+}
+
+.od-root .od-z2 [role='tab']:hover {
+  color: var(--surface-text);
+}
+
+.od-menu-item {
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.od-menu-item:hover {
+  background: var(--od-hover);
+}
+
+/* Focus-visible ring on every interactive element */
+.od-root button:focus-visible,
+.od-root textarea:focus-visible,
+.od-root select:focus-visible,
+.od-root input:focus-visible,
+.od-root a:focus-visible,
+.od-root [tabindex]:focus-visible,
+.od-root .od-scrollable:focus-visible,
+.od-root label.od-drop:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.od-root input[type='file']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .od-root *,
+  .od-root *::before,
+  .od-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ===== r6: stronger glow, stronger hover, cool active pill, KPI strip, collapsed chart label ===== */
+
+/* Glow: three large teal / blue-green blooms on a near-black base, ~30-35% at the core.
+   Each bloom holds its core alpha out to 18% of its radius, then fades over ~900px. */
+.od-root {
+  --od-bloom-a: color-mix(in srgb, var(--market-floor) 35%, transparent);
+  --od-bloom-b: color-mix(in srgb, var(--state-success) 30%, transparent);
+  --od-bloom-c: color-mix(in srgb, var(--market-floor) 26%, transparent);
+  --od-panel: color-mix(in srgb, var(--surface-card) 52%, transparent);
+  --od-panel-raised: color-mix(in srgb, var(--surface-card) 50%, transparent);
+  background-color: var(--surface-bg);
+  background-image:
+    radial-gradient(1100px 1000px at 0% 0%, var(--od-bloom-a) 0%, var(--od-bloom-a) 18%, transparent 100%),
+    radial-gradient(1100px 1000px at 100% 30%, var(--od-bloom-b) 0%, var(--od-bloom-b) 18%, transparent 100%),
+    radial-gradient(1000px 800px at 45% 110%, var(--od-bloom-c) 0%, var(--od-bloom-c) 18%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+.od-z2 {
+  background: color-mix(in srgb, var(--surface-card) 45%, transparent);
+}
+
+/* Hover about 1.5x stronger: surface lift plus a border tint near 40% accent. */
+.od-root {
+  --od-hover: color-mix(in srgb, var(--surface-text) 11%, transparent);
+  --od-hover-border: color-mix(in srgb, var(--accent) 40%, var(--od-hairline));
+}
+
+.od-root button:hover {
+  border-color: var(--od-hover-border);
+}
+
+.od-root button.od-ghost:hover,
+.od-root .od-icon-btn:hover {
+  background: color-mix(in srgb, var(--surface-text) 12%, transparent);
+  border-color: var(--od-hover-border);
+}
+
+.od-card:hover {
+  background: color-mix(in srgb, var(--surface-text) 9%, var(--od-panel-raised));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--od-hairline));
+}
+
+.od-lane:hover,
+.od-step button:hover,
+.od-table tbody tr:hover,
+.od-menu-item:hover {
+  background: var(--od-hover);
+}
+
+.od-lane:hover,
+.od-step button:hover {
+  box-shadow: inset 0 0 0 1px var(--od-hover-border);
+}
+
+.od-zone-collapsed:hover {
+  background: color-mix(in srgb, var(--surface-text) 10%, var(--od-panel));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--od-hairline));
+}
+
+.od-root .od-pills button:hover,
+.od-chart-toggle button:hover,
+.od-root .od-seg [role='tab']:hover {
+  background: color-mix(in srgb, var(--surface-text) 11%, transparent);
+}
+
+/* Cool accent: active segmented pill is solid blue with light text. */
+.od-root:not([data-accent='bone']) .od-pills button[aria-pressed='true'],
+.od-root:not([data-accent='bone']) .od-pills button[aria-pressed='true']:hover,
+.od-root:not([data-accent='bone']) .od-chart-toggle button[aria-pressed='true'],
+.od-root:not([data-accent='bone']) .od-chart-toggle button[aria-pressed='true']:hover,
+.od-root:not([data-accent='bone']) .od-seg [role='tab'][aria-selected='true'],
+.od-root:not([data-accent='bone']) .od-seg [role='tab'][aria-selected='true']:hover {
+  color: var(--surface-text);
+  background: var(--accent-cool);
+  border-color: var(--accent-cool);
+}
+
+/* KPI strip: auto-fit columns, one-line labels, truncated values. */
+.od-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+}
+
+.od-kpis li {
+  min-width: 0;
+}
+
+.od-kpis li {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.od-kpis .od-section {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.od-kpis .od-kpi-value {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Collapsed chart strip label */
+.od-collapsed-label {
+  align-self: center;
+  color: var(--surface-text);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Cool accent: the dp logo tile is solid blue, so its letters are light (AA). */
+.od-root:not([data-accent='bone']) .od-logo {
+  color: var(--surface-text);
+}

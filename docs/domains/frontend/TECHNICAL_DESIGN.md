@@ -487,13 +487,13 @@ flowchart LR
 
 **Current patterns:** `PriceCell`, `Delta`, and `StatusBadge`. `AiOrigin`, `MessageBody`, and `ZoneFrame` are target (spec 005).
 
-Storybook (ADR-FRONTEND-008, still M-000, not built): spec 005 ships a minimal set of about 15 stories, dark theme only, compact density (Product Owner, 2026-11-17): zone states, `PriceCell`, `Delta`, `StatusBadge` and `MessageBody`. Token pages, the remaining patterns, the light theme and visual snapshots move to M-001.
+Storybook (ADR-FRONTEND-008, M-000; built in spec 005, `frontend/.storybook/`): spec 005 ships a minimal set of about 15 stories, dark theme only, compact density (Product Owner, 2026-11-17): zone states, `PriceCell`, `Delta`, `StatusBadge` and `MessageBody`. Token pages, the remaining patterns, the light theme and visual snapshots move to M-001.
 
 ### 8.3 i18n and locale seam (Target M-000, ADR-FRONTEND-005)
 
 ```ts
 // platform/i18n — passthrough until adoption
-export type MessageKey = keyof typeof messages;      // messages/vi-VN.ts is the launch catalogue (Product Owner 2026-11-13)
+export type MessageKey = keyof typeof messages;      // launch: English chrome catalogue (e.g. messages/en.ts) + Vietnamese data catalogue (ADR-FRONTEND-005 amendment, Product Owner 2026-12-15); was messages/vi-VN.ts (2026-11-13)
 export function t(key: MessageKey, params?: Record<string, string | number>): string;
 
 // platform/format — the only place numbers and dates are formatted (custom number formatters; Intl for dates only)

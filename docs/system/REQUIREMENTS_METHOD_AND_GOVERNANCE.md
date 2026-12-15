@@ -105,6 +105,7 @@ A pitch shapes a Milestone into a bet. It is the translation between the product
 - **Which side wins.** The pitch header's Milestone field is authoritative; the Pitches cell in the product roadmap is navigation only and is updated whenever a pitch is shaped, renamed or cut. If they disagree, fix the roadmap cell. The `M-nnn-` prefix of a pitch file never changes; only the slug may.
 - **Scope check.** A Milestone's SRS IDs are its target scope. Every SR / SNR line a pitch lists must be one of its Milestone's SRS IDs; a line outside that set needs the Milestone row updated first. A Milestone is covered once each of its SRS IDs is claimed by some pitch.
 - **References** are side links for context only (architecture, IA map, Journeys); they are not part of the requirement chain. References list links only. Each ADR carries its current status in brackets; any ADR that is not Accepted is repeated under Rabbit holes.
+- **Pre-spec design proposals.** During pre-spec UX-UI exploration, a pitch may list design rows (`Sn-Dk`, Tier `D`) marked **proposed (pre-spec)**. Their Given/When/Then text is a draft for comparison and is **not acceptance**. It becomes acceptance only when the slice `spec.md` copies the decided row into its 'UX acceptance criteria' and lists the row in `rows:`. The pitch row then links to that spec and its DDR.
 - **Ranking file:** `specs/pitches/README.md` is the ordered list chosen at the betting table, not a weighted score. Rows are ordered by Rank only, not grouped by Milestone. Columns: Rank, Pitch (link), Milestone + priority, Status, Appetite, Why now (one line), Readiness (what is ready, and what blocks the rest: ADR status, identity slice or open item), Last re-ranked. An optional RICE column (Reach × Impact × Confidence ÷ Effort) may be shown; it is advisory only and its values are marked as estimates.
 
 ### 2.4 Slice header template (top of each spec-kit `spec.md`)
@@ -125,7 +126,7 @@ A pitch shapes a Milestone into a bet. It is the translation between the product
 - UX-1 (SR-…): Given … When … Then …
 ```
 
-Given/When/Then acceptance lives only here, never in the pitch. Each UX acceptance criterion is a Given/When/Then scenario owned by the UX Designer and maps to at least one test, per the [Verification and Traceability Strategy](../testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md) §4. A quick slice (≤ 2 days) may skip the pitch but never the header.
+Given/When/Then acceptance lives only here, never in the pitch. Proposed (pre-spec) design rows in a pitch are drafts, not acceptance (see §2.3). Each UX acceptance criterion is a Given/When/Then scenario owned by the UX Designer and maps to at least one test, per the [Verification and Traceability Strategy](../testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md) §4. UX acceptance criteria may cite `ddr: [DDR-nnn]`; `ddr:` is informational, and the doc-sync gate checks `rows:`. A quick slice (≤ 2 days) may skip the pitch but never the header.
 
 ## 3. Change Classification and Approval Path
 

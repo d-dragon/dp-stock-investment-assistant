@@ -36,6 +36,7 @@ Each slice stores evidence under its `specs/NNN-<slug>/checklists/`: the command
 - Every Given/When/Then scenario in a slice maps to at least one automated test (or a recorded manual check where automation is not yet possible).
 - Each test names the SRS ID it proves (in the test name, docstring or evidence table).
 - Trace scope (P0 + P1) is set in [Requirements Method and Governance](../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §4.
+- Design rows (`Sn-Dk`, Tier `D`): the D8 acceptance note goes in the slice `review.md`. It records how the promoted story compares with the locked evidence, and any accepted differences, which are recorded in the DDR ([UX-UI Design Workflow](../domains/frontend/UX_UI_DESIGN_WORKFLOW.md) D8).
 
 ## 5. Release Gate Criteria
 

@@ -18,6 +18,7 @@ description: "Task list template for feature implementation"
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
+- Design-row tasks carry the row ID (`Sn-Dk`) and the locked revision (`r<n>`)
 
 ## Path Conventions
 
