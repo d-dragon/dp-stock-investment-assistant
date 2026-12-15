@@ -4,6 +4,8 @@ pitch: M-nnn-X
 slices: [Bn]
 rows: [Bn-D1]
 deferred_rows: []
+# ddr: design decision records for D rows, e.g. [DDR-001]. Informational: the doc-sync gate does not read ddr:. The gate checks rows:, so list every claimed design row in rows:.
+ddr: []
 ---
 # Feature Specification: [FEATURE NAME]
 

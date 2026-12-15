@@ -40,6 +40,8 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
+Design rows (if the slice claims any): DDR decided; lock `<ROW>.r<n>` hash matches the DDR `lock:` stamp.
+
 [Gates determined based on constitution file]
 
 ## Project Structure

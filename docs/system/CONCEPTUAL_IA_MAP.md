@@ -291,6 +291,8 @@ All IA questions are decided. New questions go in an "Open questions" list here 
 | 5 | Price chart in Sandbox Z3? | Yes: the Sandbox chart lock (§2.4). | 2026-09-23 |
 | 6 | Where do Z1 and Z2 sit? | Layout lock (§2.6). | 2026-09-23 (simplified 2026-09-25) |
 
+*Note 2026-12-14 (Product Owner):* for the M-001 design workflow pilot, the Z1 Lifecycle cue is an **empty frame of stages**, as the M-001 pitch S1 states. The "current stage marked" cue in §2.2 is **deferred**, not dropped; revisit it after the pilot.
+
 Frames and journeys that prove §7 and these decisions: [Journeys v1.0.0](./USER_JOURNEYS_WITH_WIREFRAMES.md) (J-TFI-1 / J-TFI-2; W1–W6, W2b, W3b).
 
 ---

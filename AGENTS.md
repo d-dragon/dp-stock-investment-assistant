@@ -10,6 +10,7 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 
 ## Safety rules (read first)
 - **Never edit the main working tree.** It holds many uncommitted changes. Make every edit in a named git worktree.
+- After the M-001 pilot, agent edits go in named worktrees on the assigned branch, as the rule above says (D-f applies to the pilot only).
 - **No commits, pushes, PRs or branch deletions without Phan's explicit approval** given for that action.
 - **Never touch `main`/`master`.** Work only on the branch Phan assigns for the task; if none is named, ask before writing.
 - Don't stage unrelated changes. In particular, leave the existing `.github/prompts` deletions out unless Phan asks for them.
@@ -100,6 +101,7 @@ Repo-wide fallback: `.github/copilot-instructions.md`.
 5. Run the doc-sync gate (`speckit.doc-sync.gate`) after plan, implement and verify. It regenerates `specs/spec-sync-status.md`, the agent and system SRS reverse reports (`docs/domains/agent/SRS_SPEC_TRACEABILITY.md`, `docs/system/SRS_SPEC_TRACEABILITY.md`) and the `pitch-trace` block. It fails on a must-have row with no spec, a link to a nonexistent row ID, or a spec Status that differs from the derived status. Rows moved to a later Milestone are deferred, not orphans. The same run lists which spec delivers each pitch slice (`slice_delivery`, and the "Pitch delivery" table in `specs/spec-sync-status.md`). An unclaimed slice is a warning, and a claim on a slice the pitch doesn't have fails the gate. Commit the regenerated files with the change.
 6. Each spec is registered under `features:` by the Traceability Manager. Set `srs_mapping.srs` to `system` or `agent`, with `baseline_version` equal to that SRS's version in `srs_documents`. An unmapped spec is excluded from the gate until it is mapped.
 7. Keep sessions compact between phases. Full method: `docs/spec-driven development (SDD)/spec-kit HOW-TO.md`.
+8. Pre-spec design rows (`Sn-Dk`, Tier `D`, marked "proposed (pre-spec)") are explored and decided through the UX-UI design workflow before `speckit.specify`; the slice spec claims them in `rows:` and may cite `ddr: [DDR-nnn]`.
 
 ## Docs map (authority order: product/system → architecture → ADRs → domain design)
 - Product: `docs/system/PRODUCT_SPECIFICATION.md`, `CONCEPTUAL_IA_MAP.md`, `USER_JOURNEYS_WITH_WIREFRAMES.md`, `SYSTEM_REQUIREMENTS_SPECIFICATION.md`, `REQUIREMENTS_METHOD_AND_GOVERNANCE.md`
@@ -112,6 +114,7 @@ Repo-wide fallback: `.github/copilot-instructions.md`.
   - ADR-SYS-004 Data pipeline & records (Accepted)
   - ADR-SYS-005 External AI agent access (Proposed)
 - Domain design: `docs/domains/{agent,backend,data,frontend}/TECHNICAL_DESIGN.md`, plus the agent SRS
+- UX-UI design: `docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md` (steps D1–D9) and `docs/domains/frontend/design-decisions/` (DDR index, DWF decision record, design gap backlog)
 - Operations/testing: `docs/operations/OPERATIONS_AND_RELEASE_POLICY.md`, `docs/testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md`
 - Treat research, proposals and benchmarks (`docs/research/`, `docs/study-hub/`, `*_PROPOSAL*`) as non-authoritative input.
 

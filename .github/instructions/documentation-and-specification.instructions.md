@@ -34,6 +34,7 @@ applyTo: "docs/**,specs/**,.github/instructions/*.md,.github/copilot-instruction
 ## Authority Boundaries and Reconciliation
 - Requirements belong in SRS documents, not in ADRs.
 - Decisions belong in ADRs, not in SRS or technical design docs.
+- Design decision records (DDR-nnn) live in `docs/domains/frontend/design-decisions/`. They record pre-spec UX-UI decisions and are distinct from ADRs; see the [UX-UI Design Workflow](../../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md).
 - Realization details belong in technical design docs, not in ADRs or the master SRS.
 - Schemas and payload shapes belong in executable contracts such as OpenAPI or JSON Schema.
 - Runbooks own operational procedures, rollout, recovery, reconciliation, and support workflows.

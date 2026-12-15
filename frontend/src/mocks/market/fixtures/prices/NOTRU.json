@@ -1,0 +1,18 @@
+{
+  "symbol": "NOTRU",
+  "exchange": "UPCOM",
+  "interval": "1m",
+  "tradingDate": "2026-11-12",
+  "bars": [],
+  "reference": 12100,
+  "ceiling": 13900,
+  "floor": 10300,
+  "tick": 100,
+  "asOf": "2026-11-12T15:00:00+07:00",
+  "source": "mock",
+  "flags": {
+    "noTrades": true
+  },
+  "previousClose": 12300,
+  "assumption": "UPCoM with no trades: the next day's reference rule is unverified; this fixture assumes the previous reference is kept (Researcher spec R7.4)."
+}

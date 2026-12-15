@@ -52,6 +52,8 @@ Leave `VITE_API_BASE_URL` empty so calls stay on the same origin. `VITE_STREAM_I
 
 Module folders are `features/` and `platform/`. The shell is `app/` (the current chat shell still lives in `src/App.tsx` until the shell slice). Shared UI is `design-system/`.
 
+Design exploration: `design-lab/` holds pre-spec layout variants as Storybook stories. See [design-lab/README.md](design-lab/README.md) and the [UX-UI Design Workflow](../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md).
+
 ## Layout
 
 ```text

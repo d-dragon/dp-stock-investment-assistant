@@ -1,0 +1,16 @@
+{
+  "symbol": "NOTRD",
+  "exchange": "HOSE",
+  "interval": "1m",
+  "tradingDate": "2026-11-12",
+  "bars": [],
+  "reference": 23450,
+  "ceiling": 25050,
+  "floor": 21850,
+  "tick": 50,
+  "asOf": "2026-11-12T15:00:00+07:00",
+  "source": "mock",
+  "flags": {
+    "noTrades": true
+  }
+}

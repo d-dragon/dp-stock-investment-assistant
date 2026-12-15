@@ -15,3 +15,5 @@ Follow the same rules as `frontend/AGENTS.md`. Governing sections: `docs/domains
 - Lint rules 1–3, as B1 enables them: dependency direction `app` → `features` → `platform` / `design-system`; no sibling-feature or deep imports; only `platform` talks to the Backend.
 
 Do not recommend Create React App, Jest, `REACT_APP_*`, or Socket.IO.
+
+Design rows and `frontend/design-lab/` variants follow the [UX-UI Design Workflow](../../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md).
