@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-14T08:35:00+07:00",
+  "updatedAt": "2026-12-15T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-15",
+      "date": "2026-12-15",
+      "title": "Nhật ký 15/12 — Prior 1.662,02 xanh nhẹ, ngoại ~-400 tỷ HDB, US -1,15%, Asia thấp hơn, mở cửa thứ Ba",
+      "status": "preopen",
+      "weekId": "2026-W51",
+      "weekPath": "2026-12/week-51.json",
+      "dayPath": "2026-12/d/2026-12-15.json",
+      "newsPath": "2026-12/n/2026-12-15.json",
+      "analysisPath": "2026-12/a/2026-12-15.md",
+      "path": "index.html#/2026-12-15"
+    },
     {
       "id": "daily-brief-2026-12-14",
       "date": "2026-12-14",

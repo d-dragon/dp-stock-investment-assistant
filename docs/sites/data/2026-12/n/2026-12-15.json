@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "items": [
+    {
+      "id": "n-2026-12-15-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index đóng cửa 1.662,02 (+0,12%) phiên 14/12, thanh khoản HoSE ~12.743 tỷ",
+      "url": "https://stockbiz.vn/en/news/blue-chips-prop-up-the-vn-index-as-investors-remain-on-the-sidelines/43147812",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-14T16:53:00+07:00",
+      "tickers": [
+        "VHM",
+        "VJC"
+      ],
+      "excerpt": "Blue chips VHM +5.28% VJC +4.51% giữ sắc xanh dù bán cuối phiên.",
+      "whyImpact": "Prior close chính thức cho pre-open 15/12."
+    },
+    {
+      "id": "n-2026-12-15-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại bán ròng ~400 tỷ HoSE phiên 14/12, HDB bị xả ~696 tỷ",
+      "url": "https://stockbiz.vn/en/news/a-bank-stock-sees-nearly-vnd-700-billion-in-foreign-investor-selling-on-december-14/43146895",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-14T15:22:00+07:00",
+      "tickers": [
+        "HDB",
+        "VHM"
+      ],
+      "excerpt": "Bán ròng thứ ba liên tiếp; loại HDB thì ngoại mua ròng.",
+      "whyImpact": "Dòng ngoại tập trung một mã bank, không broad."
+    },
+    {
+      "id": "n-2026-12-15-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "news",
+      "board": "global",
+      "title": "Wall Street giảm >1% phiên 14/12: SPX -1,15% Nasdaq -1,18% do AI/chip",
+      "url": "https://www.reuters.com/business/us-stock-futures-muted-ai-stocks-steady-after-selloff-2026-12-14/",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-14T16:00:00+07:00",
+      "excerpt": "Nvidia -3.1%, chip index -3.1%.",
+      "whyImpact": "Overnight risk-off truyền sang Asia/VN."
+    },
+    {
+      "id": "n-2026-12-15-004",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 4,
+      "kind": "market",
+      "board": "global",
+      "title": "Asia mở cửa thấp hơn: Nikkei ~-0,8%, HSI night futures 22157 (-0,6%)",
+      "url": "https://www.cnbctv18.com/market/asian-market-trades-lower-as-ai-chipmakers-fall-despite-strong-oracle-results-nikkei-kospi-hang-seng-20054521.htm",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-15T06:48:00+07:00",
+      "excerpt": "Theo US selloff AI.",
+      "whyImpact": "Gợi ý gap risk cho VN sáng 15/12."
+    },
+    {
+      "id": "n-2026-12-15-005",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 5,
+      "kind": "macro",
+      "board": "vn",
+      "title": "Tự doanh mua ròng ~846 tỷ phiên 14/12 chủ yếu thỏa thuận",
+      "url": "https://24hmoney.vn/posts/tu-doanh-dao-chieu-sau-chuoi-ban-rong-vn-index-giu-sac-xanh-c1a2870307.html",
+      "sourceId": "src-24h",
+      "publishedAt": "2026-12-14T18:05:00+07:00",
+      "excerpt": "Khớp lệnh bán nhẹ, thỏa thuận mua lớn.",
+      "whyImpact": "Đối trọng ngoại bán, nhưng không phải active demand."
+    },
+    {
+      "id": "n-2026-12-15-006",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 6,
+      "kind": "news",
+      "board": "global",
+      "title": "DXY ~105,9 cao 21 tháng, Fed hike bets",
+      "url": "https://worldmacronews.com/news",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-15T03:15:00+07:00",
+      "excerpt": "USD mạnh, AUD yếu.",
+      "whyImpact": "Áp lực tỷ giá/FX lên VN."
+    },
+    {
+      "id": "n-2026-12-15-007",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 7,
+      "kind": "community",
+      "board": "vn",
+      "title": "Community FireAnt/newF319 thin quanh phiên xanh nhẹ",
+      "url": "https://fireant.vn/cong-dong/moi-nhat",
+      "sourceId": "src-fireant",
+      "publishedAt": "2026-12-15T08:00:00+07:00",
+      "excerpt": "Ít thread nóng.",
+      "whyImpact": "Sentiment color only."
+    },
+    {
+      "id": "n-2026-12-15-008",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 8,
+      "kind": "news",
+      "board": "vn",
+      "title": "VHM +5,28% đóng góp chính, VIC áp lực",
+      "url": "https://vneconomy.vn/khoi-ngoai-lai-ban-rong-gan-400-ty-dong-mot-co-phieu-ngan-hang-bi-xa-manh-nhat.htm",
+      "sourceId": "src-vneconomy",
+      "publishedAt": "2026-12-14T23:10:00+07:00",
+      "tickers": [
+        "VHM",
+        "VIC"
+      ],
+      "excerpt": "Phân hóa bluechip.",
+      "whyImpact": "Trọng số nhóm Vingroup."
+    }
+  ]
+}

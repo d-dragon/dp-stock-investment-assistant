@@ -1,0 +1,26 @@
+{
+  "market": {
+    "vnindex_prior": 1662.02,
+    "change_pts": 1.92,
+    "change_pct": 0.12,
+    "hose_value_bn": 12743,
+    "foreign_hose_net_bn": -400,
+    "proprietary_net_bn": 846,
+    "note": "HDB foreign sell ~696 Bn dominant; proprietary mostly put-through"
+  },
+  "news_events": [
+    "VN-Index +1.92 pts to 1662.02 on Dec 14, bluechips VHM/VJC support",
+    "Foreign net sell ~400 Bn HoSE third consecutive session",
+    "US SPX -1.15% NDX -1.18% on AI/chip concerns Dec 14",
+    "Asia open lower Nikkei ~-0.8% HSI futures ~-0.6%"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin"
+  },
+  "gaps": [
+    "proprietary detail beyond headline",
+    "exact retail net"
+  ]
+}

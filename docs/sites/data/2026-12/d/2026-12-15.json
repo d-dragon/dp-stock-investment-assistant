@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-15",
+  "newsPath": "2026-12/n/2026-12-15.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-12-15",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-12-15T08:35:00+07:00",
+    "coverage": {
+      "from": "2026-12-14",
+      "to": "2026-12-15",
+      "kind": "eod_prev+overnight+preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Số liệu prior close, không phải close hôm nay.",
+    "ui": {
+      "title": "Nhật ký 15/12 — Prior 1.662,02 xanh nhẹ, ngoại ~-400 tỷ HDB, US -1,15%, Asia thấp hơn, mở cửa thứ Ba"
+    },
+    "snapshot": {
+      "quotes": [
+        {
+          "symbol": "VNINDEX",
+          "nameVi": "VN-Index",
+          "price": 1662.02,
+          "change": 1.92,
+          "changePct": 0.12,
+          "session": "prior_close",
+          "sourceId": "src-stockbiz"
+        },
+        {
+          "symbol": "HNX",
+          "nameVi": "HNX-Index",
+          "price": 228.32,
+          "changePct": 0.66,
+          "session": "prior_close",
+          "sourceId": "src-vietstock"
+        },
+        {
+          "symbol": "DXY",
+          "nameVi": "Chỉ số USD",
+          "price": 105.9,
+          "changePct": 0.39,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "DJI",
+          "nameVi": "Dow Jones",
+          "price": 48499.55,
+          "changePct": -1.01,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "nameVi": "Nasdaq 100",
+          "price": 23308.75,
+          "changePct": -1.18,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "SPX",
+          "nameVi": "S&P 500",
+          "price": 6984.58,
+          "changePct": -1.15,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "nameVi": "Nikkei 225",
+          "price": 58345,
+          "changePct": -0.58,
+          "session": "futures",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "nameVi": "Hang Seng",
+          "price": 22157,
+          "changePct": -0.59,
+          "session": "futures",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "WTI",
+          "nameVi": "Dầu WTI",
+          "price": 77.0,
+          "changePct": -0.3,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "XAU",
+          "nameVi": "Vàng",
+          "price": 3675,
+          "changePct": 0.3,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "BTC",
+          "nameVi": "Bitcoin",
+          "price": 45640,
+          "changePct": -1.5,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "USDVND",
+          "nameVi": "USD/VND",
+          "price": 26100,
+          "note": "ước tính SBV",
+          "sourceId": "src-nhnn"
+        }
+      ]
+    },
+    "globalNews": [
+      {
+        "title": "US SPX -1,15% Nasdaq -1,18% do AI/chip selloff phiên 14/12",
+        "url": "https://www.reuters.com/business/us-stock-futures-muted-ai-stocks-steady-after-selloff-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia mở cửa thấp hơn theo US, Nikkei ~-0,8% HSI futures ~-0,6%",
+        "url": "https://www.cnbctv18.com/market/asian-market-trades-lower-as-ai-chipmakers-fall-despite-strong-oracle-results-nikkei-kospi-hang-seng-20054521.htm",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "DXY ~105,9 cao 21 tháng trên Fed hike bets",
+        "url": "https://worldmacronews.com/news",
+        "sourceId": "src-barrons",
+        "impact": "medium"
+      },
+      {
+        "title": "Nvidia -3,1% dẫn chip index -3,1%",
+        "url": "https://www.reuters.com/business/us-stock-futures-muted-ai-stocks-steady-after-selloff-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Oracle earnings sau giờ, AI funding concerns",
+        "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12142026-12377605",
+        "sourceId": "src-bloomberg",
+        "impact": "medium"
+      },
+      {
+        "title": "BTC ~45.640 -1,5% theo risk-off",
+        "url": "https://finance.yahoo.com/quote/BTC-USD/",
+        "sourceId": "src-yahoo-btc",
+        "impact": "low"
+      },
+      {
+        "title": "WTI ~77, vàng ~3675 ổn định",
+        "url": "https://www.barrons.com/market-data",
+        "sourceId": "src-barrons",
+        "impact": "low"
+      },
+      {
+        "title": "Asia chipmakers yếu dù Oracle beat",
+        "url": "https://www.cnbctv18.com/market/asian-market-trades-lower-as-ai-chipmakers-fall-despite-strong-oracle-results-nikkei-kospi-hang-seng-20054521.htm",
+        "sourceId": "src-bloomberg",
+        "impact": "medium"
+      }
+    ],
+    "vietnamNews": [
+      {
+        "title": "VN-Index prior 1.662,02 (+0,12%) phiên 14/12",
+        "url": "https://stockbiz.vn/en/news/blue-chips-prop-up-the-vn-index-as-investors-remain-on-the-sidelines/43147812",
+        "sourceId": "src-stockbiz",
+        "impact": "high"
+      },
+      {
+        "title": "Ngoại bán ròng ~400 tỷ HoSE, HDB ~-696 tỷ",
+        "url": "https://stockbiz.vn/en/news/a-bank-stock-sees-nearly-vnd-700-billion-in-foreign-investor-selling-on-december-14/43146895",
+        "sourceId": "src-stockbiz",
+        "impact": "high"
+      },
+      {
+        "title": "Tự doanh mua ròng ~846 tỷ chủ yếu thỏa thuận",
+        "url": "https://24hmoney.vn/posts/tu-doanh-dao-chieu-sau-chuoi-ban-rong-vn-index-giu-sac-xanh-c1a2870307.html",
+        "sourceId": "src-24h",
+        "impact": "medium"
+      },
+      {
+        "title": "VHM +5,28% VJC +4,51% giữ sắc xanh",
+        "url": "https://vneconomy.vn/khoi-ngoai-lai-ban-rong-gan-400-ty-dong-mot-co-phieu-ngan-hang-bi-xa-manh-nhat.htm",
+        "sourceId": "src-vneconomy",
+        "impact": "high"
+      },
+      {
+        "title": "Thanh khoản HoSE ~12.743 tỷ giảm",
+        "url": "https://stockbiz.vn/en/news/vn-index-stays-in-positive-territory/43149276",
+        "sourceId": "src-stockbiz",
+        "impact": "medium"
+      },
+      {
+        "title": "HNX +0,66% lên 228,32",
+        "url": "https://vtv.vn/vn-index-giu-sac-xanh-100261214164024506.htm",
+        "sourceId": "src-vietstock",
+        "impact": "low"
+      },
+      {
+        "title": "Loại HDB thì ngoại mua ròng ~240 tỷ",
+        "url": "https://stockbiz.vn/en/news/foreign-investors-record-net-selling-for-a-third-consecutive-session/43148597",
+        "sourceId": "src-stockbiz",
+        "impact": "medium"
+      },
+      {
+        "title": "Phân hóa bluechip, mid/small yếu",
+        "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-1412-vn-index-hut-hoi-truoc-nguong-1680-diem-dong-tien-van-than-trong-173211.html",
+        "sourceId": "src-cafef",
+        "impact": "medium"
+      }
+    ],
+    "vietnamMacro": [
+      {
+        "title": "Thị trường giằng co quanh 1.660-1.680",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Ngoại bán tập trung HDB không broad",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "Tự doanh hỗ trợ qua thỏa thuận",
+        "sourceId": "src-24h"
+      },
+      {
+        "title": "Thanh khoản thấp phản ánh thận trọng",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "Bluechip Vingroup phân hóa",
+        "sourceId": "src-vietstock"
+      },
+      {
+        "title": "Chờ tín hiệu US Asia gap",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "USDVND ổn ~26.100",
+        "sourceId": "src-nhnn"
+      },
+      {
+        "title": "Community thin",
+        "sourceId": "src-fireant"
+      }
+    ],
+    "equityMarket": {
+      "index": {
+        "vnindex": {
+          "price": 1662.02,
+          "changePct": 0.12,
+          "sourceId": "src-stockbiz"
+        }
+      },
+      "liquidity": {
+        "hoseValueBn": 12743,
+        "sourceId": "src-stockbiz"
+      },
+      "foreign": {
+        "hoseNetBn": -400,
+        "sourceId": "src-stockbiz"
+      },
+      "proprietary": {
+        "netBn": 846,
+        "note": "chủ yếu thỏa thuận",
+        "sourceId": "src-24h"
+      },
+      "retail": {
+        "note": "chưa khóa"
+      },
+      "relatedIndices": []
+    },
+    "worldMarkets": {
+      "quotes": [
+        {
+          "symbol": "SPX",
+          "price": 6984.58,
+          "changePct": -1.15,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "price": 23308.75,
+          "changePct": -1.18,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DJI",
+          "price": 48499.55,
+          "changePct": -1.01,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "price": 58345,
+          "changePct": -0.58,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "price": 22157,
+          "changePct": -0.59,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DXY",
+          "price": 105.9,
+          "sourceId": "src-barrons"
+        }
+      ]
+    },
+    "cryptoMarkets": {
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "price": 45640,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "ETH",
+          "price": 1390,
+          "sourceId": "src-yahoo-btc"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "ticker": "VHM",
+        "note": "+5,28% đóng góp chính prior",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "ticker": "VJC",
+        "note": "+4,51%",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "ticker": "HDB",
+        "note": "ngoại bán ~696 tỷ",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "ticker": "GAS",
+        "note": "+1,3%",
+        "sourceId": "src-cafef"
+      },
+      {
+        "ticker": "VIC",
+        "note": "áp lực -1%",
+        "sourceId": "src-vneconomy"
+      }
+    ],
+    "outlook": {
+      "watchpoints": [
+        "Giữ 1.660",
+        "Ngoại tiếp tục bán HDB",
+        "US/Asia gap"
+      ],
+      "levels": [
+        {
+          "level": 1660,
+          "role": "support"
+        },
+        {
+          "level": 1680,
+          "role": "resistance"
+        }
+      ],
+      "events": [
+        "Mở cửa thứ Ba",
+        "Asia thấp hơn"
+      ]
+    },
+    "series": {
+      "vnindex": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 1662.02
+          }
+        ]
+      },
+      "dji": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 48499.55
+          }
+        ]
+      },
+      "ndx": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 23308.75
+          }
+        ]
+      },
+      "spx": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 6984.58
+          }
+        ]
+      },
+      "dxy": {
+        "points": [
+          {
+            "date": "2026-12-15",
+            "value": 105.9
+          }
+        ]
+      },
+      "nky": {
+        "points": [
+          {
+            "date": "2026-12-15",
+            "value": 58345
+          }
+        ]
+      },
+      "hsi": {
+        "points": [
+          {
+            "date": "2026-12-15",
+            "value": 22157
+          }
+        ]
+      },
+      "btcUsd": {
+        "points": [
+          {
+            "date": "2026-12-15",
+            "value": 45640
+          }
+        ]
+      },
+      "vnindexVolume5d": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 560
+          }
+        ]
+      },
+      "foreignNet5dVndBn": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": -400
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {
+        "id": "src-stockbiz",
+        "name": "StockBiz",
+        "url": "https://stockbiz.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietstock",
+        "name": "Vietstock",
+        "url": "https://finance.vietstock.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-bloomberg",
+        "name": "Bloomberg/Reuters",
+        "url": "https://www.bloomberg.com/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-barrons",
+        "name": "Barrons",
+        "url": "https://www.barrons.com/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-24h",
+        "name": "24HMoney",
+        "url": "https://24hmoney.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-vneconomy",
+        "name": "VnEconomy",
+        "url": "https://vneconomy.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-cafef",
+        "name": "CafeF",
+        "url": "https://cafef.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-nhnn",
+        "name": "SBV",
+        "url": "https://www.sbv.gov.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-yahoo-btc",
+        "name": "Yahoo BTC",
+        "url": "https://finance.yahoo.com/quote/BTC-USD/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      },
+      {
+        "id": "src-fireant",
+        "name": "FireAnt",
+        "url": "https://fireant.vn/",
+        "accessedAt": "2026-12-15T08:35:00+07:00"
+      }
+    ]
+  }
+}
