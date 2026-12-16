@@ -1,0 +1,25 @@
+{
+  "market": {
+    "vnindex_prior": 1659.18,
+    "change": -2.84,
+    "changePct": -0.17,
+    "hose_value_bn": 16302,
+    "foreign_hose_net_bn": 125,
+    "proprietary_net_bn": -202,
+    "hnx": 226.35
+  },
+  "news_events": [
+    "VN-Index 1.659,18 (-0,17%) phiên 15/12, phân hóa, mid/small mạnh",
+    "Ngoại đảo chiều mua ròng ~125 tỷ HoSE, FPT ~+136, MSB ~-118",
+    "Tự doanh bán ròng ~202 tỷ chủ yếu thỏa thuận, GMD ~-166",
+    "US SPX -1,30% DJI -1,62% Nasdaq -0,87% low since April",
+    "Asia futures thấp: Nikkei ~-1% HSI ~-0,6%"
+  ],
+  "sentiment": {
+    "community": "thin"
+  },
+  "gaps": [
+    "proprietary prints vary slightly 201-202",
+    "DXY ~105.8-106"
+  ]
+}
