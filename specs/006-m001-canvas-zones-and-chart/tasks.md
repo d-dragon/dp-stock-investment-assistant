@@ -96,14 +96,14 @@ Delivered by T003 and T006. No further file.
 
 **Independent Test**: `frontend/src/test/s1d1-catalogue.test.ts` reads the design lab from disk and does not import it. It fails if `ZoneLayout/S1-D1` is missing, if `Final1920`, `Final1440x768`, or `Final1920Bone` is missing, or if the lock record or the hi-fi spec is missing. `frontend/src/app/layout/insightStudio.test.tsx` renders the workspace at 1920 px and requires the studio landmarks. It does not read the lock PNG. `frontend/src/test/b5-story-bound.test.ts` still sees 11 to 15 stories under `src` only. `frontend/src/app/layout/WorkspaceShell.s1.test.tsx` at 1920 px still shows four zones, both tracks, and the dot-and-border mark.
 
-### Withdrawn. Do not repeat.
+### Withdrawn history. Not tasks.
 
-These tasks removed the story. T022 restores it. Leave the boxes checked. Do not run them again.
+T011 through T014 were withdrawn on 2026-12-16. They told an implement pass to remove the live story. They have no checkbox. Do not restore them as tasks, and do not run them. T022 through T025 replaced them, and those tasks stay checked.
 
-- [x] T011 [US6] Add a failing filesystem test in `frontend/src/test/s1d1-catalogue.test.ts` for S1-D1 r1. It must not import `frontend/design-lab`. It fails while `frontend/design-lab/S1-D1/OptionD.stories.tsx` still exports `Final1920`, `Final1440x768`, and `Final1920Bone` under `ZoneLayout/S1-D1`. It also fails if `frontend/design-lab/figma/locked/S1-D1.r1.lock.json` or `frontend/design-lab/figma/s1d1-optionD.final.hifi.json` is missing, if `frontend/.storybook/main.ts` drops the `design-lab/**/*.stories.tsx` glob, or if a new story file under `frontend/src` is titled `ZoneLayout/S1-D1`. Do not use a row ID in the test name.
-- [x] T012 [US6] After T011 fails, remove `frontend/design-lab/S1-D1/OptionD.stories.tsx`, `frontend/design-lab/S1-D1/shared.tsx`, and `frontend/design-lab/S1-D1/optionD/`. Leave `frontend/design-lab/figma/` and `frontend/.storybook/main.ts` in place. Do not add a story under `frontend/src`.
-- [x] T013 [P] [US6] Update `frontend/design-lab/README.md` so it no longer presents `ZoneLayout/S1-D1` or `OptionD.stories.tsx` as live. Keep the sentences for `frontend/design-lab/figma/locked/S1-D1.r1.lock.json` and `frontend/design-lab/figma/s1d1-optionD.final.hifi.json`.
-- [x] T014 [US6] Run the proof in `specs/006-m001-canvas-zones-and-chart/quickstart.md` from `frontend/`: the unit command (including `frontend/src/test/s1d1-catalogue.test.ts` and `frontend/src/test/b5-story-bound.test.ts`), `npx tsc --noEmit`, eslint on the touched files, and `npx tsc --noEmit -p design-lab/tsconfig.json`. FR-012: the same pass must leave `backend/`, `docs/**`, Accepted ADRs, `main`, DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` unchanged.
+- T011 wrote a catalogue test that failed while the story file still exported the named stories.
+- T012 removed the story tree after that test failed.
+- T013 rewrote the lab readme so the story was no longer presented as live.
+- T014 ran the quickstart against that removed catalogue.
 
 ### Tests for User Story 6
 
@@ -205,7 +205,7 @@ S3-D2 and S3-D3 stay proposed until the SR-1.3.5 amendment is approved. They are
 - Phases 2 through 7 are already done.
 - Phase 10 (T015–T021) is already done. The open correction does not rebuild it and does not depend on re-running it.
 - User Story 6 depends on that shell and that chart staying in place. It does not depend on the carried rows.
-- T011–T014 are withdrawn history. They removed the story. Do not repeat them. Their old order was T012 after T011, T013 in parallel with T012, and T014 after both.
+- T011 through T014 are a history note with no checkbox. Do not restore them. Their old order was T012 after T011, T013 in parallel with T012, and T014 after both.
 - T023 depends on T022 failing because the story is missing.
 - T024 edits a different file and can run in parallel with T023 after T022.
 - T025 depends on T022, T023, and T024. That wave is done.

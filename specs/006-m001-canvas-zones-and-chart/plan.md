@@ -12,7 +12,7 @@ This pass catches up constitution 2.8.0 (Principle VIII), the 2026-12-16 clarifi
 
 The 2026-12-16 review of `http://localhost:5173/sandbox` against Final1920 is implemented. `/sandbox` opens the sample symbol VCB. The Vite dev server and the `VITE_USE_MOCKS` worker serve the mock price series. The dock fills the viewport, with Z2 as the first row. Evidence cards sit in the story rows, with the flow and peer legends. The assistant column places the model selector, the sample thread, Tools and Context, and the composer in that order. The lock PNG stays human review. Nothing in `src/app` or `src/main.tsx` imports `frontend/design-lab` or the price fixtures. The chart frame keeps ChartEngine and does not show the lab string TradingView.
 
-T011–T014 stay checked as withdrawn history. T001–T039 are done. Verification on 2026-12-16 is recorded in [review.md](./review.md).
+T011 through T014 are a history note with no checkbox. The remaining tasks, T001–T010 and T015–T039, are done. Verification on 2026-12-16 is recorded in [review.md](./review.md).
 
 ## Technical Context
 

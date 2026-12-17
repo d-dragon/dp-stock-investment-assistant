@@ -13,13 +13,13 @@
 | Field | Value |
 |-------|-------|
 | **Document** | Frontend domain architecture (target) |
-| **Version** | 0.3.6 |
-| **Status** | Target — M-000 Pitch B foundation, with spec 004 delivery 1 marked transition |
+| **Version** | 0.3.7 |
+| **Status** | Target — M-000 Pitch B foundation, with spec 004 delivery 1 marked transition and the spec 006 sandbox chart proof marked transition |
 | **Canonical path** | `docs/domains/frontend/ARCHITECTURE.md` |
 | **Owners** | Software Engineer (maintainer) · UX / UI Designer (presentation viewpoint) |
 | **Architecture decisions** | Software Architect Assistant (ADR-FRONTEND-001 … 008) |
 | **Horizon** | Product §5.3 Milestones M-000 … M-009 plus foundation blocks; M-010 and later appear only as Future seams |
-| **Date** | 2026-11-18 |
+| **Date** | 2026-12-17 |
 
 ### Governing links
 
@@ -39,7 +39,7 @@
 | [ADR-SYS-002](../../architecture/DECISIONS/ADR-SYS-002-DECISION-GATE.md) | Decision gate rules the Frontend presents but never decides |
 | [CONCEPTUAL_IA_MAP.md](../../system/CONCEPTUAL_IA_MAP.md) §2.6 | Normative layout lock Z1–Z4 |
 | [USER_JOURNEYS_WITH_WIREFRAMES.md](../../system/USER_JOURNEYS_WITH_WIREFRAMES.md) — W1 | Empty Adaptive Workspace shell frame |
-| [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) | Realization (S0 full, M-001 … M-009 outline); not this document |
+| [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) | Realization. M-000 is full. Spec 006 wide studio is §3.6. The rest of M-001 … M-009 stays an outline |
 
 ---
 
@@ -172,12 +172,12 @@ flowchart TB
 
 | Block | Responsibility | State label | Decided by |
 |-------|----------------|-------------|------------|
-| App shell | Routes, Z1–Z4 hosts, error boundaries per zone | Target M-000 (spec 005). The live shell is still `App.tsx` | ADR-001, ADR-002 |
+| App shell | Routes, Z1–Z4 hosts, error boundaries per zone | Transition. The wide sandbox is `WorkspaceShell` (spec 006, TECHNICAL_DESIGN §3.6). Spec 005 is not closed by that delivery | ADR-001, ADR-002 |
 | Workspace context + URL sync | Shareable state in URL; session state and per-symbol context in store | Target M-000 (spec 005) | ADR-003 |
 | REST client + OpenAPI types | Typed calls; contract is wire truth | Transition. Hand-written `fetch` client and generated types are in. `openapi-fetch` is not | ADR-002 |
 | SSE stream client | Companion stream, abort, idle timeout; resume later | Transition. Fetch SSE client is in. Resume stays later | ADR-002; contract follow-up |
 | Auth adapter | Sign-in redirect to the Backend, same-origin cookie credentials, CSRF proof on state-changing calls, 401 and session expiry; no token in the browser | Transition for `NoAuthAdapter` (Pitch B). Sign-in stays Target Pitch A | ADR-SYS-001 |
-| Chart adapter | Engine-neutral chart API, annotation layer | Target M-001; enhanced M-006. Pitch B has an empty import-lint seam only | ADR-004 |
+| Chart adapter | Engine-neutral chart API, annotation layer | Transition. The sandbox proof (spec 006) draws series and volume on mock fixtures. Band lines, markers, and named levels stay Target for M-006 | ADR-004 |
 | Message + locale-format seam | `t()` keys, board-style number formatters, `Intl` for dates | Transition. Catalogue and formatters are in. A translation library stays Future | ADR-005 |
 | Error / telemetry hooks | Error boundaries, client error reporting | Target M-000 (hooks); tooling TBD | TECHNICAL_DESIGN |
 | Design system | Token tiers, primitives, patterns, provenance styling | Transition. Dark tokens and `PriceCell`, `Delta`, `StatusBadge` are in. Primitives and the zone shell stay target | ADR-002, ADR-007; DESIGN_LOCK |
@@ -190,7 +190,7 @@ Milestone names follow Product §5.3. Each module mounts in its zones through th
 | Milestone | Feature module | Zones | Presents | Notes |
 |-----------|----------------|-------|----------|-------|
 | M-000 | shell, companion (chat), models | Z1–Z4 | Session, model catalog | Pitch B foundation; Pitch A identity in parallel |
-| M-001 | canvas, chart (proof of concept) | Z3 | Workspace panes, price chart | SR-1.3.1/1.3.2/**1.3.5**; basic chart via adapter (ADR-004); **Research Sandbox only**; runs on prepared mock data, not production quality |
+| M-001 | canvas, chart (proof of concept) | Z3 | Workspace panes, price chart | SR-1.3.1 and **SR-1.3.5**. Spec 006 delivered the wide arrangement (S1) and the docked sample chart (S3) on the Research Sandbox. S2 (SR-1.3.2) is not started. Mock data, not production quality (ADR-004) |
 | M-002 | — (no own module) | Z3, Z4 | Provenance on evidence | Data Hub is Backend; FE shows source and freshness via patterns |
 | M-003 | insights / evidence | Z3, Z4 | Evidence | Evidence row pattern; citations in Z4 |
 | M-004 | dual-track | Z1, Z3 | Track (Sandbox / Portfolio) | Track-scoped views; no research write reaches Portfolio |
@@ -220,7 +220,7 @@ Milestone names follow Product §5.3. Each module mounts in its zones through th
 | Transport | HTTPS + SSE client. Socket.IO client removed | HTTPS + SSE only | M-000 (G6 frontend part, spec 004) | ADR-002, SNR-8.1.2 |
 | Tests | Vitest + Testing Library + MSW in the test runner | Vitest + RTL, plus Playwright and axe | M-000 (G5 remainder is spec 005) | ADR-002, SNR-6.1.4 |
 | Network mocks and component catalogue | MSW in Vitest only | MSW in browser and tests, plus Storybook; both kept out of the production bundle | M-000. Storybook is spec 005 | ADR-008 |
-| Charts | Empty import-lint seam | Lightweight Charts behind chart adapter | M-001 PoC, M-006 enhanced | ADR-004 (engine and capabilities; no built-in indicators) |
+| Charts | Sandbox proof: Lightweight Charts behind `ChartEngine` (spec 006). `stat-chart` seam still empty | Lightweight Charts behind the chart adapter, enhanced at M-006 | M-001 PoC started, M-006 enhanced | ADR-004 (engine and capabilities; no built-in indicators) |
 | Auxiliary charts | Empty import-lint seam | Chart.js for non-price charts (allocation, fundamentals bars, comparisons, macro graphs) behind its own adapter; features never import `chart.js` directly; never price or time-series | Seam exists as an empty folder; kept out of the bundle until a slice uses it | ADR-002 (auxiliary role, confirmed by the Product Owner 2026-11-13); ADR-004 rejects it for price |
 
 ### 5.2 Candidates (not decided)
@@ -417,7 +417,7 @@ Appendix A stays the pre–M-000 snapshot. The middle column is what verified sp
 | Context + URL | Session + URL | Per-symbol context | Evidence / Thesis refs | Gate ref | Position ref | — | — |
 | SSE client | Chat stream, abort | — | Citations in Z4 | — | Reasoning stream | — | Resume; real-time channel |
 | Auth adapter | Pitch A | — | — | — | — | Per-user presets | — |
-| Chart adapter | — | **PoC** (SR-1.3.5), Sandbox only, prepared mock data: basic series, volume, reference / ceiling / floor as supplied | Evidence markers | **Enhanced**; named levels from Backend; yields at gate | — | — | Indicators / drawing tools |
+| Chart adapter | — | **PoC started** (spec 006): series and volume, Sandbox only, mock fixtures. Supplied reference, ceiling, and floor stay readout values | Evidence markers | **Enhanced**; named levels from Backend; yields at gate | — | — | Indicators / drawing tools |
 | Locale seam | `t()` + formatter | — | — | — | — | — | vi/en adoption |
 | Design system | Tokens, primitives | Chart theme | Evidence row, thesis card, change view | Gate panel | Position row, `ai.*` provenance | — | Generated-UI registry |
 
@@ -461,6 +461,7 @@ Realization steps, worktrees and file moves → TECHNICAL_DESIGN.md (Coding Orch
 | 0.3.4 | 2026-11-13 | Software Architect Assistant | ADR-SYS-001 token storage accepted: auth adapter uses the Backend-for-Frontend cookie session with CSRF proof, no token in the browser; Version field brought in line with the revision history |
 | 0.3.5 | 2026-11-17 | Software Architect Assistant | Pitch B review: Z4 stream and Pitch A persistence wording aligned with ADR-SYS-001 (session cookie + CSRF header, no `Authorization`); Pitch B client idle-timeout stopgap (60 s, configurable) recorded in §6.3b |
 | 0.3.6 | 2026-11-18 | Software Engineer | Spec 004 transition labels in §4.3, §5.1, and §8.1. SNR-7.1.1 320 px clause removed from §7.2; the supported range stays 768–1920 px. Shell, store, Storybook, and Playwright stay target |
+| 0.3.7 | 2026-12-17 | Software Engineer | Spec 006 sandbox chart proof recorded as transition in §4.3, §4.4, §5.1, and §8.3. Wide studio realization stays in TECHNICAL_DESIGN §3.6. S2, band lines, markers, and named levels stay later |
 
 ---
 

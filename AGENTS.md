@@ -37,13 +37,22 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 
 ## Frontend target stack
 
-Sessions that touch `frontend/` follow the same rules as `frontend/AGENTS.md` and `.github/instructions/frontend-react.instructions.md`. Governing sections: `docs/domains/frontend/TECHNICAL_DESIGN.md` — "3.1 Module tree (Target M-000)" and "3.3 Boundary enforcement (Target G2)".
+Sessions that touch `frontend/` follow `frontend/AGENTS.md` and `.github/instructions/frontend-react.instructions.md`.
+
+Before writing or changing frontend code, open the documents that govern that change. Nearby code shows what exists. It is not permission to copy a drift.
+
+- `docs/domains/frontend/ARCHITECTURE.md` — boundaries, zones, dependency rules (§4.3), state ownership (§6.1), and the stack baseline (§5).
+- `docs/domains/frontend/TECHNICAL_DESIGN.md` — module tree (§3.1), boundary enforcement (§3.3), contracts (§3.4–§3.5), and §3.6 when the change touches the wide studio. **Target** is what new code moves toward. **Current** records what is already built.
+- `docs/domains/frontend/DECISIONS/` — the Accepted ADR for the change: ADR-FRONTEND-001 through 005, 007, and 008. ADR-FRONTEND-006 is Proposed and Future.
+
+When the code and those documents disagree, follow the documents. Do not extend the divergent pattern. Stop when the task would break an Accepted ADR or a Target rule, and name the document that blocks it. Leave Accepted ADRs, DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` unchanged unless the task says to edit them.
 
 - Vite and Vitest.
 - `VITE_*` environment variables only.
 - No `socket.io-client`, WebSocket, or EventSource.
 - `fetch` only inside `platform/api` and `platform/stream`.
 - Module folders are `features/` and `platform/`. The shell is `app/` and shared UI is `design-system/`.
+- The wide Research Sandbox (spec 006, 1440 px and wider) is `app/layout/DockedWorkbench` plus `features/canvas`. Prices go through `platform/chart` `ChartEngine`. `frontend/design-lab` is the reference. Product code does not import it.
 - Lint rules 1–3, as B1 enables them: dependency direction `app` → `features` → `platform` / `design-system`; no sibling-feature or deep imports; only `platform` talks to the Backend.
 
 Do not recommend Create React App, Jest, `REACT_APP_*`, or Socket.IO.
@@ -93,6 +102,7 @@ Repo-wide fallback: `.github/copilot-instructions.md`.
 ## Skills (`.agents/skills/<name>/SKILL.md`): load on demand, don't copy
 - `research-to-architecture-adr`: architecture options, ADRs, ADR index, consistency reviews.
 - `technical-design-manager`: keeps domain `TECHNICAL_DESIGN.md` in sync with specs and code.
+- `storybook-design-reference`: open the live story a pitch design row names before specify or UI work. Product code does not import `frontend/design-lab`.
 - `commit-message-storyteller`: commit messages that explain *why*.
 - `speckit-*`: the Spec Kit lifecycle (specify, clarify, plan, tasks, analyze, implement, verify-run, verify-tasks, doc-sync-gate) plus the architecture-guard, security-review, companion and harness extensions.
 - Don't use `speckit-git-commit`, `speckit-git-initialize` or `speckit-taskstoissues` without Phan's approval, because they commit or create issues.
@@ -105,7 +115,7 @@ Repo-wide fallback: `.github/copilot-instructions.md`.
 5. Run the doc-sync gate (`speckit.doc-sync.gate`) after plan, implement and verify. It regenerates `specs/spec-sync-status.md`, the agent and system SRS reverse reports (`docs/domains/agent/SRS_SPEC_TRACEABILITY.md`, `docs/system/SRS_SPEC_TRACEABILITY.md`) and the `pitch-trace` block. It fails on a must-have row with no spec, a link to a nonexistent row ID, or a spec Status that differs from the derived status. Rows moved to a later Milestone are deferred, not orphans. The same run lists which spec delivers each pitch slice (`slice_delivery`, and the "Pitch delivery" table in `specs/spec-sync-status.md`). An unclaimed slice is a warning, and a claim on a slice the pitch doesn't have fails the gate. Commit the regenerated files with the change.
 6. Each spec is registered under `features:` by the Traceability Manager. Set `srs_mapping.srs` to `system` or `agent`, with `baseline_version` equal to that SRS's version in `srs_documents`. An unmapped spec is excluded from the gate until it is mapped.
 7. Keep sessions compact between phases. Full method: `docs/spec-driven development (SDD)/spec-kit HOW-TO.md`.
-8. Pre-spec design rows (`Sn-Dk`, Tier `D`, marked "proposed (pre-spec)", never "deferred" unless the row actually moves) are explored through the UX-UI design workflow before `speckit.specify`. Constitution Principle VIII governs that loop. The slice spec lists each claimed row in `rows:` and may add `ddr: [DDR-nnn]` (additive; the gate checks `rows:`). A DDR records a design choice and is not a requirement source. Code and specs do not depend on Figma. DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` change at D9 after verification, or earlier only under a Product Owner-approved plan. The rglob sort fix (DWF-005) is in branch history before any test named with a row ID.
+8. Pre-spec design rows (`Sn-Dk`, Tier `D`, marked "proposed (pre-spec)", never "deferred" unless the row actually moves) are explored through the UX-UI design workflow before `speckit.specify`. Constitution Principle VIII governs that loop. The slice spec lists each claimed row in `rows:` and may add `ddr: [DDR-nnn]` (additive; the gate checks `rows:`). A DDR records a design choice and is not a requirement source. Code and specs do not depend on Figma. DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` change at D9 after verification, or earlier only under a Product Owner-approved plan. The rglob sort fix (DWF-005) is in branch history before any test named with a row ID. Before specify or UI work on a claimed design row, open the live story the pitch names and its source. `frontend/design-lab` is the reference. Product code does not import it. The scope table, the story that stays, a withdrawn task with no checkbox, and the browser pass against the story-parity list are the Principle VIII design-reference gate. Update a pitch from the sync gate and the corrected spec after verify. Do not copy an in-progress reading back into the pitch during specify or implement.
 
 ## Docs map (authority order: product/system → architecture → ADRs → domain design)
 - Product: `docs/system/PRODUCT_SPECIFICATION.md`, `CONCEPTUAL_IA_MAP.md`, `USER_JOURNEYS_WITH_WIREFRAMES.md`, `SYSTEM_REQUIREMENTS_SPECIFICATION.md`, `REQUIREMENTS_METHOD_AND_GOVERNANCE.md`
@@ -118,6 +128,7 @@ Repo-wide fallback: `.github/copilot-instructions.md`.
   - ADR-SYS-004 Data pipeline & records (Accepted)
   - ADR-SYS-005 External AI agent access (Proposed)
 - Domain design: `docs/domains/{agent,backend,data,frontend}/TECHNICAL_DESIGN.md`, plus the agent SRS
+- Frontend structure, ahead of local `frontend/` patterns: `docs/domains/frontend/ARCHITECTURE.md`, `docs/domains/frontend/DECISIONS/`, then `docs/domains/frontend/TECHNICAL_DESIGN.md`
 - UX-UI design: `docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md` (steps D1–D9) and `docs/domains/frontend/design-decisions/` (DDR index, DWF decision record, design gap backlog)
 - Operations/testing: `docs/operations/OPERATIONS_AND_RELEASE_POLICY.md`, `docs/testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md`
 - Treat research, proposals and benchmarks (`docs/research/`, `docs/study-hub/`, `*_PROPOSAL*`) as non-authoritative input.
