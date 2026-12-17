@@ -1,0 +1,717 @@
+{
+  "workflow": "speckit",
+  "specName": "M-001 canvas zones and docked chart (spec 1 of 2)",
+  "branch": "features/m001-adaptive-visual-canvas",
+  "currentStep": "implement",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-15T08:39:26.785Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T08:41:23.159Z"
+    },
+    {
+      "step": "clarify",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:23.976Z"
+    },
+    {
+      "step": "plan",
+      "substep": "research",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:24.626Z"
+    },
+    {
+      "step": "plan",
+      "substep": "design",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:25.292Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T08:41:25.782Z"
+    },
+    {
+      "step": "tasks",
+      "substep": "generate",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:26.833Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T08:41:27.261Z"
+    },
+    {
+      "step": "analyze",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:28.367Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T001",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:37.608Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T002",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:38.282Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T003",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:38.284Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T004",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:39.475Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T005",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:39.477Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T006",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:40.282Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T007",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-15T08:41:40.283Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-16T04:08:33.343Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T011",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:14:30.731Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T013",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:15:18.920Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T012",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:15:19.339Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T016",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:19:23.424Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T015",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:19:23.948Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T017",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:19:54.062Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T014",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:40:29.569Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T018",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:40:30.233Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T019",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:40:30.763Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T020",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:40:31.287Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T021",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T04:40:31.803Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-16T04:40:38.975Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T022",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T05:10:22.801Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T024",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T05:12:02.634Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T023",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T05:12:02.928Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T025",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T05:14:14.276Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T026",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:00:05.048Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T027",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:01:32.977Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T028",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:01:34.052Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T029",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:08:29.192Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T030",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:22:52.246Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T031",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:35:31.601Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T032",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:35:32.434Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T033",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:35:33.405Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T034",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T07:35:34.329Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T035",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T08:05:24.077Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T036",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T08:05:25.140Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T037",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T08:05:26.407Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T038",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T08:05:28.062Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "task": "T039",
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-16T08:05:29.634Z"
+    }
+  ],
+  "status": "implemented",
+  "telemetryInstanceId": "e53148b7-fcee-4513-b4c6-22685e2d4812",
+  "currentTask": "T039",
+  "task_summaries": {
+    "T001": {
+      "status": "DONE",
+      "did": "English workbench chrome in the existing vi-VN catalogue",
+      "files": [
+        "frontend/src/platform/i18n/messages/vi-VN.ts"
+      ]
+    },
+    "T002": {
+      "status": "DONE",
+      "did": "Pane bounds and stage-mark rules in features/canvas",
+      "files": [
+        "frontend/src/features/canvas/paneLayout.ts",
+        "frontend/src/features/canvas/paneLayout.test.ts",
+        "frontend/src/features/canvas/stages.ts",
+        "frontend/src/features/canvas/stages.test.ts",
+        "frontend/src/features/canvas/index.ts"
+      ],
+      "wave": "T002-T003"
+    },
+    "T003": {
+      "status": "DONE",
+      "did": "Pane bounds and stage-mark rules in features/canvas",
+      "files": [
+        "frontend/src/features/canvas/paneLayout.ts",
+        "frontend/src/features/canvas/paneLayout.test.ts",
+        "frontend/src/features/canvas/stages.ts",
+        "frontend/src/features/canvas/stages.test.ts",
+        "frontend/src/features/canvas/index.ts"
+      ],
+      "wave": "T002-T003"
+    },
+    "T004": {
+      "status": "DONE",
+      "did": "Docked workbench at width 1440 and above, rail kept below",
+      "files": [
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/dockedWorkbench.module.css",
+        "frontend/src/app/layout/WorkspaceShell.tsx"
+      ],
+      "wave": "T004-T005"
+    },
+    "T005": {
+      "status": "DONE",
+      "did": "Docked workbench at width 1440 and above, rail kept below",
+      "files": [
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/dockedWorkbench.module.css",
+        "frontend/src/app/layout/WorkspaceShell.tsx"
+      ],
+      "wave": "T004-T005"
+    },
+    "T006": {
+      "status": "DONE",
+      "did": "Unit proof for the docked shell and e2e label and step updates",
+      "files": [
+        "frontend/src/app/layout/WorkspaceShell.s1.test.tsx",
+        "frontend/src/app/layout/WorkspaceShell.test.tsx",
+        "frontend/e2e/b3-d2-keyboard.spec.ts",
+        "frontend/e2e/b3-d3-widths.spec.ts",
+        "frontend/e2e/b5-s2-axe.spec.ts"
+      ],
+      "wave": "T006-T007"
+    },
+    "T007": {
+      "status": "DONE",
+      "did": "Unit proof for the docked shell and e2e label and step updates",
+      "files": [
+        "frontend/src/app/layout/WorkspaceShell.s1.test.tsx",
+        "frontend/src/app/layout/WorkspaceShell.test.tsx",
+        "frontend/e2e/b3-d2-keyboard.spec.ts",
+        "frontend/e2e/b3-d3-widths.spec.ts",
+        "frontend/e2e/b5-s2-axe.spec.ts"
+      ],
+      "wave": "T006-T007"
+    },
+    "T011": {
+      "status": "DONE",
+      "did": "Added a failing filesystem test that rejects the live ZoneLayout story.",
+      "files": [
+        "frontend/src/test/s1d1-catalogue.test.ts"
+      ]
+    },
+    "T013": {
+      "status": "DONE",
+      "did": "Updated the design-lab readme so the archived layout story is not listed as live.",
+      "files": [
+        "frontend/design-lab/README.md"
+      ]
+    },
+    "T012": {
+      "status": "DONE",
+      "did": "Removed the live design-lab layout stories and the studio that rendered them.",
+      "files": [
+        "frontend/design-lab/S1-D1/OptionD.stories.tsx",
+        "frontend/design-lab/S1-D1/shared.tsx",
+        "frontend/design-lab/S1-D1/optionD"
+      ]
+    },
+    "T016": {
+      "status": "DONE",
+      "did": "Added a failing docked-chart UI test for the mock series and empty states.",
+      "files": [
+        "frontend/src/app/layout/DockedChart.test.tsx"
+      ]
+    },
+    "T015": {
+      "status": "DONE",
+      "did": "Added a failing seam test for the lazy chart engine import.",
+      "files": [
+        "frontend/src/platform/chart/chartEngine.test.ts"
+      ]
+    },
+    "T017": {
+      "status": "DONE",
+      "did": "Added a failing fetch test for the mock price loader.",
+      "files": [
+        "frontend/src/platform/api/marketPrices.test.ts"
+      ]
+    },
+    "T014": {
+      "status": "DONE",
+      "did": "Ran the S1 quickstart proof for the archived layout story. Doc-sync was not run.",
+      "files": [
+        "frontend/design-lab/README.md",
+        "frontend/src/test/s1d1-catalogue.test.ts"
+      ]
+    },
+    "T018": {
+      "status": "DONE",
+      "did": "Added lightweight-charts and a ChartEngine that paints hollow up candles without price lines.",
+      "files": [
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "frontend/src/platform/chart/types.ts",
+        "frontend/src/platform/chart/lightweightEngine.ts",
+        "frontend/src/platform/chart/index.ts"
+      ]
+    },
+    "T019": {
+      "status": "DONE",
+      "did": "Added loadPriceSeries so the mock price payload is fetched without the shared handler list.",
+      "files": [
+        "frontend/src/platform/api/marketPrices.ts"
+      ]
+    },
+    "T020": {
+      "status": "DONE",
+      "did": "Mounted the Insights chart at 1440 and above with English labels and visual-only range pills.",
+      "files": [
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/dockedWorkbench.module.css",
+        "frontend/src/features/canvas/index.ts",
+        "frontend/src/platform/i18n/messages/vi-VN.ts"
+      ]
+    },
+    "T021": {
+      "status": "DONE",
+      "did": "Extended the quickstart with the chart, price, and dock tests and ran that proof. Doc-sync was not run.",
+      "files": [
+        "specs/006-m001-canvas-zones-and-chart/quickstart.md"
+      ]
+    },
+    "T022": {
+      "status": "DONE",
+      "did": "Rewrote the catalogue test so a missing ZoneLayout story fails",
+      "files": [
+        "frontend/src/test/s1d1-catalogue.test.ts"
+      ]
+    },
+    "T024": {
+      "status": "DONE",
+      "did": "Described ZoneLayout/S1-D1 as a live design-lab story",
+      "files": [
+        "frontend/design-lab/README.md"
+      ]
+    },
+    "T023": {
+      "status": "DONE",
+      "did": "Restored the tracked design-lab S1-D1 story from git",
+      "files": [
+        "frontend/design-lab/S1-D1"
+      ]
+    },
+    "T025": {
+      "status": "DONE",
+      "did": "Ran the frontend quickstart proof for the restored story",
+      "files": [
+        "frontend/src/test/s1d1-catalogue.test.ts"
+      ]
+    },
+    "T026": {
+      "status": "DONE",
+      "did": "Added the insight studio workspace test and confirmed it fails because the Insight region has no Sample landmark.",
+      "files": [
+        "frontend/src/app/layout/insightStudio.test.tsx"
+      ]
+    },
+    "T027": {
+      "status": "DONE",
+      "did": "Built InsightStudio in features/canvas and rendered it in the Insights region at 1440px and wider, with Maximize cover and a Data sources dialog.",
+      "files": [
+        "frontend/src/features/canvas/InsightStudio.tsx",
+        "frontend/src/features/canvas/insightStudio.module.css",
+        "frontend/src/features/canvas/index.ts",
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/dockedWorkbench.module.css"
+      ]
+    },
+    "T028": {
+      "status": "DONE",
+      "did": "Added English insight-studio chrome keys to vi-VN.ts and left the locked catalogue keys unchanged.",
+      "files": [
+        "frontend/src/platform/i18n/messages/vi-VN.ts"
+      ]
+    },
+    "T029": {
+      "status": "DONE",
+      "did": "Added the studio test to the quickstart unit command. The proof passed: 28 unit tests, tsc, and eslint. The chart Sample check stays on the chart region.",
+      "files": [
+        "specs/006-m001-canvas-zones-and-chart/quickstart.md",
+        "frontend/src/app/layout/DockedChart.test.tsx"
+      ]
+    },
+    "T030": {
+      "status": "DONE",
+      "did": "Extended the studio test so it fails until the five drawings, Verified and AI badges, the data-sources queue, the top bar, and the assistant sample are present.",
+      "files": [
+        "frontend/src/app/layout/insightStudio.test.tsx"
+      ]
+    },
+    "T031": {
+      "status": "DONE",
+      "did": "Rebuilt the insight studio with five drawings, Verified and AI badges, and a Data sources dialog that shows Upload, Needs mapping, and Column mapping.",
+      "files": [
+        "frontend/src/features/canvas/InsightStudio.tsx",
+        "frontend/src/features/canvas/insightStudio.module.css",
+        "frontend/src/features/canvas/evidencePlots.tsx",
+        "frontend/src/features/canvas/DataSourcesDialog.tsx",
+        "frontend/src/features/canvas/index.ts"
+      ]
+    },
+    "T032": {
+      "status": "DONE",
+      "did": "Rebuilt the top bar and assistant chrome with brand, search, Workspace, Market Watch, the sample thread, Tools, and Context, and kept the model selector in the assistant.",
+      "files": [
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/dockedWorkbench.module.css",
+        "frontend/src/features/canvas/AssistantSample.tsx",
+        "frontend/src/app/layout/WorkspaceShell.s1.test.tsx"
+      ]
+    },
+    "T033": {
+      "status": "DONE",
+      "did": "Added English chrome keys for the studio, top bar, and assistant without changing the locked catalogue strings.",
+      "files": [
+        "frontend/src/platform/i18n/messages/vi-VN.ts"
+      ]
+    },
+    "T034": {
+      "status": "DONE",
+      "did": "Quickstart unit command passed 29 tests. tsc --noEmit exited 0. eslint on the touched files exited 0.",
+      "files": [
+        "frontend/src/app/layout/DockedChart.test.tsx"
+      ]
+    },
+    "T035": {
+      "status": "DONE",
+      "did": "Extended the studio and chart-slot tests so /sandbox opens the VCB studio, search submits a symbol, earnings spans the row, and the legends and assistant order are present.",
+      "files": [
+        "frontend/src/app/layout/insightStudio.test.tsx",
+        "frontend/src/app/router.chart-slot.test.tsx"
+      ]
+    },
+    "T036": {
+      "status": "DONE",
+      "did": "Redirected /sandbox to /sandbox/VCB, search opens the typed symbol on the current track, and the docked shell fills the viewport with the catalogue title clipped out of the first row.",
+      "files": [
+        "frontend/src/app/route-views.tsx",
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/shell.module.css",
+        "frontend/src/app/layout/dockedWorkbench.module.css",
+        "frontend/src/app/layout/WorkspaceShell.test.tsx",
+        "frontend/src/app/layout/WorkspaceShell.s1.test.tsx"
+      ]
+    },
+    "T037": {
+      "status": "DONE",
+      "did": "Laid the evidence cards in two columns, with earnings across the row and the flow and peer legends.",
+      "files": [
+        "frontend/src/features/canvas/InsightStudio.tsx",
+        "frontend/src/features/canvas/evidencePlots.tsx",
+        "frontend/src/features/canvas/insightStudio.module.css",
+        "frontend/src/platform/i18n/messages/vi-VN.ts"
+      ]
+    },
+    "T038": {
+      "status": "DONE",
+      "did": "Kept the top bar one row high and ordered the assistant as heading, model, sample thread, tools, then composer.",
+      "files": [
+        "frontend/src/app/layout/DockedWorkbench.tsx",
+        "frontend/src/app/layout/WorkspaceShell.tsx",
+        "frontend/src/features/canvas/AssistantSample.tsx"
+      ]
+    },
+    "T039": {
+      "status": "DONE",
+      "did": "Served fixture prices from the Vite dev server and the mock worker. Quickstart unit tests, tsc, and eslint passed.",
+      "files": [
+        "frontend/vite.config.ts",
+        "frontend/src/mocks/browser.ts",
+        "frontend/src/mocks/market/prices.ts",
+        "frontend/src/platform/api/marketPrices.ts",
+        "frontend/src/platform/api/marketPrices.test.ts"
+      ]
+    }
+  },
+  "concerns": [
+    {
+      "note": "T008, T009, and T010 stay open. S1-T1, S1-T2, and S1-S1 are carried rows and are not this wave.",
+      "step": "implement"
+    },
+    {
+      "note": "S3 has no tasks. DDR-002 is still open, so SP-1 still blocks that slice.",
+      "step": "implement"
+    },
+    {
+      "note": "Verification is deferred to the Product Owner. Playwright, npm run build, verify-tasks, and converge were not run for this close.",
+      "step": "implement"
+    },
+    {
+      "note": "The doc-sync gate was not run. Plan Complexity Tracking records that deferral.",
+      "step": "implement"
+    }
+  ],
+  "step_summaries": {
+    "implement": {
+      "summary": "S1 docked workbench is in the working tree on features/m001-adaptive-visual-canvas. T001-T007 are checked. T008-T010 stay open."
+    }
+  },
+  "last_action": "Closed T001-T007 and stopped before verification."
+}

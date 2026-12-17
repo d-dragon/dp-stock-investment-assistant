@@ -9,7 +9,7 @@ for (const width of widths) {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('data-mocks', 'on')
     if (width < 1440) {
-      await page.getByRole('button', { name: /trợ lý|mở/i }).click()
+      await page.getByRole('button', { name: /show assistant/i }).click()
     }
     const results = await new AxeBuilder({ page }).analyze()
     const blocking = results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical')

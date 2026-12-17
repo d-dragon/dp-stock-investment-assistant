@@ -20,23 +20,13 @@ Design process: [UX-UI Design Workflow](../../docs/domains/frontend/UX_UI_DESIGN
 - Screenshot names in `docs/domains/frontend/design-decisions/assets/`: `<ROW>-<option>-r<n>-<width>.png`, `<ROW>-locked-r<n>.png`, `<ROW>-promoted-<width>.png`.
 - Typecheck the lab with `npx tsc --noEmit -p design-lab/tsconfig.json`.
 
-## S1-D1 final: Option D
+## S1-D1 story
 
-The Product Owner chose Option D as the S1-D1 zone layout on 2026-12-15 (DDR-001). Options A–C and `Compare.stories.tsx` are archived.
+The Product Owner chose Option D as the zone layout on 2026-12-15 (DDR-001). Options A–C stay archived. The live catalogue offers `ZoneLayout/S1-D1` from `frontend/design-lab/S1-D1/OptionD.stories.tsx`, including Final1920, Final1440x768, and the reserved Bone export.
 
-`S1-D1/OptionD.stories.tsx` holds the final stories: title `ZoneLayout/S1-D1`, exports `Final1920` (1920×1080) and `Final1440x768` (1440×768), plus `Final1920Bone` for the reserved Bone accent. Option D is the Insight Studio workbench: a dark theme with a blue-green ambient glow behind translucent panels and hairline borders; dense type (about 12px body, 11px labels, 13px titles); pill segmented controls; thin scrollbars shown on hover; hover highlight and a 2px focus ring. Cool, a solid blue (`--accent-cool`), is the default accent by the Product Owner's decision on 2026-12-15; Bone is a reserved alternate. AI-produced cards and bubbles have a 1px dashed edge.
+The docked workspace in `src/app/layout` shows the same locked arrangement. Nothing from that studio was copied into `src`.
 
-Layout: Z2 is one top bar with the dp mark and "Stock Assistant", the symbol, track and stage, the Workspace and Market Watch tabs, search, notifications and the avatar. Z1 shows both tracks and the Lifecycle steps; the steps can be clicked, with Previous/Next, as exploration requested by the Product Owner (DDR-001). Z3 holds the docked chart above the Insight panel, split by a horizontal splitter. Z4 is the AI companion.
-
-Collapsing: Z1, Z4, the chart and Insight collapse to a rail or strip. A collapsed zone is one button, so clicking anywhere on it expands it, and Enter or Space does the same. The show/hide controls live on the zones. The last open centre panel cannot be collapsed. Ctrl+B toggles Z1.
-
-Chart: `optionD/DockChart.tsx` scales the price axis to the candle range. It draws no Trần, TC or Sàn lines (Product Owner, 2026-12-15; DDR-002). The 1D / 1W / 1M / 3M / 1Y pills are visual-only for now (DDR-002). The chart header shows the last price and the session change labelled "Today"; the OHLC row labels the hovered or last candle "Candle HH:mm". Both labels are English chrome (Product Owner, 2026-12-15 13:57, DWF-038).
-
-Tags: one "Sample" tag per zone header that carries sample content; provenance tags "AI" and "Verified" on evidence cards and AI messages. These short tags are English chrome (DWF-038).
-
-Not yet in Option D, deferred to promotion (D7): the 768 px wide layout (Z1 rail, Z4 overlay drawer) and the zone states.
-
-`shared.tsx` stays because Option D imports the VCB fixture values and formatters from it.
+The lock record and the hi-fi spec stay: `frontend/design-lab/figma/locked/S1-D1.r1.lock.json` and `frontend/design-lab/figma/s1d1-optionD.final.hifi.json`. The lock captures under `docs/domains/frontend/design-decisions/assets/` stay as well.
 
 `fonts.css` loads Be Vietnam Pro weights 400, 500 and 600 (latin and vietnamese subsets), so medium and semibold text uses the real font files instead of browser-synthesised weights.
 

@@ -266,3 +266,5 @@ venv-312/Scripts/pythonw.exe
 venv-312/Scripts/sample.exe
 venv-312/Scripts/tqdm.exe
 venv-312/Scripts/websockets.exe
+node_modules/.vite/vitest/CACHEDIR.TAG
+node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json

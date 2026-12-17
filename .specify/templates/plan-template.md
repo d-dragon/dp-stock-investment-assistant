@@ -40,7 +40,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Design rows (if the slice claims any): DDR decided; lock `<ROW>.r<n>` hash matches the DDR `lock:` stamp.
+- Principles I–VII: governing artifacts, layering, evidence, memory, tools, tests, and reversible change, including any recorded deferral under Principle I.
+- Principle VIII, when the slice claims design rows (`Sn-Dk`). Delete these bullets when it claims none:
+  - Each claimed row is listed in `rows:`. `ddr:` is additive. The doc-sync gate does not read it.
+  - The DDR is decided and is not the requirement source. UX acceptance in the spec is the acceptance copy. The pitch row stays **proposed (pre-spec)** until this spec lists it, and it is not marked deferred unless it moved.
+  - Code and specs do not depend on Figma. MCP is not on the normal path.
+  - The lock names the Product Owner as `locked_by`. State the binding look: locked spec JSON, or the decided Storybook story plus DDR values when the Figma import is structural only (DWF-039). Automated checks compare story with story.
+  - This plan does not edit DESIGN_LOCK, DESIGN_SYSTEM, or `tokens/source` before verification, unless it records a Product Owner-approved plan and the change cites the DDR.
+  - Row-ID tests wait until the rglob sort fix (DWF-005) is in branch history.
 
 [Gates determined based on constitution file]
 

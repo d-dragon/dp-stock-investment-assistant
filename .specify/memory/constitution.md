@@ -1,44 +1,57 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version Change: 2.6.0 -> 2.7.0 (MINOR)
-Bump Rationale: Expanded Principle I and the Spec Kit document-referencing rules
-  with a recorded deferral. When the governing feature spec forbids edits to
-  docs/**, Accepted ADRs, or specs/spec-traceability.yaml, anchor and
-  traceability refresh waits for a later change that is allowed to touch those
-  files. Implementation of the forbidden delivery must not edit them to clear
-  the gap. Resolves C1 in
-  specs/004-m000-b-frontend-foundation-core/analysis.md.
+Version Change: 2.7.0 -> 2.8.0 (MINOR)
+Bump Rationale: Added Principle VIII from the finalized UX-UI Design Workflow
+  (v1.0, Product Owner, 2026-12-15) and its DWF decision record. The workflow
+  feeds Spec Kit and does not replace a Spec Kit step or gate. A DDR is not a
+  requirement source. Code and specs do not depend on Figma. Design rows stay
+  proposed (pre-spec) until a slice spec lists them in rows:. ddr: is additive.
+  DESIGN_LOCK, DESIGN_SYSTEM, and tokens/source change at D9 after verification,
+  or earlier only under a Product Owner-approved plan. Principles I-VII are
+  unchanged in force. This is new guidance, not a redefinition, so the bump is
+  MINOR. The prior 2.6.0 -> 2.7.0 deferral remains in Principle I.
 
 Modified Principles:
-- Spec-Driven, Traceable Delivery -> Spec-Driven, Traceable Delivery
-  (expanded with a recorded deferral when the governing spec forbids the
-  long-lived sync edit)
+- None renamed. Principles I-VII keep their titles and rules.
 
 Added Sections:
-- Recorded deferral when the delivery forbids the sync edit
+- VIII. UX-UI Design Feeds Specs and Does Not Replace Them
 
 Removed Sections:
 - None
 
 Template Consistency Check:
-- .specify/templates/plan-template.md: checked; Complexity Tracking already
-  holds justified constitution deviations; no structural change required
-- .specify/templates/spec-template.md: checked; no structural change required
-- .specify/templates/tasks-template.md: checked; no structural change required
-- .specify/templates/checklist-template.md: checked; no structural change required
-- .specify/templates/agent-file-template.md: checked; no structural change required
-- .specify/templates/constitution-template.md: checked; no structural change required
+- .specify/templates/plan-template.md: updated. Constitution Check now lists
+  the Principle VIII gates for a slice that claims design rows.
+- .specify/templates/spec-template.md: updated. Added the UX acceptance
+  criteria section. Front matter already had informational ddr:.
+- .specify/templates/tasks-template.md: updated. Row-ID tests wait for
+  DWF-005. Pre-verification design-doc edits stay out of tasks.
+- .specify/templates/checklist-template.md: checked; no principle statements;
+  no structural change required
+- .specify/templates/agent-file-template.md: checked; no principle statements;
+  no structural change required
+- .specify/templates/constitution-template.md: checked; upstream skeleton;
+  the live constitution is .specify/memory/constitution.md
 - .specify/templates/commands/*.md: not present in this repository
-- AGENTS.md and relevant .github/instructions/*.md: checked; principle title
-  unchanged; no structural change required
+- AGENTS.md: updated item 8 to cite Principle VIII
+- frontend/AGENTS.md and .github/instructions/frontend-react.instructions.md:
+  updated to cite Principle VIII
+- .github/instructions/documentation-and-specification.instructions.md:
+  updated the DDR boundary so a DDR is not a requirement source and promotion
+  waits for D9
 
 Follow-up TODOs:
+- This amendment does not edit docs/**, DESIGN_LOCK, DESIGN_SYSTEM,
+  tokens/source, or Accepted ADRs. Those move at D9, or earlier only under a
+  Product Owner-approved plan that cites the DDR.
+- Governance section 2.3 and 2.4 wording stays in the workflow decision record.
+  REQUIREMENTS_METHOD_AND_GOVERNANCE.md is not edited here.
 - specs/003-agent-structured-outputs citations of Constitution v2.6.0 stay as
   the version those artifacts were written against.
-- Feature 004 does not edit docs/**, Accepted ADRs, or
-  specs/spec-traceability.yaml to clear C1. The later allowed change refreshes
-  anchors and traceability.
+- Feature plans written before 2.8.0 are not rewritten by this amendment.
+- No commit in this change. Commit only with Product Owner approval.
 -->
 
 
@@ -53,7 +66,7 @@ Follow-up TODOs:
 
 ## Core Principles
 
-These seven principles govern practical current development across backend, agent, frontend,
+These eight principles govern practical current development across backend, agent, frontend,
 data, operations, documentation, and infrastructure. They are **non-negotiable**.
 
 ### I. Spec-Driven, Traceable Delivery
@@ -142,6 +155,56 @@ rollback or migration paths. Complexity MUST be justified against a simpler modu
 alternative. Rationale: the current project spans microservice-style deployment, persistent data,
 and evolving AI behavior, so irreversible or over-broad changes multiply risk.
 
+### VIII. UX-UI Design Feeds Specs and Does Not Replace Them
+The UX-UI workflow (`docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md`, v1.0, approved
+2026-12-15) and its decision record
+(`docs/domains/frontend/design-decisions/UX_UI_WORKFLOW_DECISIONS.md`) govern how a design
+choice is explored, locked, traced, and accepted. That workflow feeds Spec Kit. It MUST NOT
+replace `speckit.specify`, `speckit.plan`, `speckit.tasks`, implementation, verification, or
+the doc-sync gate. It does not govern architecture ADRs or product requirements. Rationale:
+design choices stay explorable without becoming a second requirements system or a Figma
+dependency, and long-lived presentation docs move only after verification.
+
+- **Requirements stay in the Product and the pitch.** A DDR records the design choice for a
+  row and MUST NOT be treated as a requirement source. Pitch Given/When/Then for a pre-spec
+  design row is a draft. Acceptance exists only when the slice `spec.md` copies the decided
+  row into its UX acceptance criteria.
+- **Pre-spec rows.** Design rows are `Sn-Dk`, Tier `D`, marked **proposed (pre-spec)**. They
+  MUST NOT be marked "deferred" or "Moved to M-nnn" unless the row moves to a later
+  Milestone. The loop sits between pitch shaping and `speckit.specify`. One design loop is
+  D2 Explore through D4 Decide and MUST finish within one working day. D1 and D5–D9 sit
+  outside that loop.
+- **Trace.** The slice spec MUST list each claimed design row in `rows:`. `ddr: [DDR-nnn]`
+  is additive. The doc-sync gate does not read `ddr:`. Each pitch row goes into exactly one
+  slice spec.
+- **No Figma dependency.** Code and specs MUST NOT depend on Figma. The normal path has no
+  Figma seat and no MCP. Figma writes go only through the local dev plugin "Journeys Spec →
+  Frames". MCP is limited to rare read checks. Engineers read the DDR, the locked spec, the
+  capture, and the promoted story.
+- **Lock.** Only the Product Owner locks or unlocks. An agent MAY prepare a revision. It is
+  locked only when the lock record names the Product Owner as `locked_by`. When the locked
+  spec is the approved design, that JSON is binding for layout, hierarchy, token use, states,
+  and copy. The locked PNG is for human side-by-side review only. Automated checks MUST
+  compare a story with a story, never with a Figma export. When the Product Owner judges the
+  Figma import structural only (DWF-039), the hi-fi spec binds structure, and the decided
+  Storybook story plus the DDR values bind the look. Plugin lock, read-back, and stamp stay
+  target state until they pass in real Figma desktop. A read-back whose base stamp has
+  drifted MUST be refused.
+- **Promotion timing.** Before verification, decided values stay in the DDR. DESIGN_LOCK,
+  DESIGN_SYSTEM, and `tokens/source/*.json` MUST NOT be edited at D5. They are updated at D9,
+  after acceptance and `speckit.verify.run`, or earlier only under a plan the Product Owner
+  approves, and that change log cites the DDR. That earlier ban is a deferral under Principle
+  I. It is not a waiver.
+- **Implement precondition.** The rglob sort fix (DWF-005) MUST be in the branch history
+  before any test named with a row ID is added.
+- **Language.** UI chrome defaults to English and goes through `t()`. Market data, market
+  labels, insight and evidence content, AI answers, and descriptive sample-data sentences
+  stay Vietnamese. Number and date formats stay vi-VN. Short fixed provenance tags ("AI",
+  "Verified"), the sample-data tag "Sample", and the chart labels "Today" and
+  "Candle HH:mm" are English chrome. This follows the Product Owner decision of 2026-12-15
+  that amends ADR-FRONTEND-005. A visible design change needs a DDR revision or a
+  superseding DDR, plus a new lock revision made by the Product Owner.
+
 ---
 
 ## Project Operating Standards
@@ -158,9 +221,11 @@ contract, runbook, or feature spec before changing code, docs, or IaC.
 #### 2. Respect Artifact Lifecycles and Locations
 `docs/` is the long-lived baseline, `specs/` is the governed delivery evidence area, and
 `.specify/` is runtime and tooling support. Stable knowledge is promoted from `specs/` to `docs/`
-only after verification. Active feature specs remain living artifacts until closeout; verified
-feature directories become delivery evidence and SHOULD flow forward into long-lived documents
-rather than being repeatedly rewritten.
+only after verification. Decided UX-UI values follow Principle VIII: they stay in the DDR
+until D9 after verification, unless a Product Owner-approved plan cites the DDR and edits
+sooner. Active feature specs remain living artifacts until closeout; verified feature
+directories become delivery evidence and SHOULD flow forward into long-lived documents rather
+than being repeatedly rewritten.
 
 #### 3. Keep Contracts and Sync Artifacts Current
 When stable behavior changes, update `docs/openapi.yaml`, `specs/spec-traceability.yaml`,
@@ -573,6 +638,10 @@ Agent tool-system plans and implementations MUST include focused evidence for:
   table under Document Referencing in Spec-Kit Workflows defines the responsibility per phase.
 - Documentation-first work MAY start from documentation-focused agents or workflows, but it MUST
   obey the same artifact boundaries and sync duties.
+- A slice that claims design rows MUST satisfy Principle VIII. The plan's Constitution Check
+  MUST name the binding lock, confirm that `rows:` lists every claimed row, and state that
+  DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` stay unchanged until D9 unless a Product
+  Owner-approved plan says otherwise.
 
 ### Current Spec Kit Command Surface
 
@@ -613,6 +682,8 @@ delivery MUST preserve one coherent feature workflow and one authoritative artif
   correctness during verification. Stale or broken section-level references are a verification
   failure, not optional cleanup. A recorded deferral is not that failure for the delivery whose
   governing spec forbids editing the target files.
+- Design acceptance MUST check the promoted story against the binding lock in Principle VIII.
+  A pixel comparison against a Figma PNG is not that check.
 
 ### Pre-Merge Checklist
 
@@ -627,6 +698,9 @@ delivery MUST preserve one coherent feature workflow and one authoritative artif
 - [ ] No secrets or unsafe internal details are exposed.
 - [ ] Any migration, fallback, rollout, or breaking-change path is documented.
 - [ ] The change remains one logical slice or explicitly justifies broader scope.
+- [ ] Design rows claimed by the change satisfy Principle VIII: `rows:` lists them, the DDR is
+      not the requirement source, and DESIGN_LOCK, DESIGN_SYSTEM, and token source are
+      untouched unless a Product Owner-approved plan cites the DDR.
 
 ### Delivery Sync Gates
 
@@ -664,6 +738,7 @@ specific concern MUST then be reconciled across dependent artifacts.
 
 ### Compliance Verification
 - `/speckit.plan` MUST pass the Constitution Check before research or design is treated as ready.
+  A slice that claims design rows MUST pass the Principle VIII items in that check.
 - `/speckit.tasks`, implementation, review, and post-implementation verification MUST confirm
   that required tests, contracts, traceability, and long-lived doc sync tasks are present when
   relevant.
@@ -682,4 +757,4 @@ specific concern MUST then be reconciled across dependent artifacts.
 - **MINOR**: New articles, principles, or materially expanded guidance
 - **PATCH**: Clarifications, typo fixes, non-semantic refinements
 
-**Version**: 2.7.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-11-17
+**Version**: 2.8.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-16

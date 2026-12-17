@@ -7,7 +7,9 @@
  * The word "mock" is kept out of the URL. This module only exports the
  * handler array. It is not registered on the shared server in
  * src/mocks/handlers.ts (that list must not contain /api/market/prices)
- * and the app runtime must not import it. Tests opt in with server.use.
+ * `src/app` and `src/main.tsx` must not import it. Tests opt in with server.use.
+ * The Vite dev server reads the fixture files, and the browser worker
+ * registers this array only when VITE_USE_MOCKS is true.
  *
  * The production build must never bundle src/mocks/.
  */

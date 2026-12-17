@@ -16,4 +16,4 @@ Follow the same rules as `frontend/AGENTS.md`. Governing sections: `docs/domains
 
 Do not recommend Create React App, Jest, `REACT_APP_*`, or Socket.IO.
 
-Design rows and `frontend/design-lab/` variants follow the [UX-UI Design Workflow](../../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md).
+Design rows and `frontend/design-lab/` variants follow the [UX-UI Design Workflow](../../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md) and Constitution Principle VIII. Code and specs do not depend on Figma. DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` change at D9 after verification, or earlier only under a Product Owner-approved plan.
