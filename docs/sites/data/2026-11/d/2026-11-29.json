@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-11-29",
+  "newsPath": "2026-11/n/2026-11-29.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-11-29",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-11-29T08:35:00+07:00",
+    "coverage": {
+      "from": "2026-11-27T00:00:00+07:00",
+      "to": "2026-11-29T08:35:00+07:00",
+      "session": "preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Dữ liệu từ nguồn công khai, có thể chậm hoặc không đồng nhất. Không invent close ngày 29/11.",
+    "ui": {
+      "pageSizeNews": 8,
+      "defaultChartTab": "vnindex",
+      "defaultWorldSymbol": "SPX"
+    },
+    "snapshot": {
+      "quotes": [
+        {"symbol": "VNINDEX", "nameVi": "VN-Index", "price": 1653.90, "change": 24.22, "changePct": 1.49, "session": "prior_close", "sourceId": "src-stockbiz"},
+        {"symbol": "HNX", "nameVi": "HNX-Index", "price": 228.11, "change": 1.54, "changePct": 0.68, "sourceId": "src-stockbiz"},
+        {"symbol": "DXY", "nameVi": "Chỉ số USD", "price": 104.04, "change": 0.11, "changePct": 0.11, "sourceId": "src-barrons"},
+        {"symbol": "DJI", "nameVi": "Dow Jones", "price": 50774.94, "change": 591.99, "changePct": 1.18, "sourceId": "src-barrons"},
+        {"symbol": "NDX", "nameVi": "Nasdaq 100", "price": 24129.50, "changePct": 2.31, "sourceId": "src-barrons"},
+        {"symbol": "SPX", "nameVi": "S&P 500", "price": 7297.49, "change": 114.71, "changePct": 1.60, "sourceId": "src-barrons"},
+        {"symbol": "NKY", "nameVi": "Nikkei 225", "price": 58711.11, "change": 1211.95, "changePct": 2.11, "sourceId": "src-bloomberg"},
+        {"symbol": "HSI", "nameVi": "Hang Seng", "price": 22694.77, "change": 467.89, "changePct": 2.11, "sourceId": "src-bloomberg"},
+        {"symbol": "WTI", "nameVi": "Dầu WTI", "price": 83.08, "changePct": -0.60, "sourceId": "src-barrons"},
+        {"symbol": "XAU", "nameVi": "Vàng", "price": 3668, "changePct": 2.5, "sourceId": "src-barrons"},
+        {"symbol": "BTC", "nameVi": "Bitcoin", "price": 59190, "changePct": -0.2, "sourceId": "src-yahoo-btc"},
+        {"symbol": "USDVND", "nameVi": "USD/VND", "price": 25450, "sourceId": "src-nhnn"}
+      ]
+    },
+    "globalNews": [
+      {"id": "g1", "date": "2026-11-27T14:34:00+07:00", "title": "US early close Friday S&P +1.6% best week since Apr 2025", "summary": "Tech dẫn dắt rebound sau holiday.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["SPX"], "text": "Risk-on overnight hỗ trợ VN"}, "sourceId": "src-bloomberg", "url": "https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/"},
+      {"id": "g2", "date": "2026-11-27T13:32:00+07:00", "title": "Nikkei +2.11% HSI +2.11% tech rebound", "summary": "Châu Á hỗ trợ.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["NKY", "HSI"], "text": "Asia positive"}, "sourceId": "src-bloomberg", "url": "https://en.kabutan.com/jp/news/n202611270807"},
+      {"id": "g3", "date": "2026-11-28T00:00:00+07:00", "title": "DXY ~104 USD mạnh", "summary": "Dollar ổn định cuối tuần.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["DXY"], "text": "FX ổn"}, "sourceId": "src-barrons", "url": "https://www.barrons.com/market-data"},
+      {"id": "g4", "date": "2026-11-27T00:00:00+07:00", "title": "WTI ~83.1 vàng ~3668", "summary": "Hàng hóa ổn.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["WTI", "XAU"], "text": "Commodities"}, "sourceId": "src-barrons", "url": "https://www.barrons.com/market-data"},
+      {"id": "g5", "date": "2026-11-28T00:00:00+07:00", "title": "Bitcoin ~59190", "summary": "Crypto ổn định.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["BTC"], "text": "Crypto"}, "sourceId": "src-yahoo-btc", "url": "https://finance.yahoo.com/quote/BTC-USD/"},
+      {"id": "g6", "date": "2026-11-27T00:00:00+07:00", "title": "US weekly gains best since 2025", "summary": "Indexes post weekly gains.", "impact": {"direction": "risk_on", "horizon": "weeks", "assets": ["SPX"], "text": "Weekly"}, "sourceId": "src-bloomberg", "url": "https://www.reuters.com/"},
+      {"id": "g7", "date": "2026-11-27T00:00:00+07:00", "title": "Asia tech rebound", "summary": "Nikkei HSI strong.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["NKY"], "text": "Asia"}, "sourceId": "src-bloomberg", "url": "https://www.bloomberg.com/asia"},
+      {"id": "g8", "date": "2026-11-28T00:00:00+07:00", "title": "Weekend no new global prints", "summary": "Markets closed.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["SPX"], "text": "Closed"}, "sourceId": "src-barrons", "url": "https://www.barrons.com/"}
+    ],
+    "vietnamNews": [
+      {"id": "v1", "date": "2026-11-27T15:00:00+07:00", "title": "VN-Index +24.22 lên 1.653,90, dầu khí BĐS dẫn", "summary": "Hồi sau lao dốc, breadth tích cực.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["VNINDEX"], "text": "Prior close"}, "sourceId": "src-stockbiz", "url": "https://stockbiz.vn/en/stocks/VNINDEX"},
+      {"id": "v2", "date": "2026-11-28T08:17:00+07:00", "title": "Ngoại mua ròng ~560-611 tỷ HOSE", "summary": "FPT dẫn mua ròng.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["FPT"], "text": "Foreign flow"}, "sourceId": "src-vneconomy", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-hon-600-ty-tren-hose-fpt-duoc-gom-bao-nhieu.htm"},
+      {"id": "v3", "date": "2026-11-27T16:00:00+07:00", "title": "Thanh khoản ~11.3 nghìn tỷ", "summary": "Thấp hơn phiên trước.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["VNINDEX"], "text": "Liquidity"}, "sourceId": "src-cafef", "url": "https://cafef.vn/"},
+      {"id": "v4", "date": "2026-11-27T19:52:00+07:00", "title": "Tự doanh bán ròng ~36-66 tỷ", "summary": "Không đồng thuận hoàn toàn.", "impact": {"direction": "mixed", "horizon": "days", "assets": ["GMD"], "text": "Proprietary"}, "sourceId": "src-vietnambiz", "url": "https://nguoiquansat.vn/"},
+      {"id": "v5", "date": "2026-11-27T00:00:00+07:00", "title": "GAS +6.6% BSR trần", "summary": "Dầu khí mạnh.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["GAS"], "text": "Sector"}, "sourceId": "src-cafef", "url": "https://cafef.vn/"},
+      {"id": "v6", "date": "2026-11-27T00:00:00+07:00", "title": "VIC +2.17% đóng góp lớn", "summary": "Bluechip hồi.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["VIC"], "text": "Contributor"}, "sourceId": "src-stockbiz", "url": "https://stockbiz.vn/"},
+      {"id": "v7", "date": "2026-11-28T00:00:00+07:00", "title": "Nghỉ cuối tuần, phiên tiếp thứ Hai", "summary": "Preopen Sunday.", "impact": {"direction": "neutral", "horizon": "days", "assets": ["VNINDEX"], "text": "Weekend"}, "sourceId": "src-cafef", "url": "https://cafef.vn/"},
+      {"id": "v8", "date": "2026-11-27T00:00:00+07:00", "title": "HNX +0.68%", "summary": "HNX hồi nhẹ.", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["HNX"], "text": "HNX"}, "sourceId": "src-stockbiz", "url": "https://stockbiz.vn/"}
+    ],
+    "vietnamMacro": [
+      {"indicator": "FX", "nameVi": "USD/VND", "value": 25450, "unit": "VND", "sourceId": "src-nhnn"},
+      {"indicator": "CPI", "nameVi": "CPI", "value": null, "unit": "%", "sourceId": "src-nso"},
+      {"indicator": "M2", "nameVi": "M2", "value": null, "unit": "%", "sourceId": "src-nhnn"},
+      {"indicator": "GDP", "nameVi": "GDP", "value": null, "unit": "%", "sourceId": "src-nso"},
+      {"indicator": "CREDIT", "nameVi": "Tín dụng", "value": null, "unit": "%", "sourceId": "src-nhnn"},
+      {"indicator": "RATES", "nameVi": "Lãi suất", "value": null, "unit": "%", "sourceId": "src-nhnn"},
+      {"indicator": "FDI", "nameVi": "FDI", "value": null, "unit": "tỷ USD", "sourceId": "src-nso"},
+      {"indicator": "POLICY", "nameVi": "Chính sách", "value": null, "unit": "", "sourceId": "src-vneconomy"}
+    ],
+    "equityMarket": {
+      "index": {
+        "priorClose": {"date": "2026-11-27", "price": 1653.90, "change": 24.22, "changePct": 1.49},
+        "latest": {"date": "2026-11-29", "price": 1653.90, "change": null, "changePct": null, "session": "preopen"}
+      },
+      "liquidity": {"hose": {"volumeShares": 585794350, "valueVndBn": 11269, "note": "Phiên 27/11"}},
+      "foreign": {"netValueVndBn": 560, "note": "~560-611 HoSE, FPT dẫn"},
+      "proprietary": {"netValueVndBn": -50, "note": "~-36 đến -66"},
+      "retail": {"netValueVndBn": null, "note": "Không khóa chính thức"},
+      "relatedIndices": [
+        {"symbol": "HNX", "price": 228.11, "changePct": 0.68},
+        {"symbol": "VN30", "price": 1753.53, "changePct": -1.96}
+      ]
+    },
+    "worldMarkets": {
+      "quotes": [
+        {"symbol": "DXY", "nameVi": "DXY", "price": 104.04, "changePct": 0.11, "sourceId": "src-barrons"},
+        {"symbol": "DJI", "nameVi": "Dow", "price": 50774.94, "changePct": 1.18, "sourceId": "src-barrons"},
+        {"symbol": "NDX", "nameVi": "Nasdaq", "price": 24129.50, "changePct": 2.31, "sourceId": "src-barrons"},
+        {"symbol": "SPX", "nameVi": "S&P", "price": 7297.49, "changePct": 1.60, "sourceId": "src-barrons"},
+        {"symbol": "NKY", "nameVi": "Nikkei", "price": 58711.11, "changePct": 2.11, "sourceId": "src-bloomberg"},
+        {"symbol": "HSI", "nameVi": "HSI", "price": 22694.77, "changePct": 2.11, "sourceId": "src-bloomberg"}
+      ]
+    },
+    "cryptoMarkets": {
+      "quotes": [
+        {"symbol": "BTC", "nameVi": "Bitcoin", "price": 59190, "changePct": -0.2, "sourceId": "src-yahoo-btc"},
+        {"symbol": "ETH", "nameVi": "Ethereum", "price": 1720, "changePct": 2.0, "sourceId": "src-yahoo-btc"}
+      ]
+    },
+    "companies": [
+      {"ticker": "VIC", "headline": "VIC +2.17% đóng góp lớn hồi phục", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["VIC"], "text": "Bluechip"}, "metrics": {"changePct": 2.17}, "sourceId": "src-stockbiz"},
+      {"ticker": "GAS", "headline": "GAS +6.6% dầu khí mạnh", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["GAS"], "text": "Energy"}, "metrics": {"changePct": 6.6}, "sourceId": "src-cafef"},
+      {"ticker": "FPT", "headline": "FPT ngoại mua ròng ~182 tỷ", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["FPT"], "text": "Foreign"}, "metrics": {"changePct": 2.53}, "sourceId": "src-cafef"},
+      {"ticker": "NVL", "headline": "NVL +6.1%", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["NVL"], "text": "BDS"}, "metrics": {"changePct": 6.1}, "sourceId": "src-cafef"},
+      {"ticker": "MBB", "headline": "MBB +2.82% ngoại mua", "impact": {"direction": "risk_on", "horizon": "days", "assets": ["MBB"], "text": "Bank"}, "metrics": {"changePct": 2.82}, "sourceId": "src-cafef"}
+    ],
+    "outlook": {
+      "stance": "neutral-positive",
+      "summary": "Prior 1653.90 hồi, US/Asia risk-on, mở cửa thứ Hai theo dõi ngoại.",
+      "watchpoints": [
+        {"text": "Mở cửa thứ Hai sau hồi 1.49% và US/Asia risk-on", "impact": {"direction": "risk_on", "horizon": "intraday", "assets": ["VNINDEX"], "text": "Bias"}},
+        {"text": "Dòng ngoại duy trì mua hay quay lại bán", "impact": {"direction": "mixed", "horizon": "intraday", "assets": ["FPT"], "text": "Flow"}}
+      ],
+      "levels": [
+        {"symbol": "VNINDEX", "kind": "support", "price": 1630, "note": "Hỗ trợ gần"},
+        {"symbol": "VNINDEX", "kind": "resistance", "price": 1670, "note": "Kháng cự gần"}
+      ],
+      "events": [
+        {"when": "2026-11-30", "title": "Phiên giao dịch thứ Hai 30/11", "impact": {"direction": "neutral", "horizon": "days", "assets": ["VNINDEX"], "text": "Open"}},
+        {"when": "2026-12-01", "title": "Theo dõi dữ liệu macro", "impact": {"direction": "neutral", "horizon": "days", "assets": ["VNINDEX"], "text": "Data"}}
+      ]
+    },
+    "series": {
+      "vnindex": {"id": "vnindex", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 1653.90}]},
+      "dji": {"id": "dji", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 50774.94}]},
+      "ndx": {"id": "ndx", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 24129.50}]},
+      "spx": {"id": "spx", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 7297.49}]},
+      "dxy": {"id": "dxy", "interpolation": "official", "points": [{"t": "2026-11-28", "v": 104.04}]},
+      "nky": {"id": "nky", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 58711.11}]},
+      "hsi": {"id": "hsi", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 22694.77}]},
+      "btcUsd": {"id": "btcUsd", "interpolation": "official", "points": [{"t": "2026-11-29", "v": 59190}]},
+      "vnindexVolume5d": {"id": "vnindexVolume5d", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 11269}]},
+      "foreignNet5dVndBn": {"id": "foreignNet5dVndBn", "interpolation": "official", "points": [{"t": "2026-11-27", "v": 560}]}
+    }
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {"id": "src-stockbiz", "name": "StockBiz", "url": "https://stockbiz.vn/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "primary"},
+      {"id": "src-cafef", "name": "CafeF", "url": "https://cafef.vn/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "primary"},
+      {"id": "src-vneconomy", "name": "VnEconomy", "url": "https://vneconomy.vn/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "secondary"},
+      {"id": "src-barrons", "name": "Barron's", "url": "https://www.barrons.com/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "secondary"},
+      {"id": "src-bloomberg", "name": "Bloomberg", "url": "https://www.bloomberg.com/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "secondary"},
+      {"id": "src-yahoo-btc", "name": "Yahoo BTC", "url": "https://finance.yahoo.com/quote/BTC-USD/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "secondary"},
+      {"id": "src-nhnn", "name": "SBV", "url": "https://www.sbv.gov.vn/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "primary"},
+      {"id": "src-newf319", "name": "newF319", "url": "https://newf319.com/", "accessedAt": "2026-11-29T08:35:00+07:00", "reliability": "sentiment"}
+    ]
+  }
+}

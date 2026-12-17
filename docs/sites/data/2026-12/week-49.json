@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2.1.0",
+  "yearMonth": "2026-12",
+  "week": {
+    "isoYear": 2026,
+    "isoWeek": 49,
+    "id": "2026-W49",
+    "start": "2026-11-30",
+    "end": "2026-12-06"
+  },
+  "updatedAt": "2026-12-06T08:35:00+07:00",
+  "storage": "day-shards",
+  "days": [
+    {
+      "date": "2026-11-30",
+      "dayPath": "2026-11/d/2026-11-30.json",
+      "newsPath": "2026-11/n/2026-11-30.json",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-01",
+      "dayPath": "2026-12/d/2026-12-01.json",
+      "newsPath": "2026-12/n/2026-12-01.json",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-02",
+      "dayPath": "2026-12/d/2026-12-02.json",
+      "newsPath": "2026-12/n/2026-12-02.json",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-03",
+      "dayPath": "2026-12/d/2026-12-03.json",
+      "newsPath": "2026-12/n/2026-12-03.json",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-04",
+      "dayPath": "2026-12/d/2026-12-04.json",
+      "newsPath": "2026-12/n/2026-12-04.json",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-05",
+      "dayPath": "2026-12/d/2026-12-05.json",
+      "newsPath": "2026-12/n/2026-12-05.json",
+      "analysisPath": "2026-12/a/2026-12-05.md",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-06",
+      "dayPath": "2026-12/d/2026-12-06.json",
+      "newsPath": "2026-12/n/2026-12-06.json",
+      "status": "preopen"
+    }
+  ]
+}

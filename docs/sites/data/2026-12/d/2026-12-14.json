@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-14",
+  "newsPath": "2026-12/n/2026-12-14.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-12-14",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-12-14T08:35:00+07:00",
+    "coverage": {
+      "from": "2026-12-11",
+      "to": "2026-12-14",
+      "kind": "eod_prev+overnight+preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Số liệu prior close, không phải close hôm nay.",
+    "ui": {
+      "title": "Nhật ký 14/12 — Prior 1.660,10 giữ hỗ trợ, ngoại ~-735 tỷ, Asia bounce, mở cửa thứ Hai"
+    },
+    "snapshot": {
+      "quotes": [
+        {
+          "symbol": "VNINDEX",
+          "nameVi": "VN-Index",
+          "price": 1660.1,
+          "change": -11.93,
+          "changePct": -0.71,
+          "session": "prior_close",
+          "sourceId": "src-stockbiz"
+        },
+        {
+          "symbol": "HNX",
+          "nameVi": "HNX-Index",
+          "price": 226.83,
+          "changePct": -0.36,
+          "session": "prior_close",
+          "sourceId": "src-vietstock"
+        },
+        {
+          "symbol": "DXY",
+          "nameVi": "Chỉ số USD",
+          "price": 105.49,
+          "changePct": -0.02,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "DJI",
+          "nameVi": "Dow Jones",
+          "price": 48993.88,
+          "changePct": -0.31,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "nameVi": "Nasdaq 100",
+          "price": 23587.96,
+          "changePct": 1.09,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "SPX",
+          "nameVi": "S&P 500",
+          "price": 7066.17,
+          "changePct": 0.28,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "nameVi": "Nikkei 225",
+          "price": 58695,
+          "changePct": 1.91,
+          "session": "live",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "nameVi": "Hang Seng",
+          "price": 22227,
+          "changePct": -0.88,
+          "session": "live",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "WTI",
+          "nameVi": "Dầu WTI",
+          "price": 77.6,
+          "changePct": 0.5,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "XAU",
+          "nameVi": "Vàng",
+          "price": 3731,
+          "changePct": 0.1,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "BTC",
+          "nameVi": "Bitcoin",
+          "price": 46930,
+          "changePct": 0.1,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "USDVND",
+          "nameVi": "USD/VND",
+          "price": 26100,
+          "note": "ước tính SBV",
+          "sourceId": "src-nhnn"
+        }
+      ]
+    },
+    "globalNews": [
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Asia stocks bounce sau US mixed, Nikkei +2%",
+        "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-14/",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      }
+    ],
+    "vietnamNews": [
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      },
+      {
+        "title": "VN-Index prior 1.660,10, ngoại bán ròng ~735 tỷ HoSE",
+        "url": "https://en.vietstock.vn/2026/12/market-ends-lower-on-stronger-sell-off-activities-36-648223.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      }
+    ],
+    "vietnamMacro": [
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thị trường chờ tín hiệu mới quanh 1.630-1.700",
+        "sourceId": "src-vneconomy"
+      }
+    ],
+    "equityMarket": {
+      "index": {
+        "vnindex": {
+          "price": 1660.1,
+          "changePct": -0.71,
+          "sourceId": "src-stockbiz"
+        }
+      },
+      "liquidity": {
+        "hoseValueBn": 13915,
+        "sourceId": "src-stockbiz"
+      },
+      "foreign": {
+        "hoseNetBn": -735,
+        "sourceId": "src-vietstock"
+      },
+      "proprietary": {
+        "netBn": -771,
+        "note": "prior print VietnamBiz",
+        "sourceId": "src-vietnambiz"
+      },
+      "retail": {
+        "note": "chưa khóa"
+      },
+      "relatedIndices": []
+    },
+    "worldMarkets": {
+      "quotes": [
+        {
+          "symbol": "SPX",
+          "price": 7066.17,
+          "changePct": 0.28,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "price": 23587.96,
+          "changePct": 1.09,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DJI",
+          "price": 48993.88,
+          "changePct": -0.31,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "price": 58695,
+          "changePct": 1.91,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "price": 22227,
+          "changePct": -0.88,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DXY",
+          "price": 105.49,
+          "sourceId": "src-barrons"
+        }
+      ]
+    },
+    "cryptoMarkets": {
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "price": 46930,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "ETH",
+          "price": 1474,
+          "sourceId": "src-yahoo-btc"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên prior",
+        "sourceId": "src-cafef"
+      },
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên prior",
+        "sourceId": "src-cafef"
+      },
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên prior",
+        "sourceId": "src-cafef"
+      },
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên prior",
+        "sourceId": "src-cafef"
+      },
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên prior",
+        "sourceId": "src-cafef"
+      }
+    ],
+    "outlook": {
+      "watchpoints": [
+        "Giữ 1.660",
+        "Ngoại tiếp tục bán"
+      ],
+      "levels": [
+        {
+          "level": 1660,
+          "role": "support"
+        },
+        {
+          "level": 1680,
+          "role": "resistance"
+        }
+      ],
+      "events": [
+        "Mở cửa thứ Hai",
+        "Asia bounce"
+      ]
+    },
+    "series": {
+      "vnindex": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": 1660.1
+          }
+        ]
+      },
+      "dji": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": 48993.88
+          }
+        ]
+      },
+      "ndx": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": 23587.96
+          }
+        ]
+      },
+      "spx": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": 7066.17
+          }
+        ]
+      },
+      "dxy": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 105.49
+          }
+        ]
+      },
+      "nky": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 58695
+          }
+        ]
+      },
+      "hsi": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 22227
+          }
+        ]
+      },
+      "btcUsd": {
+        "points": [
+          {
+            "date": "2026-12-14",
+            "value": 46930
+          }
+        ]
+      },
+      "vnindexVolume5d": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": 620
+          }
+        ]
+      },
+      "foreignNet5dVndBn": {
+        "points": [
+          {
+            "date": "2026-12-11",
+            "value": -735
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {
+        "id": "src-stockbiz",
+        "name": "StockBiz",
+        "url": "https://stockbiz.vn/",
+        "accessedAt": "2026-12-14T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietstock",
+        "name": "Vietstock",
+        "url": "https://finance.vietstock.vn/",
+        "accessedAt": "2026-12-14T08:35:00+07:00"
+      },
+      {
+        "id": "src-bloomberg",
+        "name": "Bloomberg/Reuters",
+        "url": "https://www.bloomberg.com/",
+        "accessedAt": "2026-12-14T08:35:00+07:00"
+      },
+      {
+        "id": "src-barrons",
+        "name": "Barrons",
+        "url": "https://www.barrons.com/",
+        "accessedAt": "2026-12-14T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietnambiz",
+        "name": "VietnamBiz",
+        "url": "https://vietnambiz.vn/",
+        "accessedAt": "2026-12-14T08:35:00+07:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-03",
+  "items": [
+    {
+      "id": "n1",
+      "impact": "high",
+      "impactScore": 92,
+      "title": "VN-Index giảm 0,38% xuống 1.669,74 phiên 2/12, ngoại bán ròng ~1.510 tỷ",
+      "excerpt": "Đảo chiều sau khi tiến sát 1.690, ngân hàng lớn kéo giảm.",
+      "url": "https://stockbiz.vn/tin-tuc/khoi-ngoai-o-at-ban-rong-vn-index-lui-ve-1669-diem/43003669",
+      "sourceId": "src-stockbiz"
+    },
+    {
+      "id": "n2",
+      "impact": "high",
+      "impactScore": 85,
+      "title": "US đóng cửa mixed 2/12: Dow +0,63%, S&P flat, Nasdaq -0,45%",
+      "excerpt": "Healthcare dẫn, tech yếu.",
+      "url": "https://wiseview.ai/news/stock-market-close-2026-12-02",
+      "sourceId": "src-bloomberg"
+    },
+    {
+      "id": "n3",
+      "impact": "medium",
+      "impactScore": 70,
+      "title": "Nikkei +0,46% lên 60.632, HSI -0,60% xuống 22.663",
+      "excerpt": "Asia mixed.",
+      "url": "https://en.kabutan.com/jp/news/n202612021104",
+      "sourceId": "src-bloomberg"
+    },
+    {
+      "id": "n4",
+      "impact": "medium",
+      "impactScore": 65,
+      "title": "DXY quanh 104,74, vàng ~3.601, WTI ~87",
+      "excerpt": "Dollar mạnh, dầu giữ premium địa chính trị.",
+      "url": "https://www.barrons.com/market-data",
+      "sourceId": "src-barrons"
+    },
+    {
+      "id": "n5",
+      "impact": "medium",
+      "impactScore": 60,
+      "title": "Thanh khoản HoSE ~13.727 tỷ, breadth yếu",
+      "excerpt": "Giá trị tăng nhẹ so phiên trước.",
+      "url": "https://fireant.vn/thi-truong",
+      "sourceId": "src-fireant"
+    },
+    {
+      "id": "n6",
+      "impact": "low",
+      "impactScore": 40,
+      "title": "Lộ trình chuyển HNX sang HOSE từ 28/12",
+      "excerpt": "299 mã, biên độ thu hẹp.",
+      "url": "https://vneconomy.vn/tu-ngay-28122026-toan-bo-co-phieu-tren-hnx-se-chuyen-sang-giao-dich-tai-hose.htm",
+      "sourceId": "src-vneconomy"
+    },
+    {
+      "id": "n7",
+      "impact": "low",
+      "impactScore": 35,
+      "title": "SBV FX Swap 2 tỷ USD dự kiến 3/12",
+      "excerpt": "Hỗ trợ thanh khoản.",
+      "url": "https://f247.com/t/nhnn-tiep-tuc-hoan-doi-2-ty-usd-bom-them-gan-49-000-ty-dong-ky-han-6-thang-tong-bom-rong-2-dot-gan-98-000-ty-lieu-thuoc-giai-khat-thanh-khoan-qua-tet-hay-tin-hieu-ap-luc-lai-suat-cuoi-nam-van-dang-cang-thang/881995",
+      "sourceId": "src-f247"
+    },
+    {
+      "id": "n8",
+      "impact": "low",
+      "impactScore": 30,
+      "title": "Community FireAnt/F247 thin, theo dõi ngoại",
+      "excerpt": "Không có print cộng đồng mạnh.",
+      "url": "https://fireant.vn/cong-dong/moi-nhat",
+      "sourceId": "src-fireant"
+    }
+  ]
+}

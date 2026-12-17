@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-13",
+  "market": {
+    "vnindex_prior": {
+      "date": "2026-12-11",
+      "price": 1660.1,
+      "change": -11.93,
+      "changePct": -0.71,
+      "volumeM": 620.17,
+      "valueBn": 13915,
+      "source": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "price": 226.83,
+      "changePct": -0.36,
+      "source": "src-vietstock"
+    },
+    "foreign_hose_bn": -734,
+    "proprietary_hose_bn": -771,
+    "usd_vnd_central": 25689
+  },
+  "news_events": [
+    "VN-Index 1.660,10 on 11/12 after broad sell, foreign -734 HoSE, prop -771",
+    "US mixed: SPX +0.28% Nasdaq +1.09% Dow -0.31%; Nikkei -3.76% HSI -0.88%",
+    "DXY ~105.49 firm; WTI drop ~6%; Fed hike context"
+  ],
+  "sentiment": {
+    "community": "thin weekend, FireAnt notes PNJ ceiling and foreign sell; no strong newF319/F247 prints"
+  },
+  "gaps": [
+    "No official 13/12 close (Sunday)",
+    "proprietary exact print locked VietnamBiz ~-771",
+    "community thin"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-06",
+  "market": {
+    "vnindex_prior": {
+      "price": 1659.55,
+      "change": 9.81,
+      "changePct": 0.59,
+      "date": "2026-12-04",
+      "source": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "price": 225.67,
+      "changePct": 0.37,
+      "date": "2026-12-04"
+    },
+    "foreign_hose": {
+      "net_vnd_bn": 165,
+      "note": "approx +164.76 to +165, CafeF/StockBiz locked",
+      "source": "src-cafef"
+    },
+    "volume_hose_m": 653.8,
+    "value_hose_bn": 13588,
+    "us": {
+      "spx": 7297.07,
+      "spx_pct": -1.47,
+      "dji": 50760.79,
+      "dji_pct": -0.77,
+      "ndx": 24186.78,
+      "ndx_pct": -2.37,
+      "date": "2026-12-05"
+    },
+    "asia": {
+      "nky": 59944.73,
+      "nky_pct": -2.7,
+      "hsi": 22272.52,
+      "hsi_pct": -1.17
+    },
+    "fx_commod": {
+      "dxy": 104.9,
+      "wti": 83.1,
+      "xau": 3783,
+      "btc": 42045
+    }
+  },
+  "news_events": [
+    "VN-Index +9.81 to 1659.55 on Dec 4, reversal from morning weakness",
+    "Foreign net buy ~165B HoSE, FPT ~169B",
+    "US risk-off Friday: SPX -1.47%, Nasdaq -2.37% on AI/NVDA filing delay",
+    "Nikkei -2.70%, HSI -1.17% for fourth day",
+    "SBV FX swap 2B USD injecting ~49kB VND on Dec 4"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin",
+    "note": "community color only, no locked print"
+  },
+  "gaps": [
+    "proprietary flow not locked",
+    "no official Dec 6 close (weekend)",
+    "Nikkei source variance noted but locked to 59944"
+  ]
+}

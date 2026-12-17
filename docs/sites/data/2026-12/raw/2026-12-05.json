@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "market": {
+    "vnindex_prior": 1659.55,
+    "change": 9.81,
+    "foreign_hose": 165,
+    "liquidity_hose_bn": 13588,
+    "us_spx_approx": 7297,
+    "nikkei": 59944.73,
+    "hsi": 22272.52
+  },
+  "news_events": [
+    "VN recovery on Friday",
+    "Foreign net buy",
+    "US/Asia risk-off overnight"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin"
+  },
+  "gaps": [
+    "proprietary exact print not locked",
+    "US Friday exact close approximate from futures/midday reports",
+    "no SBV new page"
+  ]
+}

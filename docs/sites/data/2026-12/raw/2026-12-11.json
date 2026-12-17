@@ -1,0 +1,84 @@
+{
+  "market": {
+    "vnindex": 1672.03,
+    "foreignHoSe": -60,
+    "proprietary": 56
+  },
+  "news_events": [
+    {
+      "id": "n-2026-12-11-001",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 1,
+      "kind": "news",
+      "board": "global",
+      "title": "SPX -2,91% Nasdaq Comp -3,03% Dow -3,13% sau CPI nóng",
+      "url": "https://www.stl.news/stock-market-closing-report-december-10-2026/",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-10T21:00:00+07:00",
+      "excerpt": "US selloff mạnh do CPI và kỳ vọng Fed hike tiếp.",
+      "whyImpact": "Overnight risk-off mạnh"
+    },
+    {
+      "id": "n-2026-12-11-002",
+      "impact": "high",
+      "impactScore": 80,
+      "rank": 2,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei +0,77% HSI -0,08%",
+      "url": "https://en.kabutan.com/jp/news/n202612100886",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-10T16:00:00+07:00",
+      "excerpt": "Asia mixed, Nikkei rebound nhẹ.",
+      "whyImpact": "Asia không đồng nhất"
+    },
+    {
+      "id": "n-2026-12-11-003",
+      "impact": "high",
+      "impactScore": 75,
+      "rank": 3,
+      "kind": "news",
+      "board": "global",
+      "title": "DXY lên ~105,3-105,7",
+      "url": "https://www.fxstreet.com/news/us-dollar-index-tests-21-month-high-as-cpi-bolsters-fed-outlook-202612101703",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-10T18:00:00+07:00",
+      "excerpt": "USD mạnh sau CPI.",
+      "whyImpact": "USD firm"
+    },
+    {
+      "id": "n-2026-12-11-004",
+      "impact": "high",
+      "impactScore": 70,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "Vàng giảm, WTI ~81,4",
+      "url": "https://www.investorideas.com/news/2026/mining/12101-daily-gold-trading-report-thursday-december-10-2026.asp",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-10T15:00:00+07:00",
+      "excerpt": "Commodities under pressure from strong USD.",
+      "whyImpact": "Gold/oil weaker"
+    },
+    {
+      "id": "n-2026-12-11-005",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 5,
+      "kind": "news",
+      "board": "global",
+      "title": "Bitcoin giảm ~5,5%",
+      "url": "https://worldmacronews.com/news",
+      "sourceId": "src-yahoo-btc",
+      "publishedAt": "2026-12-10T20:00:00+07:00",
+      "excerpt": "Crypto risk-off với US equities.",
+      "whyImpact": "Crypto follow equities"
+    }
+  ],
+  "sentiment": "thin",
+  "gaps": [
+    "detailed proprietary PDF",
+    "community thin"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "items": [
+    {
+      "id": "n-2026-12-07-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index +9,81 lên 1.659,55 phiên 4/12, breadth positive",
+      "url": "https://stockbiz.vn/tin-tuc/vn-index-tang-gan-10-diem/43040265",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-04T20:06:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Hồi phục cầu chiều, 364 mã tăng.",
+      "whyImpact": "Prior close locked, basis for Monday open"
+    },
+    {
+      "id": "n-2026-12-07-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "news",
+      "board": "global",
+      "title": "SPX -1,47% Nasdaq -2,37% Friday AI selloff NVDA",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-04T22:15:00+07:00",
+      "tickers": [
+        "SPX",
+        "NDX"
+      ],
+      "excerpt": "Payrolls yếu, AI worries.",
+      "whyImpact": "Overnight gap risk for VN"
+    },
+    {
+      "id": "n-2026-12-07-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại mua ròng ~165 tỷ HoSE, FPT dẫn đầu",
+      "url": "https://cafef.vn/khoi-ngoai-dao-chieu-mua-rong-phien-vn-index-tang-diem-rot-hon-tram-ty-gom-mot-co-phieu-hot-188261204152253111.chn",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-04T15:00:00+07:00",
+      "tickers": [
+        "FPT"
+      ],
+      "excerpt": "Kết thúc chuỗi bán ròng.",
+      "whyImpact": "Foreign flow positive"
+    },
+    {
+      "id": "n-2026-12-07-004",
+      "impact": "medium",
+      "impactScore": 75,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei -2,70% về 59.944, HSI -1,17% về 22.272",
+      "url": "https://english.news.cn/20261204/5249d8ff78e7430b852bbd2dbef26973/c.html",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-04T17:19:00+07:00",
+      "tickers": [
+        "NKY",
+        "HSI"
+      ],
+      "excerpt": "AI shares sold.",
+      "whyImpact": "Asia risk-off"
+    },
+    {
+      "id": "n-2026-12-07-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh mua ròng ~348 tỷ HOSE, MWG ~205 tỷ",
+      "url": "https://vietnambiz.vn/tu-doanh-gom-hon-200-ty-mwg-chi-tram-ty-mua-mot-ma-bat-dong-san-2026124174119889.htm",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-04T19:09:00+07:00",
+      "tickers": [
+        "MWG"
+      ],
+      "excerpt": "Tự doanh hỗ trợ.",
+      "whyImpact": "Proprietary demand"
+    },
+    {
+      "id": "n-2026-12-07-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY ~104,9 firm sau payrolls yếu",
+      "url": "https://www.barrons.com/market-data",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-06T20:00:00+07:00",
+      "tickers": [
+        "DXY"
+      ],
+      "excerpt": "Dollar holds.",
+      "whyImpact": "FX pressure on VN"
+    },
+    {
+      "id": "n-2026-12-07-007",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 7,
+      "kind": "community",
+      "board": "vn",
+      "title": "Community thin on newF319/FireAnt weekend",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-06T10:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only.",
+      "whyImpact": "Not a print"
+    },
+    {
+      "id": "n-2026-12-07-008",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 8,
+      "kind": "news",
+      "board": "global",
+      "title": "BTC hồi ~46.500 sau dump",
+      "url": "https://finance.yahoo.com/quote/BTC-USD/",
+      "sourceId": "src-yahoo-btc",
+      "publishedAt": "2026-12-07T07:00:00+07:00",
+      "tickers": [
+        "BTC"
+      ],
+      "excerpt": "Risk asset bounce.",
+      "whyImpact": "Crypto color"
+    }
+  ]
+}

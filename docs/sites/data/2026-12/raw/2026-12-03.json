@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03",
+  "market": {
+    "vnindex_prior": {
+      "price": 1669.74,
+      "change": -6.33,
+      "changePct": -0.38,
+      "volume": 616267473,
+      "value": 13726870000000,
+      "source": "StockBiz/CafeF/FireAnt"
+    },
+    "hnx_prior": {
+      "price": 225.36,
+      "changePct": -0.86
+    },
+    "foreign_hose": {
+      "net_ty": -1510.6,
+      "note": "bán ròng ~1.510 tỷ"
+    },
+    "us": {
+      "dji": 51257.32,
+      "spx": 7402.51,
+      "ndx_comp": 24689.01,
+      "note": "Dow +0.63%, SPX flat, Nasdaq -0.45%"
+    },
+    "asia": {
+      "nky": 60632.73,
+      "hsi": 22663.35,
+      "note": "Nikkei +0.46%, HSI -0.60%"
+    },
+    "commodities": {
+      "wti": 87.15,
+      "xau": 3601,
+      "dxy": 104.74
+    }
+  },
+  "news_events": [
+    "VN-Index đảo chiều giảm 0,38% xuống 1.669,74, ngoại bán ròng ~1.510 tỷ HoSE",
+    "Ngân hàng lớn kéo giảm (VCB, VPB, TCB)",
+    "US mixed: Dow xanh, tech đỏ nhẹ",
+    "Nikkei xanh, HSI đỏ",
+    "Dầu giữ vùng cao sau tin Hormuz",
+    "Chuyển sàn HNX->HOSE từ 28/12 đang được nhắc"
+  ],
+  "sentiment": {
+    "fireant": "thin, theo dõi ngoại bán",
+    "f247": "thảo luận thanh khoản SBV",
+    "newf319": "thin"
+  },
+  "gaps": [
+    "proprietary print chưa lock chi tiết ngày 2/12",
+    "community thin"
+  ]
+}
