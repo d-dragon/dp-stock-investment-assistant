@@ -112,6 +112,21 @@ ddr: []
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
+## UX acceptance criteria *(include when the spec claims design rows)*
+
+<!--
+  Owned by the UX Designer role. Constitution Principle VIII.
+  Copy each decided pitch row here as Given/When/Then. Pitch text for a
+  proposed (pre-spec) row is a draft, not acceptance.
+  List every claimed row in front matter rows:. ddr: is additive; the
+  doc-sync gate does not read it. A DDR is not a requirement source.
+  Code and this spec do not depend on Figma. Name the binding lock:
+  locked spec JSON, or the decided Storybook story plus DDR values when
+  the Figma import is structural only (DWF-039).
+-->
+
+- **[Sn-Dk]**: **Given** [state], **When** [action], **Then** [outcome]. Lock: [DDR-nnn, revision, binding artifact].
+
 ## Success Criteria *(mandatory)*
 
 <!--

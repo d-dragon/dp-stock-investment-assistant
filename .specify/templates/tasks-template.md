@@ -19,6 +19,8 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 - Design-row tasks carry the row ID (`Sn-Dk`) and the locked revision (`r<n>`)
+- A task that adds a test named with a row ID MUST NOT be scheduled before the rglob sort fix (DWF-005) is in branch history (Constitution Principle VIII)
+- Tasks MUST NOT edit DESIGN_LOCK, DESIGN_SYSTEM, or `tokens/source` before verification unless the plan records a Product Owner-approved exception that cites the DDR
 
 ## Path Conventions
 

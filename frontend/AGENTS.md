@@ -13,4 +13,4 @@ These rules apply to `frontend/` and override the repository root for this packa
 
 Do not recommend Create React App, Jest, `REACT_APP_*`, or Socket.IO.
 
-Design rows and `design-lab/` variants follow the [UX-UI Design Workflow](../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md); start Storybook with `npx storybook dev -p 6006`.
+Design rows and `design-lab/` variants follow the [UX-UI Design Workflow](../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md) and Constitution Principle VIII. Code and specs do not depend on Figma. DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` change at D9 after verification, or earlier only under a Product Owner-approved plan. Start Storybook with `npx storybook dev -p 6006`.

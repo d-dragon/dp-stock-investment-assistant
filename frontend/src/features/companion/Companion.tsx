@@ -5,6 +5,15 @@ import type { StreamHandle } from '../../platform/stream/types'
 import { t } from '../../platform/i18n/t'
 import { MessageBody } from '../../design-system/patterns/MessageBody'
 import { clearDraft, readDraft, writeDraft } from './draftStorage'
+import styles from './companion.module.css'
+
+function SendMark() {
+  return (
+    <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" focusable="false">
+      <path d="M4 12 20 4.5 14 20l-2-7.5L4 12z" />
+    </svg>
+  )
+}
 
 export type RunStatus = 'idle' | 'streaming' | 'done' | 'interrupted' | 'error'
 
@@ -82,20 +91,26 @@ export function Companion({ sessionRef }: CompanionProps) {
       {streaming && partial ? <MessageBody body={partial} origin="ai" /> : null}
       <div aria-live="polite">{announced ? <MessageBody body={announced} origin="ai" /> : null}</div>
       <form
+        className={styles.form}
         onSubmit={(event) => {
           event.preventDefault()
           send(draft)
         }}
       >
-        <label>
-          {t('shell.zone.z4')}
+        <label className={styles.field}>
+          <span className={styles.sr}>{t('shell.zone.z4')}</span>
           <textarea
+            className={styles.input}
             value={draft}
+            placeholder={t('shell.studio.composer')}
             aria-label={t('app.placeholder')}
             onChange={(event) => keepDraft(event.target.value)}
           />
         </label>
-        <button type="submit">{t('app.send')}</button>
+        <button className={styles.send} type="submit">
+          <SendMark />
+          {t('app.send')}
+        </button>
         {streaming ? (
           <button type="button" onClick={stop}>
             {t('app.cancel')}

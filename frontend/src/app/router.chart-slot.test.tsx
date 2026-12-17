@@ -1,8 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { RouterProvider } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AppProviders } from './providers'
+import { priceHandlers } from '../mocks/market/prices'
 import { t } from '../platform/i18n/t'
+import { server } from '../test/msw/handlers'
+import { AppProviders } from './providers'
 import { createTestRouter } from './routes'
 
 function renderAt(path: string, accessStatus?: number) {
@@ -16,15 +18,17 @@ function renderAt(path: string, accessStatus?: number) {
 describe('chart slot and not-found', () => {
   beforeEach(() => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1920 })
+    server.use(...priceHandlers)
   })
 
-  it('shows an empty slot on sandbox and none on portfolio', async () => {
+  it('opens the sample symbol on sandbox and none of the chart on portfolio', async () => {
     const sandbox = renderAt('/sandbox')
     expect(await screen.findByRole('main')).toBeTruthy()
     await waitFor(() => {
       expect(document.querySelector('[data-chart-slot]')).toBeTruthy()
     })
-    expect(screen.getByText(t('shell.z3.emptyInvitation'))).toBeTruthy()
+    expect(await screen.findByRole('region', { name: t('shell.insight') })).toBeTruthy()
+    expect(screen.queryByText(t('shell.z3.emptyInvitation'))).toBeNull()
     sandbox.unmount()
 
     renderAt('/portfolio')

@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { Link, Outlet } from 'react-router-dom'
 import { Companion } from '../../features/companion'
 import { ModelSelector } from '../../features/models'
@@ -9,7 +8,6 @@ import { showsAccessNotFound, type TrackId } from '../../platform/workspace/rout
 import {
   useActiveTrack,
   useLastRouteByTrack,
-  usePaneSizes,
   useSymbol,
   useUrlSync,
   useWorkspaceStore,
@@ -17,6 +15,7 @@ import {
 } from '../../platform/workspace'
 import type { SessionRef } from '../../platform/api/sessionRef'
 import { getUUID } from '../../utils/uuid'
+import { DockedWorkbench } from './DockedWorkbench'
 import { ZoneHost } from './ZoneHost'
 import styles from './shell.module.css'
 
@@ -98,8 +97,6 @@ export function WorkspaceShell({ accessStatus }: { accessStatus?: number }) {
   const width = useViewportWidth()
   const symbol = useSymbol()
   const track = useActiveTrack()
-  const paneSizes = usePaneSizes()
-  const sizes = paneSizes[track]
   const z4Collapsed = useZ4Collapsed()
   const docked = width >= 1440
   const rail = width < 1024
@@ -131,51 +128,46 @@ export function WorkspaceShell({ accessStatus }: { accessStatus?: number }) {
   )
 
   return (
-    <div className={styles.focus} data-ui="shell">
+    <div className={docked ? `${styles.focus} ${styles.docked}` : styles.focus} data-ui="shell">
       <h1>{t('app.title')}</h1>
       <span data-fmt aria-hidden="true">
         {fmt.volume(null)}
       </span>
       <a href="#zone-z3">{t('shell.skipToWorkspace')}</a>
+      {docked ? (
+        <DockedWorkbench
+          symbol={symbol}
+          track={track}
+          width={width}
+          denied={denied}
+          insight={
+            <>
+              <Outlet />
+              {!symbol && !denied ? <p>{t('shell.z3.emptyInvitation')}</p> : null}
+            </>
+          }
+          model={<ModelSelector compact />}
+          composer={<Companion sessionRef={sessionRef} />}
+        />
+      ) : (
+        <>
       <Zone zone="z2" role="banner" label={t('shell.zone.z2')}>
         {!symbol ? <p>{t('shell.z2.emptySymbol')}</p> : <p>{symbol}</p>}
-        {docked ? null : (
-          <button
-            type="button"
-            aria-expanded={drawerOpen}
-            aria-controls="zone-z4"
-            onClick={() => useWorkspaceStore.getState().setCollapsed('z4', drawerOpen)}
-          >
-            {t('shell.z4.toggle')}
-          </button>
-        )}
-      </Zone>
-      {docked ? (
-        <PanelGroup
-          direction="horizontal"
-          onLayout={(next) => {
-            if (next.length !== 3) return
-            useWorkspaceStore.getState().setPaneSizes(track, [next[0], next[1], next[2]])
-          }}
+        <button
+          type="button"
+          aria-expanded={drawerOpen}
+          aria-controls="zone-z4"
+          onClick={() => useWorkspaceStore.getState().setCollapsed('z4', drawerOpen)}
         >
-          <Panel id="z1" defaultSize={sizes[0]} minSize={12}>
-            {z1}
-          </Panel>
-          <PanelResizeHandle />
-          <Panel id="z3" defaultSize={sizes[1]} minSize={30}>
-            {z3}
-          </Panel>
-          <PanelResizeHandle />
-          <Panel id="z4" defaultSize={sizes[2]} minSize={12}>
-            {z4}
-          </Panel>
-        </PanelGroup>
-      ) : (
-        <div className={styles.row}>
-          <div className={rail ? styles.railCol : styles.dockCol}>{z1}</div>
-          <div className={styles.mainCol}>{z3}</div>
-          {drawerOpen ? <div className={styles.drawer}>{z4}</div> : null}
-        </div>
+          {t('shell.z4.toggle')}
+        </button>
+      </Zone>
+      <div className={styles.row}>
+        <div className={rail ? styles.railCol : styles.dockCol}>{z1}</div>
+        <div className={styles.mainCol}>{z3}</div>
+        {drawerOpen ? <div className={styles.drawer}>{z4}</div> : null}
+      </div>
+        </>
       )}
     </div>
   )

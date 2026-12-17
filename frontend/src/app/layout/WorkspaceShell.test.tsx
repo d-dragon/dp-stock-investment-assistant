@@ -1,13 +1,16 @@
 import { render, screen, within } from '@testing-library/react'
 import { RouterProvider } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { priceHandlers } from '../../mocks/market/prices'
 import { AppProviders } from '../providers'
 import { t } from '../../platform/i18n/t'
+import { server } from '../../test/msw/handlers'
 import { createTestRouter } from '../routes'
 
 describe('WorkspaceShell landmarks', () => {
   beforeEach(() => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1920 })
+    server.use(...priceHandlers)
   })
 
   it('redirects / to /sandbox and exposes four zones', async () => {
@@ -26,7 +29,7 @@ describe('WorkspaceShell landmarks', () => {
     expect(aside.getAttribute('data-zone')).toBe('z4')
     expect(within(nav).getByRole('link', { name: t('shell.track.sandbox') })).toBeTruthy()
     expect(within(nav).getByRole('link', { name: t('shell.track.portfolio') })).toBeTruthy()
-    expect(within(nav).getByLabelText(t('shell.z1.lifecycle')).childElementCount).toBe(0)
+    expect(within(nav).getByLabelText(t('shell.z1.lifecycle')).childElementCount).toBe(4)
     expect(within(aside).getByRole('combobox', { name: t('models.select') })).toBeTruthy()
     expect(within(screen.getByRole('banner')).queryByRole('combobox')).toBeNull()
     expect(screen.getByRole('banner').querySelector('[data-panel-resize-handle-id]')).toBeNull()
