@@ -11,7 +11,7 @@
 
 ## Result
 
-The feature is implemented. 36 of 36 tasks are marked done. 22 of 22 functional requirements have implementation evidence. This pass found no CRITICAL issues. The earlier E1, E2, G1, and G2 findings are closed. Three residual notes remain (one MEDIUM, two LOW). They do not block the marker.
+The feature is implemented. On 2026-12-16, 36 of 36 checkbox tasks were marked done. 22 of 22 functional requirements have implementation evidence. This pass found no CRITICAL issues. The earlier E1, E2, G1, and G2 findings are closed. Three residual notes remain (one MEDIUM, two LOW). They do not block the marker. On 2026-12-17, T011 through T014 left the checkbox list and became a history note. The gate then counts the remaining 32 tasks. This report does not record a browser pass against a story-parity list. That pass was not run.
 
 Lifecycle status is Verified as of 2026-12-16. The Product Owner directed that marker after this verification pass. It rests on this report, `.verify-done`, and complete tasks. `python scripts/sync_spec_status.py --gate` was not run. FR-012 forbids the docs that gate rewrites, and the plan's Complexity Tracking records that deferral. The constitution treats the deferral as the in-delivery substitute. A later change that may edit `docs/**` and `specs/spec-traceability.yaml` runs the gate. This marker does not promote DESIGN_LOCK, DESIGN_SYSTEM, or the token source, and it does not edit `specs/spec-traceability.yaml`.
 
@@ -60,7 +60,7 @@ No overflow. Findings shown: 3. Configured cap: 50. Critical issues: 0. High iss
 
 ## Task Summary
 
-36 tasks, all `[x]`. Incomplete: 0. T011–T014 stay checked as withdrawn history. T022–T025 are the live catalogue contract, and the story files are present.
+On 2026-12-16 this inventory was 36 checkbox tasks, all `[x]`. On 2026-12-17, T011 through T014 became a history note with no checkbox, so they are no longer tasks. T022–T025 are the live catalogue contract, and the story files are present.
 
 | Task ID | Status | Referenced files | Notes |
 |---------|--------|------------------|-------|
@@ -68,7 +68,7 @@ No overflow. Findings shown: 3. Configured cap: 50. Critical issues: 0. High iss
 | T002–T003 | Done | `paneLayout.ts`, `stages.ts`, and their tests | Bounds and stage rules. Unit tests passed. |
 | T004–T006 | Done | `DockedWorkbench.tsx`, `WorkspaceShell.tsx`, S1 tests | Four zones, collapse, focus return. Tests passed. |
 | T007 | Done | three `frontend/e2e` specs | Files present. Playwright was not run. |
-| T011–T014 | Done, withdrawn | catalogue removal | Do not re-run. Superseded by T022–T025. |
+| T011 through T014 | History note, no checkbox | catalogue removal, withdrawn | Do not restore or re-run. Superseded by T022–T025. |
 | T015–T021 | Done | `platform/chart`, `marketPrices.ts`, `DockedChart.test.tsx` | ChartEngine proof passed. |
 | T022–T025 | Done | `s1d1-catalogue.test.ts`, `design-lab/S1-D1/` | Catalogue proof passed. |
 | T026–T034 | Done | `InsightStudio.tsx`, top bar, assistant | Studio landmarks passed. |

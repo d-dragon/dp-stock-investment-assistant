@@ -2,7 +2,7 @@
 
 > **Viewpoint:** how the Frontend target in [ARCHITECTURE.md](./ARCHITECTURE.md) is built: module tree, boundary enforcement, store and query shapes, API and SSE clients, component contracts, the token pipeline, tests per gate, and the CRA → Vite migration.
 > **Not here:** structure and decisions ([ARCHITECTURE.md](./ARCHITECTURE.md), ADR-FRONTEND-001 … 006); pixel values and patterns ([DESIGN_LOCK.md](./DESIGN_LOCK.md), [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)); wire schemas ([`docs/openapi.yaml`](../../openapi.yaml)).
-> **Depth:** M-000 (Pitch B, gates G1–G6) is specified in full. M-001 … M-009 are outlines, detailed when each Milestone is shaped.
+> **Depth:** M-000 (Pitch B, gates G1–G6) is specified in full. The wide sandbox studio from verified spec 006 (M-001 slices S1 and S3) is §3.6. The rest of M-001 … M-009 stays an outline until that slice is verified.
 
 **State labels:** **Current** = as built. **Target** = committed for a named Milestone. **Transition** = migration step. **Future** = beyond M-009, seam only. **Proposed** = a choice made in this document that the owner has not yet confirmed.
 
@@ -13,12 +13,12 @@
 | Field | Value |
 |-------|-------|
 | **Document** | Frontend technical design (realization) |
-| **Version** | 0.5 |
-| **Status** | Draft — M-000 full, delivery 1 recorded as transition, M-001 … M-009 outline |
+| **Version** | 0.6 |
+| **Status** | Draft — M-000 full, delivery 1 recorded as transition, spec 006 wide studio current, remaining M-001 … M-009 outline |
 | **Canonical path** | `docs/domains/frontend/TECHNICAL_DESIGN.md` |
 | **Owner** | Software Engineer (realization and maintenance) |
 | **Reviewers** | Software Architect (fit to ARCHITECTURE / ADRs) · UX Designer (fit to DESIGN_LOCK / DESIGN_SYSTEM) |
-| **Date** | 2026-11-18 |
+| **Date** | 2026-12-17 |
 
 ### Traceability
 
@@ -28,7 +28,8 @@
 | ARCHITECTURE §6 · ADR-FRONTEND-003 | State ownership → §4 URL, store, query keys |
 | ARCHITECTURE §6.3b · ADR-FRONTEND-002 | Z4 stream → §6.3 SSE client |
 | ARCHITECTURE §6.5 | Untrusted Agent output → §6.5 safe rendering |
-| ADR-FRONTEND-004 · SR-1.3.5 | Chart adapter and M-001 chart proof of concept → §3.4, §11 M-001 / M-006 |
+| ADR-FRONTEND-004 · SR-1.3.5 | Chart adapter and M-001 chart proof of concept → §3.4, §3.6, §11 M-001 / M-006 |
+| [specs/006-m001-canvas-zones-and-chart](../../../specs/006-m001-canvas-zones-and-chart/spec.md) (Verified) · [DDR-001](./design-decisions/DDR-001-s1-d1-zone-layout.md) · [DDR-002](./design-decisions/DDR-002-s3-d1-docked-chart.md) | Wide sandbox studio and docked sample chart → §3.6, §6.3a |
 | ADR-FRONTEND-005 | i18n seam → §8.3 |
 | ADR-FRONTEND-007 (Accepted) · DESIGN_SYSTEM §2 | Token pipeline and `market.*` / `state.*` rule → §8.1, §8.2 |
 | ARCHITECTURE §8.2 | Gates G1–G6 → §9 tests, §10 migration |
@@ -75,7 +76,7 @@ frontend/
     test/                     # Vitest setup and MSW handlers
 ```
 
-`app/`, `features/`, `platform/workspace`, `platform/observability`, `design-system/primitives`, and `stylelint.config.js` are not in the tree.
+`platform/workspace`, `platform/observability`, `design-system/primitives`, and `stylelint.config.js` are not in that baseline. The fence is the spec 004 tree, not the whole package. The wide sandbox studio from spec 006 is §3.6: `app/layout`, `features/canvas`, and a real `platform/chart`.
 
 **Target (M-000).** The fence below is the intended tree. It is not a claim that every path exists.
 
@@ -106,8 +107,8 @@ frontend/
       stream/                   # fetch-based SSE client + event adapter
       workspace/                # Zustand store + URL sync hook
       auth/                     # AuthAdapter interface; NoAuthAdapter for Pitch B, BFF adapter from Pitch A
-      chart/                    # ChartEngine interface (M-001 S3, Lightweight Charts); Pitch B: import-lint seam only
-      stat-chart/               # StatChart wrapper (Chart.js) for non-price charts (M-001 S3); Pitch B: import-lint seam only
+      chart/                    # ChartEngine (§3.6). Markers, band lines, and named levels stay later
+      stat-chart/               # Chart.js seam for non-price charts. Still empty. First consumer is a later milestone
       i18n/                     # t() passthrough
       format/                   # number formatters (price, change, pct, VND, volume); Intl for date/time
       observability/            # reportError(), boundary hooks
@@ -145,7 +146,7 @@ ARCHITECTURE §4.3 rules 1–5. **Transition:** `frontend/eslint.config.js` enfo
 | 2. No sibling-feature or deep imports | **Transition.** Same core rule on `eslint-fixtures/b1-rule2-deep-import.ts` only. Not applied to `src/` by `npm run lint` |
 | 3. Only platform talks to the Backend | **Current** on `src/app`, `src/features`, `src/design-system`, and `src/platform`, except `platform/api` and `platform/stream`. `fetch`, `XMLHttpRequest`, `EventSource`, and `WebSocket` are blocked there, as are `socket.io-client` and `axios` |
 | 4. Only patterns read `market.*` / `state.*` | **Current** for `var(--market-` and `var(--state-` outside `design-system/patterns/`. Stylelint is not configured |
-| 5. Third-party engines behind adapters | **Current** for `lightweight-charts` outside `platform/chart` and `chart.js` outside `platform/stat-chart`. Both folders export nothing |
+| 5. Third-party engines behind adapters | **Current** for `lightweight-charts` outside `platform/chart` and `chart.js` outside `platform/stat-chart`. `platform/chart` exports `loadChartEngine` (§3.6). `platform/stat-chart` still exports nothing |
 | i18n raw strings (ADR-005) | **Target.** `react/jsx-no-literals` is off (spec 004 open item O7). The allow-list in the previous row stays the target rule |
 | Agent output | **Current.** `react/no-danger` is an error. No exceptions |
 
@@ -166,20 +167,20 @@ export interface AuthAdapter {
 }
 export interface SessionInfo { userId: string; displayName?: string; expiresAt: string }
 
-// platform/chart — M-001 S3; engine-neutral (ADR-FRONTEND-004). Not built in Pitch B (Product Owner, 2026-11-17):
-// Pitch B ships only the `no-restricted-imports` rules for `lightweight-charts` and `chart.js` (§3.3 rule 5).
+// platform/chart — current seam for the spec 006 sandbox proof (ADR-FRONTEND-004).
+// loadChartEngine() dynamic-imports lightweightEngine. Features never import lightweight-charts.
+// ChartTheme is the up and down colours. SeriesKind is 'candle' | 'line'.
 export interface ChartEngine {
   mount(el: HTMLElement, theme: ChartTheme): void;
-  setSeries(price: OhlcBar[], volume?: VolumeBar[]): void;
-  setPriceLines(lines: { kind: 'ref' | 'ceiling' | 'floor'; value: number }[]): void; // values from Backend only
-  setMarkers(markers: ChartMarker[]): void;   // our annotation layer, survives an engine swap
+  setSeries(price: OhlcBar[], volume?: VolumeBar[], kind?: SeriesKind): void;
   setRange(range: TimeRange): void;
-  setLevels(levels: { id: string; label: string; value: number; source: 'thesis' | 'decision' }[]): void; // M-006: named levels are Backend Core data (Thesis / Decision); the chart only displays them (SR-1.3.4)
   resize(): void;
   destroy(): void;
 }
+// Later, not this delivery: setPriceLines (supplied ref/ceiling/floor only), setMarkers,
+// and setLevels for M-006 named Thesis / Decision levels (SR-1.3.4). The proof draws none of those.
 
-// platform/stat-chart — M-001 S3 (not in Pitch B). Chart.js (Product Owner, 2026-11-13) for non-price charts:
+// platform/stat-chart — target seam, not the spec 006 price chart. Chart.js (Product Owner, 2026-11-13) for non-price charts:
 // allocation, fundamentals, scenario and comparison charts. Price and time-series charts
 // stay on ChartEngine (ADR-FRONTEND-004); a feature never picks the engine itself.
 export interface StatChartProps {
@@ -196,6 +197,8 @@ export function reportError(error: unknown, ctx: { zone?: ZoneId; route?: string
 
 ### 3.5 Shell and zone component contracts (Target G2)
 
+The table is the M-000 target. The wide sandbox host is §3.6. That host uses `PaneSplitter` and component state.
+
 | Component | Props / inputs | Renders | Guarantees |
 |-----------|----------------|---------|-----------|
 | `WorkspaceShell` | none (reads workspace store for pane sizes) | Z2 header; `PanelGroup` Z1 \| Z3 \| Z4 (`react-resizable-panels`) | Z2 fixed height, not resizable; Z1 and Z4 collapsible; design first at 1920 px, supported from 768 to 1920 px (Product Owner, 2026-11-13); narrow-width collapse of Z1/Z4 per DESIGN_LOCK; landmarks: Z2 `header`, Z1 `nav`, Z3 `main`, Z4 `aside` |
@@ -209,6 +212,40 @@ export function reportError(error: unknown, ctx: { zone?: ZoneId; route?: string
 **Provenance hook (all patterns):** any element showing Agent-produced content sets `data-origin="ai"` and, once the investor confirms it, `data-origin="investor"`. Styling (dashed vs solid edge + label) keys off the attribute; tests assert it. Naming of the confirmed value follows DESIGN_LOCK §4 when the Designer fixes it.
 
 **Keyboard path (Target M-000):** focus order Z2 → Z1 → Z3 → Z4; a "skip to workspace" link; `F6` zone cycling and its tests move to M-001 (Product Owner, 2026-11-17); every resize handle reachable and operable by keyboard (built into `react-resizable-panels`).
+
+### 3.6 Wide insight studio (Current, spec 006)
+
+Current on the Research Sandbox at 1440 px and wider. Slice S2, the 768 px layout, the zone-state matrix, and promotion into DESIGN_LOCK, DESIGN_SYSTEM, or `tokens/source` stay later. Below 1440 px the earlier shell remains.
+
+The shell composes the studio. `frontend/design-lab` stays the catalogue reference, including `ZoneLayout/S1-D1`. Product code does not import it.
+
+```mermaid
+flowchart LR
+  Shell["WorkspaceShell"] --> Dock["DockedWorkbench"]
+  Dock --> Studio["features/canvas"]
+  Dock --> Chart["platform/chart"]
+  Dock --> Prices["platform/api/marketPrices"]
+  Chart --> Engine["lightweight-charts chunk"]
+```
+
+| Piece | Responsibility |
+|-------|----------------|
+| `features/canvas` | Pane math, stage ids, `InsightStudio`, inline marks. Public API is `index.ts` |
+| `app/layout/DockedWorkbench` | Wide Z1–Z4 host. Owns pane and chart-dock state. Loads the series |
+| `app/layout/PaneSplitter` | Pointer and keyboard resize for this studio |
+| `platform/chart` | `ChartEngine`. Lazy Lightweight Charts. Attribution slot inside the frame |
+| `platform/api/marketPrices` | `fetch` of `GET /api/market/prices/{symbol}`. The shared API client still rejects that path |
+| `frontend/design-lab/S1-D1` | Catalogue reference. Not a product module |
+
+Pane sizes stay in component state. Z1 is 200–360 px, default 260. Z4 is 320–560 px, default 400. A collapsed rail is 28 px. The splitter is 8 px. The keyboard step is 16 px, or 64 px with Shift.
+
+While Insight is open the chart dock defaults to 45% of the Z3 inner height, with a 160 px minimum and a 70% maximum. While Insight is collapsed the chart splitter is unmounted and the chart uses `flex: 1 1 auto` with no 70% cap, above a 36 px Insight strip. `ChartEngine` resizes through `ResizeObserver`.
+
+The chart frame is the Insights stage on Track A. `/sandbox` opens `/sandbox/VCB`. The frame shows the English Sample tag through `t()`. Empty, loading, and error show an icon and a label and pass no bars. Range pills are visual-only. Reference, ceiling, and floor stay readout values. The engine draws no band line. The visible credit is the engine attribution slot.
+
+Hide controls on Tracks, Chart, Insight, and Assistant are icon-only and keep their accessible names. Data sources stays a text button.
+
+Refs: [spec 006](../../../specs/006-m001-canvas-zones-and-chart/spec.md); [review.md](../../../specs/006-m001-canvas-zones-and-chart/review.md); [s3-blocked.md](../../../specs/006-m001-canvas-zones-and-chart/contracts/s3-blocked.md); ADR-FRONTEND-004; [DDR-001](./design-decisions/DDR-001-s1-d1-zone-layout.md); [DDR-002](./design-decisions/DDR-002-s3-d1-docked-chart.md); `frontend/src/app/layout/DockedWorkbench.tsx`; `frontend/src/features/canvas/paneLayout.ts`; `frontend/src/platform/chart/types.ts`.
 
 ---
 
@@ -416,13 +453,13 @@ export function openChatStream(
 
 ### 6.3a Mock price data for the M-001 proof of concept (Product Owner, 2026-11-13)
 
-The pitch verifies the chart concept on prepared mock data, not production data.
+The sandbox chart runs on prepared mock data. It is not a production price feed.
 
-- **Draft shape (Proposed, input to the later Backend contract):** `PriceSeries { symbol, exchange: 'HOSE'|'HNX'|'UPCOM', interval, bars: { t, o, h, l, c, v }[], reference, ceiling, floor, asOf, source: 'mock' }`.
-- **Fixtures:** `src/mocks/fixtures/prices/<SYMBOL>.json` for a few HOSE, HNX and UPCoM tickers plus `VNINDEX`; bands in the fixtures follow each exchange's rule so the UI is exercised on all three.
-- **Serving:** MSW handlers in `src/mocks/` intercept the same path the Backend will serve, planned as `GET /api/market/prices/{symbol}` (not yet in `docs/openapi.yaml`; the name is confirmed when the Backend contract is added), so features call one path whether data is mocked or live (ADR-FRONTEND-008). They run in dev (`VITE_USE_MOCKS=true`, MSW browser worker) and in tests. The production build never bundles `src/mocks/`.
-- **Honesty:** the chart frame shows a visible "Mock data" tag whenever `source === 'mock'`, so mock prices are never mistaken for real ones.
-- **Exit:** the real endpoint goes into `docs/openapi.yaml` (Backend + data source per ADR-SYS-004) before any production use; then the handler is deleted and generated types replace the draft shape.
+- **Current shape:** `PriceSeries` in `frontend/src/platform/api/marketPrices.ts`: `symbol`, `exchange`, `interval`, `tradingDate`, `bars` (`t`, `o`, `h`, `l`, `c`, `v`), stored `reference`, `ceiling`, `floor`, and `source: "mock"`. The Frontend does not compute bands.
+- **Fixtures:** `frontend/src/mocks/market/fixtures/prices/<SYMBOL>.json`. A known symbol in any letter case resolves. An unknown symbol is 404.
+- **Serving:** `loadPriceSeries` calls `GET /api/market/prices/{symbol}` with `fetch` inside `platform/api`. The shared API client still rejects that path. The Vite dev server answers it and that middleware is absent from the production build. Tests use the MSW handler in `frontend/src/mocks/market/prices.ts`. The path is not in `docs/openapi.yaml`.
+- **Honesty:** the chart frame shows the English Sample tag through `t()` (`shell.sample`). Reference, ceiling, and floor are readout values. The engine draws no band line.
+- **Exit:** the real endpoint goes into `docs/openapi.yaml` (Backend + data source per ADR-SYS-004) before any production use; then the dev middleware and the test handler are removed and generated types replace this shape.
 
 ### 6.4 Socket.IO removal (Current for the client)
 
@@ -587,7 +624,8 @@ Detailed when each Milestone is shaped. Each line names the new feature module, 
 
 | Milestone | Feature module | Platform / design-system work | Key tests |
 |-----------|----------------|-------------------------------|-----------|
-| **M-001** Canvas + chart PoC (SR-1.3.5; pitch slices S1–S3, chart = S3 `canvas-chart-poc`) | `canvas`, `chart` (Z3 dock) | Mock `PriceSeries` fixtures via MSW (§6.3a); `platform/chart` with Lightweight Charts engine, lazy-loaded; chart slot Sandbox only; chart theme from tokens; ref/ceiling/floor lines from Backend values; markers layer; fixed TradingView attribution slot; `qk.prices`; pane context per track | Adapter contract tests with a fake engine; "Mock data" tag shown; chart absent on Portfolio routes; attribution present; no band computed in FE; bundle split check (engine not in initial chunk) |
+| **M-001 wide studio** (spec 006, Verified, slices S1 and S3) | `features/canvas` plus `app/layout/DockedWorkbench` | §3.6. Lazy `ChartEngine`, mock `PriceSeries` (§6.3a), Sample tag, dock 45% / 160 px / 70% while Insight is open. Sandbox only | Studio landmarks in `insightStudio.test.tsx`; catalogue test that `ZoneLayout/S1-D1` stays; chart engine loads from `platform/chart` only |
+| **M-001 still later** | S2 context on symbol switch; 768 px layout; zone states | `setPriceLines`, `setMarkers`, `setLevels`; `qk.prices`; pane context per track; token promotion at D9. No Portfolio chart rule | Spec 2; D7; D9. Playwright for this studio was not part of the spec 006 unit proof |
 | **Chart.js (`StatChart`)** (Product Owner, 2026-11-13) | `platform/stat-chart` | Supported for non-price charts. The first consumer is the first Milestone that needs one (candidates: M-007 allocation, M-003 evidence comparisons); themed from tokens | Formatter and token use, hidden data table present, not in the initial chunk |
 | **M-002** Data provenance | none | `SourceTag` / freshness pattern; stale state in `ZoneFrame` | Stale badge from Backend timestamp |
 | **M-003** Insights / evidence | `insights` | Evidence row pattern; citation events in stream adapter (needs contract); evidence markers into chart via shell composition | Citation rendering; marker sync without feature-to-feature import |
@@ -613,9 +651,9 @@ Detailed when each Milestone is shaped. Each line names the new feature module, 
 | `track.a` / `track.b` token values | UX Designer | Open in DESIGN_SYSTEM |
 | ADR-FRONTEND-002 colour line vs DESIGN_SYSTEM | Software Architect | Replaced by ADR-FRONTEND-007 (Accepted 2026-11-13); colour values live only in DESIGN_SYSTEM |
 | Frontend context ↔ Backend workspace / session / conversation mapping (`qk.workspace`, `sessionRef`) | Software Architect (ARCH §6.1) | Accepted fix 2026-11-13; TD §4 follows ARCH |
-| Mock price fixtures rules (bands, ticks, sessions, edge cases) | Research Analyst spec → Software Engineer builds MSW fixtures | In progress; M-001 S3, not Pitch B |
+| Mock price fixtures rules (bands, ticks, sessions, edge cases) | Research Analyst spec → Software Engineer | **Current** for the sandbox proof (§6.3a). OpenAPI registration and a live feed stay a Backend follow-up |
 | `MessageFormatter.js` | Spec 004 | **Deleted** (T0). `MessageBody` remains spec 005; §6.5 |
-| MSW and Storybook | ADR-FRONTEND-008 | **Accepted.** MSW runs in Vitest (spec 004). Storybook and the browser worker stay spec 005 |
+| MSW and Storybook | ADR-FRONTEND-008 | **Accepted.** MSW runs in Vitest (spec 004) and answers the price path in tests (§6.3a). `frontend/design-lab` holds the live `ZoneLayout/S1-D1` reference (spec 006). Product code does not import it. The browser worker and the spec 005 story set stay with spec 005 |
 | `openapi-fetch`, `eslint-plugin-boundaries`, Style Dictionary, `eventsource-parser` | This document | **Still proposed.** Spec 004 shipped a hand-written client, core ESLint rules, committed dark CSS, and `parseSse.ts` |
 | Playwright + axe | Spec 005 | **Target.** `@playwright/test` is a devDependency. It is not a CI job |
 
@@ -646,3 +684,4 @@ Detailed when each Milestone is shaped. Each line names the new feature module, 
 | 0.3 | 2026-11-17 | Software Engineer | Aligned with `specs/pitches/M-000-B-frontend-foundation.md`: client-side heartbeat handling and its MSW stream fixture move from Transition / Follow-up to Pitch B slice B2; Backend headers, heartbeat emission and HTTP/2 stay a later Backend pitch (§6.2, §6.3, §9.2 G1 / G6, §12). `VITE_USE_MOCKS` added to the §10.1 env table. `App.tsx` corrected to 262 lines. Format/i18n seam owned by T6 and chart-library import rules by T7, both delivered in slice B4; slice ↔ step map added (§10.2). §8.3 formatter block made consistent with the prose (`change` and `pct` added, board-style `price`, volume without compact notation, custom formatters rather than `Intl` wrappers, also in the §3.1 module tree) |
 | 0.4 | 2026-11-17 | Software Engineer | Product Owner decisions of 2026-11-17 (thin initial stage): stream idle timeout 60000 ms via `VITE_STREAM_IDLE_TIMEOUT_MS` (15000 ms in MSW tests), "Tạo lại" keeps draft and partial message (§6.2, §6.3, §10.1); stream seams for the later Backend pitch: `openChatStream(body, { signal, idleTimeoutMs })`, parser keeps `id` / `event` / `retry`, `StreamAdapter`, one open stream per tab (§6.3); no global `X-User-ID` (ADR-SYS-001), Pitch B calls health, config, `models/*` and chat with `NoAuthAdapter` (§3.4, §6.1); Node 26 (`.nvmrc` 26, engines `>=26.13.0`, `engine-strict`, `node:26-alpine`) (§10.1); number edge cases: true minus, unsigned zero, `—` for missing, volume `0` (§8.3); chart interfaces to M-001 S3, Pitch B keeps the import lint (§3.1, §3.4); dark theme only, light theme, toggle and contrast script to M-001 (§4.2, §7, §8.1, §9.2, §10.2); Storybook about 15 dark stories (§8.2); one keyboard-order test at 1920 px, `F6` tests to M-001 (§3.5, §7, §9.1); fresh, clean rebuild note and B0 in the slice map (§10.2); role names instead of agent names (§1, §7, §8.1, §10.2, §12, §14) |
 | 0.5 | 2026-11-18 | Software Engineer | Spec 004 verified delivery recorded as transition. Current tree, lint mechanism, hand-written client, in-house SSE parser, Socket.IO client removal, deleted `MessageFormatter`, partial G4, and CI skeleton (§3.1, §3.3, §6, §8, §9.2, §10). Shell, router, store, `MessageBody`, Storybook, and Playwright stay target for spec 005. B3 and B5 are not marked current |
+| 0.6 | 2026-12-17 | Software Engineer | Spec 006 wide sandbox studio promoted as current (§3.4, §3.6, §6.3a, §11). `ChartEngine` matches the built seam. Sample tag, mock `PriceSeries`, and the 45% / 160 px / 70% dock are recorded. S2, 768 px, zone states, band lines, markers, named levels, and DESIGN_LOCK / DESIGN_SYSTEM / token promotion stay later |

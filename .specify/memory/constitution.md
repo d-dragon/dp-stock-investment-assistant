@@ -1,33 +1,34 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version Change: 2.7.0 -> 2.8.0 (MINOR)
-Bump Rationale: Added Principle VIII from the finalized UX-UI Design Workflow
-  (v1.0, Product Owner, 2026-12-15) and its DWF decision record. The workflow
-  feeds Spec Kit and does not replace a Spec Kit step or gate. A DDR is not a
-  requirement source. Code and specs do not depend on Figma. Design rows stay
-  proposed (pre-spec) until a slice spec lists them in rows:. ddr: is additive.
-  DESIGN_LOCK, DESIGN_SYSTEM, and tokens/source change at D9 after verification,
-  or earlier only under a Product Owner-approved plan. Principles I-VII are
-  unchanged in force. This is new guidance, not a redefinition, so the bump is
-  MINOR. The prior 2.6.0 -> 2.7.0 deferral remains in Principle I.
+Version Change: 2.8.0 -> 2.9.0 (MINOR)
+Bump Rationale: Principle VIII gains a design-reference gate. The live story
+  the pitch names is opened before specify or UI work. The catalogue keeps that
+  story. Product code does not import frontend/design-lab. Specify writes a
+  scope table and stops if a claimed pitch row has no line. A withdrawn task is
+  a history note with no checkbox. A design slice verified after this amendment
+  records one browser pass against a story-parity list. Pitch progress is taken
+  from the gate and the corrected spec after verify. Principles I-VII are
+  unchanged. 2.8.0 remains the amendment that introduced Principle VIII. This
+  is expanded guidance on that principle, not a redefinition, so the bump is
+  MINOR.
 
 Modified Principles:
-- None renamed. Principles I-VII keep their titles and rules.
+- VIII. UX-UI Design Feeds Specs and Does Not Replace Them. The design-reference gate is added. The principle is not renamed. Principles I-VII keep their titles and rules.
 
 Added Sections:
-- VIII. UX-UI Design Feeds Specs and Does Not Replace Them
+- None
 
 Removed Sections:
 - None
 
 Template Consistency Check:
-- .specify/templates/plan-template.md: updated. Constitution Check now lists
-  the Principle VIII gates for a slice that claims design rows.
-- .specify/templates/spec-template.md: updated. Added the UX acceptance
-  criteria section. Front matter already had informational ddr:.
-- .specify/templates/tasks-template.md: updated. Row-ID tests wait for
-  DWF-005. Pre-verification design-doc edits stay out of tasks.
+- .specify/templates/plan-template.md: checked. The 2.8.0 Principle VIII gates
+  stay. 2.9.0 does not edit this hashed template.
+- .specify/templates/spec-template.md: checked. The 2.8.0 UX acceptance section
+  stays. 2.9.0 does not add a scope-table section to this hashed template.
+- .specify/templates/tasks-template.md: checked. The 2.8.0 DWF-005 and D9 lines
+  stay. 2.9.0 does not edit this hashed template.
 - .specify/templates/checklist-template.md: checked; no principle statements;
   no structural change required
 - .specify/templates/agent-file-template.md: checked; no principle statements;
@@ -35,12 +36,18 @@ Template Consistency Check:
 - .specify/templates/constitution-template.md: checked; upstream skeleton;
   the live constitution is .specify/memory/constitution.md
 - .specify/templates/commands/*.md: not present in this repository
-- AGENTS.md: updated item 8 to cite Principle VIII
+- AGENTS.md: item 8 cites Principle VIII and the design-reference gate.
 - frontend/AGENTS.md and .github/instructions/frontend-react.instructions.md:
-  updated to cite Principle VIII
+  cite Principle VIII and pair "do not import frontend/design-lab" with opening
+  the named story and its source before specify or UI work.
 - .github/instructions/documentation-and-specification.instructions.md:
-  updated the DDR boundary so a DDR is not a requirement source and promotion
-  waits for D9
+  the DDR boundary from 2.8.0 stays. Pitch progress points at the design-reference
+  gate: update the pitch from the gate and the corrected spec after verify.
+- specs/pitches/README.md: traceability rule 6 records the same pitch-progress gate.
+- Hashed skills, the companion preset commands, and
+  .specify/extensions/verify/commands/verify.md were not kept as copies of this
+  gate. An integration upgrade can replace them. The operational prompt is
+  .agents/skills/storybook-design-reference/SKILL.md.
 
 Follow-up TODOs:
 - This amendment does not edit docs/**, DESIGN_LOCK, DESIGN_SYSTEM,
@@ -204,6 +211,32 @@ dependency, and long-lived presentation docs move only after verification.
   "Candle HH:mm" are English chrome. This follows the Product Owner decision of 2026-12-15
   that amends ADR-FRONTEND-005. A visible design change needs a DDR revision or a
   superseding DDR, plus a new lock revision made by the Product Owner.
+- **Design reference.** `frontend/design-lab` is a reference, not a module the product
+  imports. Before specify writes a spec, and before an agent writes UI for a claimed
+  design row, that agent MUST open the live story the pitch names and that story's
+  source. The catalogue MUST keep that story. The product surface MUST rebuild the
+  arrangement and MUST NOT import the lab. A task MUST NOT delete a story the pitch
+  lists as the review surface unless the pitch cut order has already cut that story.
+  A catalogue test MUST fail when that story or its named exports are missing. It
+  MUST NOT fail because the story is present.
+- **Scope table.** When a spec claims pitch slices, specify MUST write a scope table
+  in `spec.md` before it finishes. Each pitch row for those slices is acceptance,
+  proposed, or owned by a later spec. Specify stops if a claimed row has no line.
+  When a row names a Storybook proof, the table names the title, the exports, and
+  the source path, and it states that the file stays. The catalogue requirement and
+  the product-surface requirement stay separate.
+- **Withdrawn tasks.** A withdrawn task is a history note with no checkbox. Implement
+  MUST NOT run it and MUST NOT turn it back into a task.
+- **Design proof.** Landmark tests stay. A design slice also keeps a story-parity
+  list taken from the story source: zone heads, hide and restore, splitters, dock
+  height, and the chrome controls the pitch row shows. A design slice verified
+  after this amendment is not closed by unit landmarks alone. Its `review.md` records
+  one browser pass against that list. A review written before this amendment is not
+  reopened by this sentence. The locked PNG stays human review. Automated checks
+  compare story with story.
+- **Pitch progress.** Update the pitch from the sync gate and from the corrected spec
+  after verify. During specify or implement, do not copy an in-progress reading back
+  into the pitch.
 
 ---
 
@@ -683,7 +716,9 @@ delivery MUST preserve one coherent feature workflow and one authoritative artif
   failure, not optional cleanup. A recorded deferral is not that failure for the delivery whose
   governing spec forbids editing the target files.
 - Design acceptance MUST check the promoted story against the binding lock in Principle VIII.
-  A pixel comparison against a Figma PNG is not that check.
+  A pixel comparison against a Figma PNG is not that check. Unit landmarks alone do not close
+  a design slice verified after constitution 2.9.0. That review records one browser pass against
+  the story-parity list. A review written before that amendment is not reopened by this sentence.
 
 ### Pre-Merge Checklist
 
@@ -757,4 +792,4 @@ specific concern MUST then be reconciled across dependent artifacts.
 - **MINOR**: New articles, principles, or materially expanded guidance
 - **PATCH**: Clarifications, typo fixes, non-semantic refinements
 
-**Version**: 2.8.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-16
+**Version**: 2.9.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-17
