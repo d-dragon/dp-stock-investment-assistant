@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-17",
+  "market": {
+    "vnindex_prior": 1657.6,
+    "change": -1.58,
+    "foreign_hose_net_bn": -589,
+    "proprietary_net_bn": -156,
+    "hose_value_bn": 12314
+  },
+  "news_events": [
+    "US rebound chip",
+    "Foreign net sell reverse",
+    "Asia futures mixed"
+  ],
+  "sentiment": {
+    "community": "thin"
+  },
+  "gaps": [
+    "Proprietary put-through not locked",
+    "No official SBV page for 17/12 yet"
+  ]
+}
