@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-17",
+  "items": [
+    {
+      "title": "VN-Index đóng cửa 1.657,60 (-0,10%) phiên 16/12, thanh khoản giảm 24,5%",
+      "url": "https://stockbiz.vn/en/news/pnj-hits-the-ceiling-for-a-fourth-session-foreign-investors-reverse-course-to-net-sell-fpt/43179744",
+      "sourceId": "src-stockbiz",
+      "impact": "high",
+      "impactScore": 95,
+      "excerpt": "Áp lực bán large-cap đẩy chỉ số dưới tham chiếu."
+    },
+    {
+      "title": "Khối ngoại bán ròng 589 tỷ trên HoSE, tập trung VCB FPT ACB",
+      "url": "https://stockbiz.vn/tin-tuc/phien-1612-khoi-ngoai-ban-rong-gan-600-ty-dong-tren-hose-xa-manh-hai-ma-bluechips/43179633",
+      "sourceId": "src-stockbiz",
+      "impact": "high",
+      "impactScore": 92,
+      "excerpt": "Đảo chiều sau phiên mua ròng trước đó."
+    },
+    {
+      "title": "US SPX +1,17% Nasdaq +1,48% nhờ chip rebound overnight",
+      "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/s-und-p-500-closes-wednesday-up-1-17-prozent-as-chips-rebound/70680057",
+      "sourceId": "src-bloomberg",
+      "impact": "high",
+      "impactScore": 90,
+      "excerpt": "Micron NVIDIA AMD dẫn dắt."
+    },
+    {
+      "title": "Tự doanh bán ròng 156 tỷ khớp lệnh phiên 16/12",
+      "url": "https://fili.vn/2026/12/theo-dau-dong-tien-ca-map-1612-tu-doanh-khoi-ngoai-cung-ban-rong-trong-ngay-dong-tien-heo-hut-830-1524534.htm",
+      "sourceId": "src-24h",
+      "impact": "medium",
+      "impactScore": 75,
+      "excerpt": "Lực mua thiếu vắng."
+    },
+    {
+      "title": "Nikkei futures +690 điểm, HSI futures -96 điểm",
+      "url": "https://minkabu.jp/news/4686659",
+      "sourceId": "src-bloomberg",
+      "impact": "high",
+      "impactScore": 85,
+      "excerpt": "Asia hỗn hợp trước mở cửa VN."
+    },
+    {
+      "title": "PNJ tăng trần phiên thứ tư, mid/small hút dòng tiền",
+      "url": "https://vneconomy.vn/blue-chips-lao-doc-co-phieu-vua-va-nho-hut-dong-tien.htm",
+      "sourceId": "src-vneconomy",
+      "impact": "medium",
+      "impactScore": 70,
+      "excerpt": "Độ rộng dương dù VN30 giảm."
+    },
+    {
+      "title": "DXY đóng ~106,55 cao nhất từ tháng 3/2025",
+      "url": "https://portfolio-terminal.com/markets/us-dollar-index",
+      "sourceId": "src-barrons",
+      "impact": "medium",
+      "impactScore": 65,
+      "excerpt": "Fed hike kỳ vọng hỗ trợ USD."
+    },
+    {
+      "title": "WTI tăng ~3% lên ~78,3 sau sự kiện tàu chở dầu",
+      "url": "https://www.nationthailand.com/news/world/40074723",
+      "sourceId": "src-barrons",
+      "impact": "medium",
+      "impactScore": 60,
+      "excerpt": "Tồn kho Mỹ giảm bất ngờ."
+    },
+    {
+      "title": "SBV tỷ giá trung tâm 25.707 áp dụng 16/12",
+      "url": "https://gia.ai.vn/ty-gia-trung-tam",
+      "sourceId": "src-nhnn",
+      "impact": "low",
+      "impactScore": 40,
+      "excerpt": "Tăng 6 đồng."
+    },
+    {
+      "title": "Vàng giảm ~2,66% xuống ~3.639",
+      "url": "https://hyeongeonnoil.com/en/market/gold",
+      "sourceId": "src-barrons",
+      "impact": "low",
+      "impactScore": 35,
+      "excerpt": "USD mạnh áp lực."
+    }
+  ]
+}
