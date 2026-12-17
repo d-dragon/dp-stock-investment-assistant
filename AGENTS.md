@@ -8,6 +8,10 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 ## Project ownership
 - **Product Owner for this project scope: Phan Duy.** Long-lived product docs name the Product Owner role; this file is the bot rulebook and names Phan explicitly as that Product Owner.
 
+## Lead agent live memory
+- The lead agent's live working memory is `.agents/memory/lead.md` at the repository root. Load it on demand at the start of development work on a working branch, re-check volatile facts against the repo, and update the file after the work. It is not a requirement, design or governance authority and never overrides this file, the constitution or the docs.
+- If the working branch predates that file, read the fallback copy at `C:\Users\Dell 7470\Documents\dphan\wt-lead-agent-memory\.agents\memory\lead.md`.
+
 ## Safety rules (read first)
 - **Never edit the main working tree.** It holds many uncommitted changes. Make every edit in a named git worktree.
 - After the M-001 pilot, agent edits go in named worktrees on the assigned branch, as the rule above says (D-f applies to the pilot only).
