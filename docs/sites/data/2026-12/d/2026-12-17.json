@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-17",
+  "newsPath": "2026-12/n/2026-12-17.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-12-17",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-12-17T08:35:00+07:00",
+    "coverage": {
+      "from": "2026-12-16",
+      "to": "2026-12-17",
+      "kind": "eod_prev+overnight+preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Số liệu prior close, không phải close hôm nay.",
+    "ui": {
+      "title": "Nhật ký 17/12 — Prior 1.657,60 lùi nhẹ, ngoại ~-589 tỷ HoSE, tự doanh ~-156 tỷ, US +1,17% chip rebound, Asia futures hỗn hợp, mở cửa thứ Năm"
+    },
+    "snapshot": {
+      "quotes": [
+        {
+          "symbol": "VNINDEX",
+          "nameVi": "VN-Index",
+          "price": 1657.6,
+          "change": -1.58,
+          "changePct": -0.1,
+          "session": "prior_close",
+          "sourceId": "src-stockbiz"
+        },
+        {
+          "symbol": "HNX",
+          "nameVi": "HNX-Index",
+          "price": 230.83,
+          "changePct": 1.98,
+          "session": "prior_close",
+          "sourceId": "src-vietstock"
+        },
+        {
+          "symbol": "DXY",
+          "nameVi": "Chỉ số USD",
+          "price": 106.55,
+          "changePct": 0.8,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "DJI",
+          "nameVi": "Dow Jones",
+          "price": 47916.42,
+          "changePct": 0.43,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "nameVi": "Nasdaq 100",
+          "price": 23448,
+          "changePct": 1.48,
+          "note": "approx Composite",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "SPX",
+          "nameVi": "S&P 500",
+          "price": 6974.08,
+          "changePct": 1.17,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "nameVi": "Nikkei 225",
+          "price": 58850,
+          "changePct": 1.2,
+          "session": "futures",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "nameVi": "Hang Seng",
+          "price": 21846,
+          "changePct": -0.44,
+          "session": "futures",
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "WTI",
+          "nameVi": "Dầu WTI",
+          "price": 78.3,
+          "changePct": 2.9,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "XAU",
+          "nameVi": "Vàng",
+          "price": 3639,
+          "changePct": -2.66,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "BTC",
+          "nameVi": "Bitcoin",
+          "price": 44000,
+          "changePct": -0.8,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "USDVND",
+          "nameVi": "USD/VND",
+          "price": 25707,
+          "note": "tỷ giá trung tâm SBV",
+          "sourceId": "src-nhnn"
+        }
+      ]
+    },
+    "globalNews": [
+      {
+        "title": "US SPX +1,17% Nasdaq +1,48% chip rebound",
+        "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/s-und-p-500-closes-wednesday-up-1-17-prozent-as-chips-rebound/70680057",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "Nikkei futures +690 điểm, HSI futures -0,44%",
+        "url": "https://minkabu.jp/news/4686659",
+        "sourceId": "src-bloomberg",
+        "impact": "high"
+      },
+      {
+        "title": "DXY ~106,55 cao nhất từ tháng 3/2025",
+        "url": "https://portfolio-terminal.com/markets/us-dollar-index",
+        "sourceId": "src-barrons",
+        "impact": "medium"
+      },
+      {
+        "title": "WTI ~78,3 +3% sau tấn công tàu chở dầu",
+        "url": "https://www.nationthailand.com/news/world/40074723",
+        "sourceId": "src-barrons",
+        "impact": "medium"
+      },
+      {
+        "title": "Vàng ~3.639 -2,66%",
+        "url": "https://hyeongeonnoil.com/en/market/gold",
+        "sourceId": "src-barrons",
+        "impact": "low"
+      },
+      {
+        "title": "BTC ~44.000 đi ngang",
+        "url": "https://finance.yahoo.com/quote/BTC-USD/",
+        "sourceId": "src-yahoo-btc",
+        "impact": "low"
+      },
+      {
+        "title": "Dow +0,43% sau 5 phiên giảm",
+        "url": "https://nexqual.com/markets/2026-12-16",
+        "sourceId": "src-bloomberg",
+        "impact": "medium"
+      },
+      {
+        "title": "Technology sector dẫn dắt US",
+        "url": "https://nexqual.com/markets/2026-12-16",
+        "sourceId": "src-bloomberg",
+        "impact": "medium"
+      }
+    ],
+    "vietnamNews": [
+      {
+        "title": "VN-Index prior 1.657,60 (-0,10%) phiên 16/12",
+        "url": "https://stockbiz.vn/en/news/pnj-hits-the-ceiling-for-a-fourth-session-foreign-investors-reverse-course-to-net-sell-fpt/43179744",
+        "sourceId": "src-stockbiz",
+        "impact": "high"
+      },
+      {
+        "title": "Ngoại bán ròng ~589 tỷ HoSE, VCB FPT trọng tâm",
+        "url": "https://stockbiz.vn/tin-tuc/phien-1612-khoi-ngoai-ban-rong-gan-600-ty-dong-tren-hose-xa-manh-hai-ma-bluechips/43179633",
+        "sourceId": "src-stockbiz",
+        "impact": "high"
+      },
+      {
+        "title": "Tự doanh bán ròng ~156 tỷ khớp lệnh",
+        "url": "https://fili.vn/2026/12/theo-dau-dong-tien-ca-map-1612-tu-doanh-khoi-ngoai-cung-ban-rong-trong-ngay-dong-tien-heo-hut-830-1524534.htm",
+        "sourceId": "src-24h",
+        "impact": "medium"
+      },
+      {
+        "title": "Thanh khoản HoSE ~12.314 tỷ giảm 24,5%",
+        "url": "https://en.vietstock.vn/2026/12/selling-force-causes-vn-index-fall-for-second-day-36-648369.htm",
+        "sourceId": "src-vietstock",
+        "impact": "medium"
+      },
+      {
+        "title": "HNX +1,98% lên 230,83",
+        "url": "https://vinbizlink.com/en/intel/stocks/",
+        "sourceId": "src-vietstock",
+        "impact": "low"
+      },
+      {
+        "title": "PNJ tăng trần phiên thứ 4, mid/small hút tiền",
+        "url": "https://vneconomy.vn/blue-chips-lao-doc-co-phieu-vua-va-nho-hut-dong-tien.htm",
+        "sourceId": "src-vneconomy",
+        "impact": "medium"
+      },
+      {
+        "title": "SBV tỷ giá trung tâm 25.707",
+        "url": "https://gia.ai.vn/ty-gia-trung-tam",
+        "sourceId": "src-nhnn",
+        "impact": "low"
+      },
+      {
+        "title": "VIC +1,04% hỗ trợ, VHM -1,72% kéo giảm",
+        "url": "https://en.vietstock.vn/2026/12/selling-force-causes-vn-index-fall-for-second-day-36-648369.htm",
+        "sourceId": "src-vietstock",
+        "impact": "high"
+      }
+    ],
+    "vietnamMacro": [
+      {
+        "title": "Giằng co quanh 1.657-1.665",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Ngoại đảo chiều bán ròng",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "Tự doanh bán khớp lệnh",
+        "sourceId": "src-24h"
+      },
+      {
+        "title": "Thanh khoản giảm mạnh",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "Bluechip phân hóa, mid/small mạnh",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Chờ phản ứng US rebound",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "USDVND trung tâm 25.707",
+        "sourceId": "src-nhnn"
+      },
+      {
+        "title": "Community thin",
+        "sourceId": "src-fireant"
+      }
+    ],
+    "equityMarket": {
+      "index": {
+        "vnindex": {
+          "price": 1657.6,
+          "changePct": -0.1,
+          "sourceId": "src-stockbiz"
+        }
+      },
+      "liquidity": {
+        "hoseValueBn": 12314,
+        "sourceId": "src-stockbiz"
+      },
+      "foreign": {
+        "hoseNetBn": -589,
+        "sourceId": "src-stockbiz"
+      },
+      "proprietary": {
+        "netBn": -156,
+        "note": "khớp lệnh",
+        "sourceId": "src-24h"
+      },
+      "retail": {
+        "note": "chưa khóa"
+      },
+      "relatedIndices": []
+    },
+    "worldMarkets": {
+      "quotes": [
+        {
+          "symbol": "SPX",
+          "price": 6974.08,
+          "changePct": 1.17,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NDX",
+          "price": 23448,
+          "changePct": 1.48,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DJI",
+          "price": 47916.42,
+          "changePct": 0.43,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "price": 58850,
+          "changePct": 1.2,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "HSI",
+          "price": 21846,
+          "changePct": -0.44,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DXY",
+          "price": 106.55,
+          "sourceId": "src-barrons"
+        }
+      ]
+    },
+    "cryptoMarkets": {
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "price": 44000,
+          "sourceId": "src-yahoo-btc"
+        },
+        {
+          "symbol": "ETH",
+          "price": 1320,
+          "sourceId": "src-yahoo-btc"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "ticker": "VCB",
+        "note": "ngoại bán ~74 tỷ",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "ticker": "FPT",
+        "note": "ngoại bán ~62 tỷ -1,95%",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "ticker": "VIC",
+        "note": "+1,04% hỗ trợ chỉ số",
+        "sourceId": "src-vietstock"
+      },
+      {
+        "ticker": "VHM",
+        "note": "-1,72% kéo giảm",
+        "sourceId": "src-vietstock"
+      },
+      {
+        "ticker": "PNJ",
+        "note": "tăng trần phiên thứ 4",
+        "sourceId": "src-vneconomy"
+      }
+    ],
+    "outlook": {
+      "watchpoints": [
+        "Giữ 1.650",
+        "Ngoại tiếp tục bán",
+        "US rebound truyền sang Asia"
+      ],
+      "levels": [
+        {
+          "level": 1650,
+          "role": "support"
+        },
+        {
+          "level": 1665,
+          "role": "resistance"
+        }
+      ],
+      "events": [
+        "Mở cửa thứ Năm",
+        "Asia futures hỗn hợp"
+      ]
+    },
+    "series": {
+      "vnindex": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": 1657.6
+          }
+        ]
+      },
+      "dji": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": 47916.42
+          }
+        ]
+      },
+      "ndx": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": 23448
+          }
+        ]
+      },
+      "spx": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": 6974.08
+          }
+        ]
+      },
+      "dxy": {
+        "points": [
+          {
+            "date": "2026-12-17",
+            "value": 106.55
+          }
+        ]
+      },
+      "nky": {
+        "points": [
+          {
+            "date": "2026-12-17",
+            "value": 58850
+          }
+        ]
+      },
+      "hsi": {
+        "points": [
+          {
+            "date": "2026-12-17",
+            "value": 21846
+          }
+        ]
+      },
+      "btcUsd": {
+        "points": [
+          {
+            "date": "2026-12-17",
+            "value": 44000
+          }
+        ]
+      },
+      "vnindexVolume5d": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": 576
+          }
+        ]
+      },
+      "foreignNet5dVndBn": {
+        "points": [
+          {
+            "date": "2026-12-16",
+            "value": -589
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {
+        "id": "src-stockbiz",
+        "name": "StockBiz",
+        "url": "https://stockbiz.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietstock",
+        "name": "Vietstock",
+        "url": "https://finance.vietstock.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-bloomberg",
+        "name": "Bloomberg/Reuters/AP",
+        "url": "https://www.bloomberg.com/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-barrons",
+        "name": "Barrons",
+        "url": "https://www.barrons.com/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-24h",
+        "name": "24HMoney",
+        "url": "https://24hmoney.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-vneconomy",
+        "name": "VnEconomy",
+        "url": "https://vneconomy.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-cafef",
+        "name": "CafeF",
+        "url": "https://cafef.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-nhnn",
+        "name": "SBV",
+        "url": "https://www.sbv.gov.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-yahoo-btc",
+        "name": "Yahoo BTC",
+        "url": "https://finance.yahoo.com/quote/BTC-USD/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      },
+      {
+        "id": "src-fireant",
+        "name": "FireAnt",
+        "url": "https://fireant.vn/",
+        "accessedAt": "2026-12-17T08:35:00+07:00"
+      }
+    ]
+  }
+}
