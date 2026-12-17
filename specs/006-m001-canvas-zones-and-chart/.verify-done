@@ -1,0 +1,5 @@
+verified: 2026-12-16
+feature: 006-m001-canvas-zones-and-chart
+scope: M-001 canvas zones and docked chart (S1, S3). 36/36 tasks complete. Residual findings F1, D1, and G3 stay recorded in review.md and do not block this marker. The sync gate was not run; FR-012 records that deferral. This marker does not promote DESIGN_LOCK, DESIGN_SYSTEM, or the token source.
+findings: 0 critical, 0 high, 3 residual (F1 medium, D1 low, G3 low)
+evidence: specs/006-m001-canvas-zones-and-chart/review.md

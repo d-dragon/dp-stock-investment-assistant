@@ -9,7 +9,7 @@ for (const width of widths) {
     await expect(page.locator('html')).toHaveAttribute('data-mocks', 'on')
     const zones = ['z1', 'z2', 'z3', 'z4']
     if (width < 1440) {
-      await page.getByRole('button', { name: /trợ lý|mở/i }).click()
+      await page.getByRole('button', { name: /show assistant/i }).click()
     }
     for (const zone of zones) {
       await expect(page.locator(`[data-zone="${zone}"]`)).toBeVisible()

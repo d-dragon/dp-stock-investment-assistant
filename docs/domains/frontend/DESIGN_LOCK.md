@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Version** | 0.3.3 (draft) |
+| **Version** | 0.3.4 (draft) |
 | **Status** | Draft — M-000 Pitch B foundation, extended with presentation rules to M-009 |
 | **Product Owner** | Phan Duy |
 | **Maintainer** | UX Designer |
@@ -14,12 +14,16 @@
 | **Requirements** | SR-1.4.1 (modular shell), SR-1.4.2 (workspace context), SR-1.3.1–1.3.4 (canvas and chart yield), SR-1.3.5 (approved 2026-11-10; M-001 docked chart PoC), SR-10.1.x (identity surfaces, Pitch A) |
 | **Normative sources** | [CONCEPTUAL_IA_MAP.md](../../system/CONCEPTUAL_IA_MAP.md) §2.6 · [USER_JOURNEYS_WITH_WIREFRAMES.md](../../system/USER_JOURNEYS_WITH_WIREFRAMES.md) W1 · [ARCHITECTURE.md](./ARCHITECTURE.md) · [PRODUCT_SPECIFICATION.md](../../system/PRODUCT_SPECIFICATION.md) §5.3 |
 | **Token values** | [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) |
+| **Design process** | [UX_UI_DESIGN_WORKFLOW.md](./UX_UI_DESIGN_WORKFLOW.md) · [design-decisions/UX_UI_WORKFLOW_DECISIONS.md](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) (DWF-nnn) · [design-decisions/README.md](./design-decisions/README.md) (DDR index) |
 
 ## Change log
 
 | Version | Date | Change |
 |---------|------|--------|
 | 0.1 | 2026-11-05 | M-000 Pitch B presentation contract |
+| 0.3.6 | 2026-12-15 | §8: the chart labels "Today" and "Candle HH:mm" are English chrome (Product Owner, 2026-12-15 13:57, DWF-038) |
+| 0.3.5 | 2026-12-15 | §8: short provenance tags ("AI", "Verified") and sample-data tags ("Sample") are English chrome (Product Owner, 2026-12-15, DWF-038) |
+| 0.3.4 | 2026-12-15 | Document control links the UX-UI Design Workflow, the DWF record and the DDR index. §8: launch UI chrome in English by default, data and information in Vietnamese (Product Owner, 2026-12-14; DWF-029; ADR-FRONTEND-005 amendment 2026-12-15); vi-VN number and date formats unchanged |
 | 0.3.3 | 2026-11-18 | M-000 is dark only. Light tokens and the day-one contrast check move to M-001 (Phan Duy, 2026-11-17) |
 | 0.3.2 | 2026-11-17 | Number edge cases decided (Phan Duy): true minus U+2212, zero with no sign in `market.ref`, missing value `—`, zero volume `0`; §8 font line names IBM Plex Mono for numbers |
 | 0.3.1 | 2026-11-13 | Minimum supported width 768 px with breakpoint behaviour (Phan Duy); volume in whole shares with comma grouping `1,234,500` (Phan Duy); ₫ totals `25,300,000 ₫` (Phan Duy); percent in price rows uses the dot (Phan Duy); Chart.js data charts themed from tokens (Phan Duy, DESIGN_SYSTEM); price-board number format decided (Phan Duy); numbers use `mono` (IBM Plex Mono) because Be Vietnam Pro v1.002 has no tabular digits |
@@ -177,8 +181,8 @@ Rules that apply from M-001:
 [ADR-FRONTEND-005](./DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md) (Accepted 2026-11-13). Translation adoption is **Future**; the seam is reserved now.
 
 - No hard-coded user-facing strings. Every string goes through a `t()` message layer, even while one language is shipped.
-- **Launch UI language is vi-VN** (Phan Duy, 2026-11-13). Copy is written in Vietnamese first; English is the second catalogue.
-- Numbers, prices, percents, currency and dates go through one format helper. **One number style across the app** (Phan Duy, 2026-11-13): the dot is only a decimal mark and the comma only groups thousands. Copy and dates stay `vi-VN`, in `Asia/Ho_Chi_Minh`. **Price-board format for prices** (Phan Duy, 2026-11-13): prices are shown in thousands of VND, always with two decimals and a dot as the decimal mark (`25.30` = 25,300 ₫; `6.81` = 6,810 ₫). `Intl.NumberFormat('vi-VN')` would render `25,30`, so `PriceCell` uses its own board formatter ([TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) §8.3).
+- **Launch UI language: chrome in English, data and information in Vietnamese** (Product Owner, 2026-12-14; supersedes the 2026-11-13 vi-VN launch rule by the [ADR-FRONTEND-005](./DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md) amendment of 2026-12-15, DWF-029). Chrome is the text of the app's controls and structure: buttons, tabs, zone titles, tooltips, placeholders, control status text and time-range pills, and the chart labels "Today" and "Candle HH:mm" (Product Owner, 2026-12-15). Data and information stay Vietnamese: market data and market labels (Trần, TC, Sàn), insight and evidence content and AI answers. Short fixed tags are chrome and English: provenance tags on AI content ("AI", "Verified") and sample-data tags ("Sample") (Product Owner, 2026-12-15, DWF-038). Rule of thumb: if the text changes with the symbol, track content or AI answer, it is data. The Vietnamese catalogue remains the source for data strings. Split: [UX_UI_DESIGN_WORKFLOW.md](./UX_UI_DESIGN_WORKFLOW.md) §5.1.
+- Numbers, prices, percents, currency and dates go through one format helper. **One number style across the app** (Phan Duy, 2026-11-13): the dot is only a decimal mark and the comma only groups thousands. Dates stay `vi-VN`, in `Asia/Ho_Chi_Minh`; prose follows its string kind (chrome English, data Vietnamese). **Price-board format for prices** (Phan Duy, 2026-11-13): prices are shown in thousands of VND, always with two decimals and a dot as the decimal mark (`25.30` = 25,300 ₫; `6.81` = 6,810 ₫). `Intl.NumberFormat('vi-VN')` would render `25,30`, so `PriceCell` uses its own board formatter ([TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) §8.3).
 - **Change and percent use the dot too** (Phan Duy, 2026-11-13): inside `PriceCell` and `Delta`, change and percent use the dot decimal (`+0.45`, `+6.98%`), so one row never mixes `.` and `,`. ₫ totals use the same comma grouping (`25,300,000 ₫`; Phan Duy, 2026-11-13). Prose and dates use `vi-VN`. **Volume** is shown in whole shares, never lots, grouped with a **comma** and no decimals (`1,234,500`; Phan Duy, 2026-11-13), so inside price-board rows a dot always means a decimal. The unit "CP" sits in the column header, and volume never goes through the price formatter.
 - Layouts allow about 30% longer Vietnamese text than the English source.
 - **Edge cases** (Phan Duy, 2026-11-17): negatives use the true minus `−` (U+2212), not a hyphen (`−0.45`, `−6.98%`); zero change is `0.00` / `0.00%` with no sign, in `market.ref`; a missing value (`null`, `undefined`, `NaN`) is `—` with an accessible label, never `0` or blank; a traded volume of zero stays `0`.

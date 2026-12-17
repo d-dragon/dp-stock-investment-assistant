@@ -1,7 +1,7 @@
 # Spec Sync Status
 
 > **Document Version**: 1.21
-> **Generated**: 2026-11-19 13:38:31Z
+> **Generated**: 2026-12-16 11:46:20Z
 > **Status**: Active
 > **Traceability Manifest Version**: 1
 
@@ -42,9 +42,9 @@
 | [M-000-B](pitches/M-000-B-frontend-foundation.md) | `B3` | [005-m000-b-frontend-foundation-shell-qa](005-m000-b-frontend-foundation-shell-qa/spec.md) | `implemented` |
 | [M-000-B](pitches/M-000-B-frontend-foundation.md) | `B4` | [004-m000-b-frontend-foundation-core](004-m000-b-frontend-foundation-core/spec.md) | `verified` |
 | [M-000-B](pitches/M-000-B-frontend-foundation.md) | `B5` | [005-m000-b-frontend-foundation-shell-qa](005-m000-b-frontend-foundation-shell-qa/spec.md) | `implemented` |
-| [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S1` | `-` | `unclaimed` |
+| [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S1` | [006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md) | `verified` |
 | [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S2` | `-` | `unclaimed` |
-| [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S3` | `-` | `unclaimed` |
+| [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S3` | [006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md) | `verified` |
 
 ## Revision History
 

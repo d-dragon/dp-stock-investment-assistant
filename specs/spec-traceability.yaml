@@ -1781,18 +1781,24 @@ pitch_trace:
     warnings: []
   - pitch: M-001
     path: specs/pitches/M-001-adaptive-visual-canvas.md
-    specs: []
+    specs:
+      - id: 006-m001-canvas-zones-and-chart
+        path: specs/006-m001-canvas-zones-and-chart/spec.md
+        slices: [S1, S3]
+        rows: [S1-D1, S1-D2, S1-D3, S1-D4, S1-D5, S1-D6, S1-T1, S1-T2, S1-S1, S3-D1, S3-D2, S3-D3, S3-D4, S3-T1, S3-S1]
+        task_rows: [S1-D4, S1-D5, S1-D1, S1-D2, S1-D3, S1-D6]
+        test_rows: [S1-D2, S1-D3, S1-D5, S1-D6, S1-D4, S1-D1]
     slice_delivery:
       - slice: S1
-        specs: []
-        status: unclaimed
+        specs: [006-m001-canvas-zones-and-chart]
+        status: verified
       - slice: S2
         specs: []
         status: unclaimed
       - slice: S3
-        specs: []
-        status: unclaimed
+        specs: [006-m001-canvas-zones-and-chart]
+        status: verified
     deferred_rows: []
     orphans: []
-    warnings: []
+    warnings: [S2-D1, S2-D2, S2-D3, S2-D4]
 # END GENERATED: pitch-trace

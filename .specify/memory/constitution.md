@@ -1,44 +1,64 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version Change: 2.6.0 -> 2.7.0 (MINOR)
-Bump Rationale: Expanded Principle I and the Spec Kit document-referencing rules
-  with a recorded deferral. When the governing feature spec forbids edits to
-  docs/**, Accepted ADRs, or specs/spec-traceability.yaml, anchor and
-  traceability refresh waits for a later change that is allowed to touch those
-  files. Implementation of the forbidden delivery must not edit them to clear
-  the gap. Resolves C1 in
-  specs/004-m000-b-frontend-foundation-core/analysis.md.
+Version Change: 2.8.0 -> 2.9.0 (MINOR)
+Bump Rationale: Principle VIII gains a design-reference gate. The live story
+  the pitch names is opened before specify or UI work. The catalogue keeps that
+  story. Product code does not import frontend/design-lab. Specify writes a
+  scope table and stops if a claimed pitch row has no line. A withdrawn task is
+  a history note with no checkbox. A design slice verified after this amendment
+  records one browser pass against a story-parity list. Pitch progress is taken
+  from the gate and the corrected spec after verify. Principles I-VII are
+  unchanged. 2.8.0 remains the amendment that introduced Principle VIII. This
+  is expanded guidance on that principle, not a redefinition, so the bump is
+  MINOR.
 
 Modified Principles:
-- Spec-Driven, Traceable Delivery -> Spec-Driven, Traceable Delivery
-  (expanded with a recorded deferral when the governing spec forbids the
-  long-lived sync edit)
+- VIII. UX-UI Design Feeds Specs and Does Not Replace Them. The design-reference gate is added. The principle is not renamed. Principles I-VII keep their titles and rules.
 
 Added Sections:
-- Recorded deferral when the delivery forbids the sync edit
+- None
 
 Removed Sections:
 - None
 
 Template Consistency Check:
-- .specify/templates/plan-template.md: checked; Complexity Tracking already
-  holds justified constitution deviations; no structural change required
-- .specify/templates/spec-template.md: checked; no structural change required
-- .specify/templates/tasks-template.md: checked; no structural change required
-- .specify/templates/checklist-template.md: checked; no structural change required
-- .specify/templates/agent-file-template.md: checked; no structural change required
-- .specify/templates/constitution-template.md: checked; no structural change required
+- .specify/templates/plan-template.md: checked. The 2.8.0 Principle VIII gates
+  stay. 2.9.0 does not edit this hashed template.
+- .specify/templates/spec-template.md: checked. The 2.8.0 UX acceptance section
+  stays. 2.9.0 does not add a scope-table section to this hashed template.
+- .specify/templates/tasks-template.md: checked. The 2.8.0 DWF-005 and D9 lines
+  stay. 2.9.0 does not edit this hashed template.
+- .specify/templates/checklist-template.md: checked; no principle statements;
+  no structural change required
+- .specify/templates/agent-file-template.md: checked; no principle statements;
+  no structural change required
+- .specify/templates/constitution-template.md: checked; upstream skeleton;
+  the live constitution is .specify/memory/constitution.md
 - .specify/templates/commands/*.md: not present in this repository
-- AGENTS.md and relevant .github/instructions/*.md: checked; principle title
-  unchanged; no structural change required
+- AGENTS.md: item 8 cites Principle VIII and the design-reference gate.
+- frontend/AGENTS.md and .github/instructions/frontend-react.instructions.md:
+  cite Principle VIII and pair "do not import frontend/design-lab" with opening
+  the named story and its source before specify or UI work.
+- .github/instructions/documentation-and-specification.instructions.md:
+  the DDR boundary from 2.8.0 stays. Pitch progress points at the design-reference
+  gate: update the pitch from the gate and the corrected spec after verify.
+- specs/pitches/README.md: traceability rule 6 records the same pitch-progress gate.
+- Hashed skills, the companion preset commands, and
+  .specify/extensions/verify/commands/verify.md were not kept as copies of this
+  gate. An integration upgrade can replace them. The operational prompt is
+  .agents/skills/storybook-design-reference/SKILL.md.
 
 Follow-up TODOs:
+- This amendment does not edit docs/**, DESIGN_LOCK, DESIGN_SYSTEM,
+  tokens/source, or Accepted ADRs. Those move at D9, or earlier only under a
+  Product Owner-approved plan that cites the DDR.
+- Governance section 2.3 and 2.4 wording stays in the workflow decision record.
+  REQUIREMENTS_METHOD_AND_GOVERNANCE.md is not edited here.
 - specs/003-agent-structured-outputs citations of Constitution v2.6.0 stay as
   the version those artifacts were written against.
-- Feature 004 does not edit docs/**, Accepted ADRs, or
-  specs/spec-traceability.yaml to clear C1. The later allowed change refreshes
-  anchors and traceability.
+- Feature plans written before 2.8.0 are not rewritten by this amendment.
+- No commit in this change. Commit only with Product Owner approval.
 -->
 
 
@@ -53,7 +73,7 @@ Follow-up TODOs:
 
 ## Core Principles
 
-These seven principles govern practical current development across backend, agent, frontend,
+These eight principles govern practical current development across backend, agent, frontend,
 data, operations, documentation, and infrastructure. They are **non-negotiable**.
 
 ### I. Spec-Driven, Traceable Delivery
@@ -142,6 +162,82 @@ rollback or migration paths. Complexity MUST be justified against a simpler modu
 alternative. Rationale: the current project spans microservice-style deployment, persistent data,
 and evolving AI behavior, so irreversible or over-broad changes multiply risk.
 
+### VIII. UX-UI Design Feeds Specs and Does Not Replace Them
+The UX-UI workflow (`docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md`, v1.0, approved
+2026-12-15) and its decision record
+(`docs/domains/frontend/design-decisions/UX_UI_WORKFLOW_DECISIONS.md`) govern how a design
+choice is explored, locked, traced, and accepted. That workflow feeds Spec Kit. It MUST NOT
+replace `speckit.specify`, `speckit.plan`, `speckit.tasks`, implementation, verification, or
+the doc-sync gate. It does not govern architecture ADRs or product requirements. Rationale:
+design choices stay explorable without becoming a second requirements system or a Figma
+dependency, and long-lived presentation docs move only after verification.
+
+- **Requirements stay in the Product and the pitch.** A DDR records the design choice for a
+  row and MUST NOT be treated as a requirement source. Pitch Given/When/Then for a pre-spec
+  design row is a draft. Acceptance exists only when the slice `spec.md` copies the decided
+  row into its UX acceptance criteria.
+- **Pre-spec rows.** Design rows are `Sn-Dk`, Tier `D`, marked **proposed (pre-spec)**. They
+  MUST NOT be marked "deferred" or "Moved to M-nnn" unless the row moves to a later
+  Milestone. The loop sits between pitch shaping and `speckit.specify`. One design loop is
+  D2 Explore through D4 Decide and MUST finish within one working day. D1 and D5–D9 sit
+  outside that loop.
+- **Trace.** The slice spec MUST list each claimed design row in `rows:`. `ddr: [DDR-nnn]`
+  is additive. The doc-sync gate does not read `ddr:`. Each pitch row goes into exactly one
+  slice spec.
+- **No Figma dependency.** Code and specs MUST NOT depend on Figma. The normal path has no
+  Figma seat and no MCP. Figma writes go only through the local dev plugin "Journeys Spec →
+  Frames". MCP is limited to rare read checks. Engineers read the DDR, the locked spec, the
+  capture, and the promoted story.
+- **Lock.** Only the Product Owner locks or unlocks. An agent MAY prepare a revision. It is
+  locked only when the lock record names the Product Owner as `locked_by`. When the locked
+  spec is the approved design, that JSON is binding for layout, hierarchy, token use, states,
+  and copy. The locked PNG is for human side-by-side review only. Automated checks MUST
+  compare a story with a story, never with a Figma export. When the Product Owner judges the
+  Figma import structural only (DWF-039), the hi-fi spec binds structure, and the decided
+  Storybook story plus the DDR values bind the look. Plugin lock, read-back, and stamp stay
+  target state until they pass in real Figma desktop. A read-back whose base stamp has
+  drifted MUST be refused.
+- **Promotion timing.** Before verification, decided values stay in the DDR. DESIGN_LOCK,
+  DESIGN_SYSTEM, and `tokens/source/*.json` MUST NOT be edited at D5. They are updated at D9,
+  after acceptance and `speckit.verify.run`, or earlier only under a plan the Product Owner
+  approves, and that change log cites the DDR. That earlier ban is a deferral under Principle
+  I. It is not a waiver.
+- **Implement precondition.** The rglob sort fix (DWF-005) MUST be in the branch history
+  before any test named with a row ID is added.
+- **Language.** UI chrome defaults to English and goes through `t()`. Market data, market
+  labels, insight and evidence content, AI answers, and descriptive sample-data sentences
+  stay Vietnamese. Number and date formats stay vi-VN. Short fixed provenance tags ("AI",
+  "Verified"), the sample-data tag "Sample", and the chart labels "Today" and
+  "Candle HH:mm" are English chrome. This follows the Product Owner decision of 2026-12-15
+  that amends ADR-FRONTEND-005. A visible design change needs a DDR revision or a
+  superseding DDR, plus a new lock revision made by the Product Owner.
+- **Design reference.** `frontend/design-lab` is a reference, not a module the product
+  imports. Before specify writes a spec, and before an agent writes UI for a claimed
+  design row, that agent MUST open the live story the pitch names and that story's
+  source. The catalogue MUST keep that story. The product surface MUST rebuild the
+  arrangement and MUST NOT import the lab. A task MUST NOT delete a story the pitch
+  lists as the review surface unless the pitch cut order has already cut that story.
+  A catalogue test MUST fail when that story or its named exports are missing. It
+  MUST NOT fail because the story is present.
+- **Scope table.** When a spec claims pitch slices, specify MUST write a scope table
+  in `spec.md` before it finishes. Each pitch row for those slices is acceptance,
+  proposed, or owned by a later spec. Specify stops if a claimed row has no line.
+  When a row names a Storybook proof, the table names the title, the exports, and
+  the source path, and it states that the file stays. The catalogue requirement and
+  the product-surface requirement stay separate.
+- **Withdrawn tasks.** A withdrawn task is a history note with no checkbox. Implement
+  MUST NOT run it and MUST NOT turn it back into a task.
+- **Design proof.** Landmark tests stay. A design slice also keeps a story-parity
+  list taken from the story source: zone heads, hide and restore, splitters, dock
+  height, and the chrome controls the pitch row shows. A design slice verified
+  after this amendment is not closed by unit landmarks alone. Its `review.md` records
+  one browser pass against that list. A review written before this amendment is not
+  reopened by this sentence. The locked PNG stays human review. Automated checks
+  compare story with story.
+- **Pitch progress.** Update the pitch from the sync gate and from the corrected spec
+  after verify. During specify or implement, do not copy an in-progress reading back
+  into the pitch.
+
 ---
 
 ## Project Operating Standards
@@ -158,9 +254,11 @@ contract, runbook, or feature spec before changing code, docs, or IaC.
 #### 2. Respect Artifact Lifecycles and Locations
 `docs/` is the long-lived baseline, `specs/` is the governed delivery evidence area, and
 `.specify/` is runtime and tooling support. Stable knowledge is promoted from `specs/` to `docs/`
-only after verification. Active feature specs remain living artifacts until closeout; verified
-feature directories become delivery evidence and SHOULD flow forward into long-lived documents
-rather than being repeatedly rewritten.
+only after verification. Decided UX-UI values follow Principle VIII: they stay in the DDR
+until D9 after verification, unless a Product Owner-approved plan cites the DDR and edits
+sooner. Active feature specs remain living artifacts until closeout; verified feature
+directories become delivery evidence and SHOULD flow forward into long-lived documents rather
+than being repeatedly rewritten.
 
 #### 3. Keep Contracts and Sync Artifacts Current
 When stable behavior changes, update `docs/openapi.yaml`, `specs/spec-traceability.yaml`,
@@ -573,6 +671,10 @@ Agent tool-system plans and implementations MUST include focused evidence for:
   table under Document Referencing in Spec-Kit Workflows defines the responsibility per phase.
 - Documentation-first work MAY start from documentation-focused agents or workflows, but it MUST
   obey the same artifact boundaries and sync duties.
+- A slice that claims design rows MUST satisfy Principle VIII. The plan's Constitution Check
+  MUST name the binding lock, confirm that `rows:` lists every claimed row, and state that
+  DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` stay unchanged until D9 unless a Product
+  Owner-approved plan says otherwise.
 
 ### Current Spec Kit Command Surface
 
@@ -613,6 +715,10 @@ delivery MUST preserve one coherent feature workflow and one authoritative artif
   correctness during verification. Stale or broken section-level references are a verification
   failure, not optional cleanup. A recorded deferral is not that failure for the delivery whose
   governing spec forbids editing the target files.
+- Design acceptance MUST check the promoted story against the binding lock in Principle VIII.
+  A pixel comparison against a Figma PNG is not that check. Unit landmarks alone do not close
+  a design slice verified after constitution 2.9.0. That review records one browser pass against
+  the story-parity list. A review written before that amendment is not reopened by this sentence.
 
 ### Pre-Merge Checklist
 
@@ -627,6 +733,9 @@ delivery MUST preserve one coherent feature workflow and one authoritative artif
 - [ ] No secrets or unsafe internal details are exposed.
 - [ ] Any migration, fallback, rollout, or breaking-change path is documented.
 - [ ] The change remains one logical slice or explicitly justifies broader scope.
+- [ ] Design rows claimed by the change satisfy Principle VIII: `rows:` lists them, the DDR is
+      not the requirement source, and DESIGN_LOCK, DESIGN_SYSTEM, and token source are
+      untouched unless a Product Owner-approved plan cites the DDR.
 
 ### Delivery Sync Gates
 
@@ -664,6 +773,7 @@ specific concern MUST then be reconciled across dependent artifacts.
 
 ### Compliance Verification
 - `/speckit.plan` MUST pass the Constitution Check before research or design is treated as ready.
+  A slice that claims design rows MUST pass the Principle VIII items in that check.
 - `/speckit.tasks`, implementation, review, and post-implementation verification MUST confirm
   that required tests, contracts, traceability, and long-lived doc sync tasks are present when
   relevant.
@@ -682,4 +792,4 @@ specific concern MUST then be reconciled across dependent artifacts.
 - **MINOR**: New articles, principles, or materially expanded guidance
 - **PATCH**: Clarifications, typo fixes, non-semantic refinements
 
-**Version**: 2.7.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-11-17
+**Version**: 2.9.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-17

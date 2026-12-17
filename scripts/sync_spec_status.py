@@ -904,7 +904,7 @@ def scan_frontend_test_ids(frontend_src: Path) -> List[str]:
                 seen.add(token)
                 found.append(token)
 
-    for path in frontend_src.rglob("*"):
+    for path in sorted(frontend_src.rglob("*"), key=lambda p: p.relative_to(frontend_src).as_posix()):
         if not path.is_file():
             continue
         relative = path.relative_to(frontend_src).as_posix()

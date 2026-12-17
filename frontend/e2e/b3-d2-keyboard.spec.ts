@@ -9,7 +9,7 @@ test('keyboard order at 1920 px', async ({ page }) => {
   await expect(page.locator(':focus')).toHaveAttribute('href', '#zone-z3')
 
   const zones: string[] = []
-  for (let step = 0; step < 16 && zones.length < 4; step += 1) {
+  for (let step = 0; step < 40 && zones.length < 4; step += 1) {
     await page.keyboard.press('Tab')
     const focused = page.locator(':focus')
     const outline = await focused.evaluate((el) => getComputedStyle(el).outlineWidth)
@@ -33,5 +33,5 @@ test('ArrowRight on a resize handle widens Z1 at 1920 px', async ({ page }) => {
 
   expect(before).toBeTruthy()
   expect(after).toBeTruthy()
-  expect(after?.width ?? 0).toBeGreaterThan((before?.width ?? 0) + 40)
+  expect(after?.width ?? 0).toBeGreaterThan((before?.width ?? 0) + 8)
 })

@@ -1,0 +1,68 @@
+{
+  "row": "S1-D1",
+  "ddr": "DDR-001",
+  "rev": 1,
+  "spec": "frontend/design-lab/figma/s1d1-optionD.final.hifi.json",
+  "canonical": "RFC 8785 JCS",
+  "sha256": "faa206d942c3",
+  "spec_file_sha256": "3398735c0731a4eea737a751189576142ced3f2432a74da1c1fd8c22c2810c7d",
+  "tokens_sha256": "not applicable (token promotion deferred to D9, G-13)",
+  "png": "docs/domains/frontend/design-decisions/assets/S1-D1-locked-r1.png",
+  "png_sha256": "890688bddd96ab776a22055430d41fbca98ac1dcb35ec93e5cb83e6673229b27",
+  "png_1440": "docs/domains/frontend/design-decisions/assets/S1-D1-locked-r1-1440.png",
+  "png_1440_sha256": "d7f979e05c73207fc47c4e67c30531f82ede19b49c47846795ed7b57902337cb",
+  "png_source": "storybook",
+  "png_story_ids": {
+    "png": "zonelayout-s1-d1--final-1920",
+    "png_1440": "zonelayout-s1-d1--final-1440-x-768"
+  },
+  "figma_snapshot": "structural only (PO 2026-12-15)",
+  "locked_at": "2026-12-15T13:57:31+07:00",
+  "locked_by": "Product Owner",
+  "readback": "not applicable (Storybook lock, PO 2026-12-15)",
+  "validate": {
+    "ok": "mock only, not checked in real Figma",
+    "accepted_exceptions": [
+      {
+        "screen": "S1-D1 · Option D final · 1920×1080",
+        "count": 7,
+        "paint": "#4E627A",
+        "nodes": [
+          "Logo · dp (cool accent) (fills)",
+          "Underline · cool accent (fills)",
+          "Track A (active) (strokes)",
+          "Step mark (fills)",
+          "Pill · 3M (active) (fills)",
+          "Pill · Candle (active) (fills)",
+          "Send (primary, cool accent) (fills)"
+        ],
+        "source": "plugin Validate on mock figma object",
+        "reason": "cool accent `--accent-cool` is not a token until D9 promotion (G-13); raw paint intended in r1"
+      },
+      {
+        "screen": "S1-D1 · Option D final · 1440×768",
+        "count": 7,
+        "paint": "#4E627A",
+        "nodes": [
+          "Logo · dp (cool accent) (fills)",
+          "Underline · cool accent (fills)",
+          "Track A (active) (strokes)",
+          "Step mark (fills)",
+          "Pill · 3M (active) (fills)",
+          "Pill · Candle (active) (fills)",
+          "Send (primary, cool accent) (fills)"
+        ],
+        "source": "plugin Validate on mock figma object",
+        "reason": "cool accent `--accent-cool` is not a token until D9 promotion (G-13); raw paint intended in r1"
+      }
+    ],
+    "checks": {
+      "static": "11/11",
+      "mock_generate": "ok x2 stable",
+      "plugin_validate": "false, only the accepted exceptions above"
+    },
+    "locked_copies": "mock only, not checked in real Figma"
+  },
+  "supersedes": null,
+  "policy": "DWF-039"
+}
