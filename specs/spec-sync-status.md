@@ -1,7 +1,7 @@
 # Spec Sync Status
 
 > **Document Version**: 1.21
-> **Generated**: 2026-12-16 11:46:20Z
+> **Generated**: 2026-12-18 07:40:40Z
 > **Status**: Active
 > **Traceability Manifest Version**: 1
 
@@ -28,6 +28,7 @@
 | [003-agent-structured-outputs](003-agent-structured-outputs/spec.md#governance-context-mandatory) | `mapped` | `full` | `implemented` | `current` | `24/24` |
 | [004-m000-b-frontend-foundation-core](004-m000-b-frontend-foundation-core/spec.md#requirements-mandatory) | `mapped` | `partial` | `verified` | `current` | `44/44` |
 | [005-m000-b-frontend-foundation-shell-qa](005-m000-b-frontend-foundation-shell-qa/spec.md#requirements-mandatory) | `mapped` | `partial` | `implemented` | `current` | `58/58` |
+| [006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md#slice-header) | `mapped` | `full` | `verified` | `current` | `32/32` |
 
 ## Pitch delivery
 
@@ -340,6 +341,25 @@
   - [Implementation plan](005-m000-b-frontend-foundation-shell-qa/plan.md)
   - [Implementation tasks](005-m000-b-frontend-foundation-shell-qa/tasks.md)
   - [Verification report](005-m000-b-frontend-foundation-shell-qa/review.md)
+
+## 006-m001-canvas-zones-and-chart
+
+- Title: M-001 canvas zones and docked chart (S1 and S3)
+- Path: [specs/006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md#slice-header)
+- Mapping status: `mapped`
+- Coverage status: `full`
+- Derived status: `verified`
+- Sync status: `current`
+- Sync gate enforced: `yes`
+- spec.md status field: `Verified`
+- Task completion: `32/32`
+- Linked SRS items: `SR-1.3.1`
+- Evidence:
+  - [Feature specification](006-m001-canvas-zones-and-chart/spec.md#slice-header)
+  - [Implementation plan](006-m001-canvas-zones-and-chart/plan.md)
+  - [Implementation tasks](006-m001-canvas-zones-and-chart/tasks.md)
+  - [Verification review](006-m001-canvas-zones-and-chart/review.md)
+  - [Verify marker](006-m001-canvas-zones-and-chart/.verify-done)
 
 ## Status Semantics
 

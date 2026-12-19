@@ -37,10 +37,10 @@
 
 | Doc | Version | Path |
 |---|---|---|
-| Product Definition and Specification ("Product") | v1.8.3 | `docs/system/PRODUCT_SPECIFICATION.md` |
-| Master System SRS | Draft 0.3.4 (2026-11-18) | `docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md` |
-| Conceptual IA Map | v1.0.3 | `docs/system/CONCEPTUAL_IA_MAP.md` |
-| User Journeys with Wireframes | v1.0.4 | `docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md` |
+| Product Definition and Specification ("Product") | v1.8.5 | `docs/system/PRODUCT_SPECIFICATION.md` |
+| Master System SRS | Draft 0.3.7 (2026-12-19) | `docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md` |
+| Conceptual IA Map | v1.0.4 | `docs/system/CONCEPTUAL_IA_MAP.md` |
+| User Journeys with Wireframes | v1.0.12 | `docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md` |
 | Requirements Method and Governance | Draft 0.6 | `docs/system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md` |
 | Capabilities charter | reserved / complementary, not truth | `docs/system/PRODUCT_CAPABILITIES[Reserved].md` |
 
@@ -180,7 +180,7 @@ Investment Core complementarity and the lifecycle path. Isolated tools are defer
 ## 6. Roadmap milestones (Product section 5.3) - stable IDs, never renumbered
 
 Phase 1 (MVP) P0: M-000 Platform foundation (identity + FE shell) -> M-001 Adaptive Visual Canvas
--> M-002 Vietnam-first Data Hub + provenance -> M-003 Insights foundation -> M-004 Dual-Track
+-> M-002 Vietnam-first symbol intake and sourced evidence with provenance -> M-003 Insights foundation -> M-004 Dual-Track
 Workspace IA -> M-005 Living Thesis Builder v1 + Multi-stance -> M-006 Basic Decision gate +
 checklist -> M-007 Basic Portfolio view + Position after Pass (+ optional Case link).
 P1: M-008 Basic AI Reasoning Assistant; M-009 Saved layout presets.
@@ -250,8 +250,9 @@ Decision, explicit rationale), learning signal (revisits, repeated error reducti
   VND totals comma grouping (25,300,000 dong). Dot only decimal, comma only grouping; dates standard vi-VN.
 - **Open issues**: OI-1 auth in progress; OI-2 rate limiting deferred; OI-3 FE coverage promoted
   (in progress); OI-4 multi-tenant enforcement deferred; OI-5 metrics/tracing deferred;
-  OI-6 "confidence" on raw external data open (blocks SR-4.4.x finalization).
-  Note: the "Case" object is not yet introduced by any Milestone implementation.
+  OI-6 "confidence" resolved: Phase 1 ingress is confident only when valid and machine-readable,
+  not financially accurate. Licensing/redistribution remains deferred. Note: the "Case" object
+  is not yet introduced by any Milestone implementation.
 
 ## 8. Journeys and frames (Phase 1)
 
@@ -266,12 +267,21 @@ Decision, explicit rationale), learning signal (revisits, repeated error reducti
   B3 event/news interrupt -> reopen Thesis/monitoring (later); B4 post-Pass Journal stub.
 - Normative frame layout/text lives in `frames.json` -> Figma, not Markdown copies.
 
-## 9. Current delivery state (snapshot 2026-12-17, from pitch + repo)
+## 9. Current delivery state (snapshot 2026-12-18, from pitch + repo)
 
-- Branch of main worktree: `features/m001-adaptive-visual-canvas`; HEAD `5f75c20` before the
-  lead-memory commit. The worktree holds Phan's uncommitted work (15 modified + 1 untracked at
-  the 2026-12-17 refresh). Do not edit it except by Phan's explicit instruction (the
-  lead-memory commit was one).
+- Current task branch: `features/m002-data-hub-ingestion`; HEAD `88d7621`. Phan explicitly
+  authorized edits in this local checkout for the M-002 documentation task only. Do not treat
+  this as a general exception to AGENTS.md's named-worktree rule.
+- M-002 scope is clarified in Product v1.8.5 and J-TFI-1.1 / Journeys v1.0.12: add a
+  Vietnam-listed symbol to Insights, enter/upload supporting information through the governed
+  ELT path, and inspect accepted data/provenance in Z3. The journey's flow and W2b wireframe
+  are provisional, not a Figma frame or design lock. Approach C is the selected shaping path.
+- Master SRS 0.3.7 refines SR-4.2.1 (symbol attachment), SR-4.4.1–4.4.4 (provider/user ingress,
+  provenance and outcomes), SR-9.1.1 (accepted evidence capture), and SNR-4.1.1 (ingress and
+  persistence validation). OI-6 is resolved: Phase 1 confidence means valid and machine-readable
+  ingress (JSON, Excel/spreadsheet formats or web links), not financial accuracy. ADR-SYS-004
+  uses a pre-defined provider list and requires explicit user approval outside that list;
+  licensing and redistribution are deferred. No pitch or implementation was created.
 - **M-001 in delivery** (P0). Pitch ranking: 1) M-000 identity & session (draft),
   2) M-000 frontend foundation (shaped), 3) M-001 (in delivery), the rest examples.
 - **Spec 006** (`specs/006-m001-canvas-zones-and-chart`) = M-001 spec 1 covering slices S1 + S3:
@@ -345,3 +355,7 @@ Decision, explicit rationale), learning signal (revisits, repeated error reducti
 | 2026-12-17 | v2 | Declared live memory; added load/update protocol; recorded AGENTS.md refresh (TECHNICAL_DESIGN 3.6 wide insight studio, DockedWorkbench/ChartEngine, storybook-design-reference skill, design-reference gate); refreshed worktree state to 15 modified + 1 untracked. |
 | 2026-12-17 | v3 | Added a short "Lead agent live memory" pointer to `AGENTS.md` in this worktree (`wt-lead-agent-memory`), approved by Phan. Uncommitted; fresh sessions loading the main-tree AGENTS.md will see it only after the change lands there. |
 | 2026-12-17 | v4 | Memory moved into the repo: `.agents/memory/lead.md` added on `features/m001-adaptive-visual-canvas` with the AGENTS.md pointer (Phan-directed local commit, to be PR'd to main). Protocol now repo-relative with the `wt-lead-agent-memory` copy as fallback. |
+| 2026-12-18 | v5 | Recorded M-002's clarified symbol-intake and user-provided data scope, J-TFI-1.1 provisional flow/wireframe, existing SRS coverage gaps, selected Approach C, and task-only PO authorization for the current local checkout. |
+| 2026-12-18 | v6 | Resolved OI-6 in the SRS and ADR-SYS-004: confidence means valid and machine-readable ingress, providers use a pre-defined list with user approval outside it, and licensing/redistribution is deferred. |
+| 2026-12-19 | v7 | Refined M-002 SRS baseline to 0.3.7: SR-4.2.1 symbol attachment, SR-4.4.1–4.4.4 provider/user ingress and outcomes, SR-9.1.1 evidence capture, and SNR-4.1.1 ingress/persistence validation. Updated Journeys v1.0.11 and traceability baselines. |
+| 2026-12-19 | v8 | Reconciled the M-002 documentary baseline: Product v1.8.5, Journeys v1.0.12, IA v1.0.4 and SRS 0.3.7; removed the stale coverage-gap note and explicit M-002 boundaries. Restored the SRS 0.3.4 revision entry and aligned metadata. |

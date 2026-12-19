@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document | Conceptual IA Map · DP Stock-Investment Assistant |
-| Version | v1.0.3 |
-| Date | 2026-11-05 |
+| Version | v1.0.4 |
+| Date | 2026-12-19 |
 | Status | Review · layout lock and ontology frozen |
 | Owner | Product Owner |
 | Maintainer | UX Designer |
-| Related | [Product v1.8.1](./PRODUCT_SPECIFICATION.md) · [Journeys v1.0.4](./USER_JOURNEYS_WITH_WIREFRAMES.md) · `frames.json` → Figma (Journeys v1.0.0) |
+| Related | [Product v1.8.5](./PRODUCT_SPECIFICATION.md) · [Journeys v1.0.12](./USER_JOURNEYS_WITH_WIREFRAMES.md) · `frames.json` → Figma (Journeys v1.0.0) |
 
 > **Purpose.** Show what the product looks like as information architecture: zones, domain placement, Dual-Track, and where the Working Thesis, the Position and the optional Investment Case appear. Derived only from the Product doc.\
 > **Not this doc:** FE stack, routes, components, APIs, or pixel UI.
@@ -52,6 +52,9 @@ Zones are conceptual regions of the Adaptive Workspace, places where a kind of w
 ### 2.1 Zone map
 
 ```mermaid
+---
+title: "Adaptive Workspace Zone Map — Locked Shell Anatomy (Z1–Z4)"
+---
 flowchart TB
   subgraph Top["Top chrome — context + utilities"]
     Z2["Z2 Top chrome<br/>symbol · domain · Position after Pass · Case chip when Case-on<br/>+ right-corner header utilities (detail TBD)"]
@@ -66,6 +69,8 @@ flowchart TB
   Z1 --- Z3
   Z3 --- Z4
 ```
+
+*Figure 1 — Normative zone map of the Adaptive Workspace showing the locked stacking of Z2 Top chrome above the main row containing Z1 Left sidebar, Z3 Main workspace, and Z4 AI companion (layout lock).*
 
 ```text
 Adaptive Workspace
@@ -90,7 +95,7 @@ Track ≠ stage. These are status cues, not clickable chips; stage moves use Z3 
 
 ### 2.3 Z2 · Top chrome
 
-Answers "what am I working on right now?": symbol or instrument, active Core domain, the Position cue after Pass, and the Case chip only when Case-on. It is a thin strip and never holds the main work. The right corner is reserved for header utilities (search, notifications, account; detail TBD). Research never requires a Case; the Case chip reflects binder state, not a Pass result.
+Answers "what am I working on right now?": a compact symbol or instrument picker/switcher (which sets or switches the active symbol context; when no symbol is attached yet, Z3 Insights also offers an inline symbol-selection prompt), the active Core domain cue, the Position cue after Pass, and the Case chip only when Case-on. It is a thin strip and never holds the main research work (full symbol identity, chart, and evidence intake live in Z3). The right corner is reserved for global header utilities (search, notifications, account; detail TBD), distinct from the Z2 active-symbol switcher. Research never requires a Case; the Case chip reflects binder state, not a Pass result.
 
 ### 2.4 Z3 · Main workspace
 
@@ -121,6 +126,9 @@ History: the 2026-09-23 lock changed stacking only (the prior "top chrome Z1+Z2"
 ### 2.7 Workshop metaphor (one glance)
 
 ```mermaid
+---
+title: "Adaptive Workspace Workshop Metaphor (Z1–Z4)"
+---
 flowchart LR
   subgraph Workshop["One Adaptive Workspace = one workshop"]
     top["Top shelf clipboard = Z2 (+ utilities corner)<br/>Narrow left sidebar = Z1 (Dual-Track + Lifecycle status)"]
@@ -130,6 +138,8 @@ flowchart LR
   top --> desk
   desk --- helper
 ```
+
+*Figure 2 — Conceptual workshop metaphor mapping Z1/Z2 orientation surfaces, the Z3 main work desk, and the Z4 AI companion helper inside one Adaptive Workspace (normative IA concept).*
 
 ---
 
@@ -152,13 +162,17 @@ flowchart LR
 | Platform capability | Zone | Phase |
 |---|---|---|
 | Workspace orientation and context preservation | Z1–Z2 | **Phase 1** |
-| Data / Information (evidence, provenance) | Feeds Insights in Z3 | **Phase 1** (foundation) |
+| Symbol and evidence intake | Z2 compact symbol picker/switcher; Z3 empty-state symbol prompt (when none attached), full symbol identity header, submission (manual, file, or link + metadata), basic accepted evidence, provenance and ingestion status | **Phase 1** (M-002 initiates; M-003 matures Insights) |
+| Data / Information (accepted evidence, provenance) | Feeds Insights in Z3; no accepted evidence before validation; simple user-ID scope pre-auth | **Phase 1** (foundation) |
 | AI companion | Z4 | **Phase 1** (companion only) |
 | Memory / proactive mentor | — | **Later** |
 
 ### 3.2 Domain flow across tracks
 
 ```mermaid
+---
+title: "Phase 1 Domain Flow Across Dual-Track Lanes and Decision Gate"
+---
 flowchart LR
   subgraph TrackA["Track A · Research Sandbox"]
     INS[Insights]
@@ -178,6 +192,8 @@ flowchart LR
   CASE["Optional Case binder"] -.->|"narrative thread, any time"| TH
   CASE -.-> PF
 ```
+
+*Figure 3 — Domain flow across Track A (Research Sandbox) and Track B (Execution Portfolio) gated by the Z3 Decision gate, showing Phase 1 scope alongside later Journal/Monitoring elements and the optional Case binder (Phase 1 target + later labels).*
 
 **Reading tip.** Multi-stance (Bull/Bear) sits inside the Thesis, not as a Dual-Track lane; Dual-Track is Sandbox vs Portfolio only. The Case is an optional binder, not a track and not the Position.
 
@@ -262,6 +278,9 @@ Snapshot release journey-v1.0.0 (2026-09-25); the [Live Figma page](https://www.
 ### 7.3 Annotated mapping
 
 ```mermaid
+---
+title: "Canonical Shell Region-to-Zone Mapping (W1)"
+---
 flowchart TB
   top["TOP CHROME = Z2 (context + utilities corner)"]
   subgraph row["MAIN ROW"]
@@ -273,6 +292,8 @@ flowchart TB
   left --- center
   center --- helper
 ```
+
+*Figure 4 — Annotated mapping linking the canonical W1 wireframe regions to zones Z1–Z4 under the locked layout anatomy (layout lock reference).*
 
 **One-liner.** Zones = stable product shape; §3 = domain placement on that shape; §7 = the shape drawn once so everyone draws the same product.
 
@@ -317,6 +338,8 @@ Frames and journeys that prove §7 and these decisions: [Journeys v1.0.0](./USER
 
 | Version | Date | Change |
 |---|---|---|
+| v1.0.4 | 2026-12-19 | Added explicit M-002 placement across Z2 (compact symbol picker/switcher, distinct from right-corner global utilities) and Z3 (empty-state symbol prompt, full symbol header, manual/file/link+metadata submission, provenance and ingestion outcomes); reconciled Product and Journey references. |
+| v1.0.3 | 2026-11-05 | Added the 2026-11-05 document baseline; no substantive IA change. |
 | v1.0.2 | 2026-10-19 | Terminology only: the product doc is now Product (Product Definition and Specification), so "Spec §" pointers read "Product §". Header Owner is now the Product Owner role. No IA or journey change. |
 | v1.0.1 | 2026-10-14 | Aligned to Spec v1.7.2: gate checklist meaning (Pass only when all mandatory items are met; Revise records Fail with unmet items; no Fail button); Fail keeps a Decision record, no Position; Monitoring is a Phase 1 light status on the Position (W6, Z3), not a Z3 stub, with full Monitoring in Phase 2. Frames unchanged. |
 | v1.0.0 | 2026-09-25 | Cleanup release. Canonical zone names (Z1 Left sidebar, Z2 Top chrome, Z3 Main workspace, Z4 AI companion) and track names. Zones renumbered §2.2–§2.7 with one normative layout lock (§2.6); Z2 described as context + utilities. Lifecycle shown as the 4 workspace stages (Spec §4.5 maps them). Ontology replaced by a pointer to Spec §4.6. §5 persona journeys replaced by a persona-coverage table (no J1–J3 IDs). §7.2 ASCII composite replaced by the W1 snapshot. §8 retitled "Decision log (resolved)" with dates. Traceability updated to Spec v1.7.0. Uniform header. |
@@ -326,4 +349,4 @@ Frames and journeys that prove §7 and these decisions: [Journeys v1.0.0](./USER
 
 ---
 
-*End of Conceptual IA Map · v1.0.3 · 2026-11-05*
+*End of Conceptual IA Map · v1.0.4 · 2026-12-19*

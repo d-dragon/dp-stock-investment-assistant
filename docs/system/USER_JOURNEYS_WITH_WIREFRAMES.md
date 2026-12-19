@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document | User Journeys with Wireframes · DP Stock-Investment Assistant |
-| Version | v1.0.4 |
-| Date | 2026-11-05 |
-| Status | Review · frames = snapshot release journey-v1.0.0 |
+| Version | v1.0.12 |
+| Date | 2026-12-19 |
+| Status | Review · W2b includes a proposed M-002 intake concept; frame snapshots remain journey-v1.0.0 |
 | Owner | Product Owner |
 | Maintainer | UX Designer |
-| Related | [Product v1.8.1](./PRODUCT_SPECIFICATION.md) · [IA map v1.0.3](./CONCEPTUAL_IA_MAP.md) · `frames.json` → Figma (Journeys v1.0.0) |
+| Related | [Product v1.8.5](./PRODUCT_SPECIFICATION.md) · [IA map v1.0.4](./CONCEPTUAL_IA_MAP.md) · `frames.json` → Figma (Journeys v1.0.0) |
 
 > **Purpose.** One PO-facing doc: the Phase 1 conceptual journeys for the Techno-Fundamental Investor (TFI) and the frames that make each step evaluable.  
 > **Not this doc:** pixel UI, components, routes, FE stack, Gen-UI widgets, Mentor, chart libraries.
@@ -35,6 +35,7 @@ Terms follow Product §0.2 (glossary). This doc defines no terms of its own.
 |---|---|
 | IDs (journeys, steps, branches, frames), ontology, flow logic | Markdown: Product > IA map > Journeys |
 | Frame layout, on-frame text, CTA labels, prototype links | `frames.json` → Figma |
+| M-002 intake concept below | Proposed journey detail only; not a locked frame, pixel specification, or acceptance contract |
 
 When the two disagree, fix the owner rather than the copy. ASCII frames are retired as of v1.0.0; the v0.8.2 ASCII frames remain in Appendix A for one version.
 
@@ -68,6 +69,9 @@ Every frame follows these rules; they are defined elsewhere and not restated her
 **Anchors.** Product §0.4 (Phase 1 cut line), §2.5 (Dual-Track), §4.6 (ontology). IA §2.6 (layout lock), §2.4 (chart lock), §3 (placement).
 
 ```mermaid
+---
+title: "J-TFI-1 & J-TFI-2 — Phase 1 TFI Journey Overview (Pass vs. Fail/Revise)"
+---
 flowchart LR
   S1["J-TFI-1.1 Insights<br/>W2b"] --> S2["J-TFI-1.2 Working Thesis<br/>W3b"]
   S2 --> S3["J-TFI-1.3 Decision gate<br/>W4"]
@@ -75,20 +79,162 @@ flowchart LR
   S3 -->|"Fail → Revise"| F["J-TFI-2<br/>back to Working Thesis"]
 ```
 
+*Figure 1 — End-to-end Phase 1 target journey across frames W2b, W3b, W4, and W6, showing promotion from Track A (Insights and Working Thesis) through the Decision gate to Track B (Position on Pass) or return via Revise (J-TFI-2 on Fail).*
+
 #### 2.1.1 Steps
 
 | Step | User intent | Product focus | Placement (zones) | Frame | Entry → Exit |
 |---|---|---|---|---|---|
-| **J-TFI-1.1** | Gather evidence on a symbol | Insights first; provenance; both tracks visible; no Position | Z2 symbol + Insights · Z1 A, > Insights · Z3 Insight + docked chart · Z4 | W2b | Open Workspace / pick symbol → Z3 CTA **Continue to Working Thesis** |
+| **J-TFI-1.1** | Add a Vietnam-listed symbol and gather evidence | Insights first; user-provided information may be submitted for ingestion; show basic accepted data with provenance or a stopped ingestion outcome; both tracks visible; no Position | Z2 symbol + Insights · Z1 A, > Insights · Z3 Insight + intake/evidence area + docked chart · Z4 | W2b (proposed intake concept below) | Open Workspace → find and add symbol to Insights → provide information manually, by machine-readable file, or by validated link + structured metadata → inspect basic accepted evidence/provenance or stopped ingestion outcome in Z3 → remain in Insights |
 | **J-TFI-1.2** | Form the Working Thesis with Bull/Bear | Multi-stance ≠ Dual-Track; still Track A; no Position | Z2 Working Thesis · Z1 A, > Thesis · Z3 Working Thesis + Multi-stance + docked chart · Z4 | W3b | From Insights → Z3 CTA **Go to Decision gate** |
 | **J-TFI-1.3** | Promote or revise | Checklist fixed at gate open; Pass available only when all mandatory items are met and creates a Position + Decision record; Revise records Fail, no Position; no Case is created | Z2 Decision gate · Z1 A, > Decision · Z3 checklist, chart yielded · Z4 | W4 | From Working Thesis → **Pass → Position** (J-TFI-1.4) or **Revise** (J-TFI-2) |
 | **J-TFI-1.4** | Work the Position on Track B | Portfolio hosts the Position; Thesis attached; Case chip only when Case-on | Z2 Position + Portfolio (+ Case chip) · Z1 B, > Portfolio · Z3 size / stop / levels · Z4 | W6 | Decision gate Pass → Position active (size, stop, carried levels) |
 
 **Step notes** (branches and out of scope):
-- **1.1:** may stay on Insights; screener entry is J-TFI-B1. A Case may be linked at any time (soft UX). Out of scope: FE pixels; treating the Case as required.
+- **1.1:** may stay on Insights; symbol entry here is not a watchlist or screener (J-TFI-B1 remains deferred). User-entered information, machine-readable files, or validated web-link references + structured metadata (no remote page scraping in M-002) are submitted to the governed data-ingress path; invalid or unreadable submissions are not presented as accepted evidence. Pre-defined providers run automatically; a source outside the list requires explicit user approval. M-002 initiates basic symbol-linked accepted evidence under simple user-ID isolation (pre-auth, with M-000 auth landing after M-002 and M-003 maturing Insights capture). A Case may be linked at any time (soft UX). Out of scope: locked FE pixels, remote web-page scraping, provider-list maintenance, file-format implementation detail, financial-accuracy scoring, and treating the Case as required.
 - **1.2:** may go back to Insights (prototype link, §2.4); optional Case link at Thesis (soft UX). Out of scope: Bull/Bear as separate tracks; Case = Thesis.
 - **1.3:** checklist payload = fundamental ↔ technical alignment, named levels, size vs book (peek only). Out of scope: silent risk mutation; a Case as the Pass result.
 - **1.4:** the Sandbox stays visible; Phase 1 shows only a light status cue on the Position (full Monitoring is Phase 2); UI may offer "Start a Case for this Position". Out of scope: the chart-anchor rule on Track B; the Case as an execution object.
+
+#### J-TFI-1.1 · M-002 intake detail (proposed)
+
+This is a product workflow for the M-002 scope recorded in [Product §5.3](./PRODUCT_SPECIFICATION.md#m-002). It shows the investor's path and the outcome in Z3; it does not prescribe an API, file format, schema, provider, or ELT-layer UI. The data-processing mechanism follows the accepted boundary in [ADR-SYS-004](../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md). The diagram and wireframe are proposals pending pitch shaping and, if needed, the UX-UI design loop; they do not change the IA layout lock or the existing Figma frame.
+
+The flow below focuses on **one user-submitted evidence attempt** from Insights and ends when basic accepted evidence and its provenance are inspectable in Z3, or when ingestion stops with a visible non-accepted outcome (`Needs attention` or `Rejected`, including an unresolved symbol or a rejected out-of-list source). Each submission attempt in M-002 is strictly **one-shot** (no in-flow resubmission or backend retry loop). Separately from user submissions, attaching a resolved Vietnam-listed symbol also enables governed automatic retrieval from pre-defined approved providers ([SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) P0; [SR-4.1.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) P1 secondary enrichment) with provenance.
+
+```mermaid
+---
+title: "J-TFI-1.1 — M-002 One-Shot Symbol & Evidence Intake Flow (Proposed)"
+---
+flowchart TD
+  A["Open Insights in Workspace"] --> B["Search & select Vietnam-listed symbol<br/>(Z2 compact picker or Z3 empty-state prompt)"]
+  B --> R{"Symbol unambiguously<br/>resolved?"}
+  R -->|"No"| U["Show unresolved-symbol feedback;<br/>stop without attaching symbol"]
+  R -->|"Yes"| C["Attach symbol & open Insights context in Z3<br/>(symbol header + docked chart)"]
+  C --> D["Enter manual info, upload machine-readable file,<br/>or enter web-link URL + structured metadata"]
+  D --> S{"Source in pre-defined<br/>approved list?"}
+  S -->|"Yes (automatic)"| E["Run governed ELT validation<br/>(no remote page scraping)"]
+  S -->|"No (out-of-list)"| AP{"User explicitly<br/>approves source?"}
+  AP -->|"Reject"| RJ["Show Rejected outcome (source not approved) in Z3;<br/>stop without accepted evidence"]
+  AP -->|"Approve"| E
+  E --> F{"Validation outcome"}
+  F -->|"Accepted"| G["Store basic accepted evidence with provenance<br/>(source, received time, source time if available, confidence)"]
+  G --> H["Display basic accepted evidence & provenance in Z3"]
+  F -->|"Needs attention"| NA["Show Needs-attention outcome & reason in Z3;<br/>stop without accepted evidence (one-shot)"]
+  F -->|"Rejected"| RV["Show Rejected outcome & reason in Z3;<br/>stop without accepted evidence (one-shot)"]
+```
+
+*Figure 2 — Proposed M-002 user workflow for J-TFI-1.1: Vietnam-listed symbol resolution, one-shot evidence submission (manual entry, machine-readable file, or link URL with structured metadata), conditional out-of-list source approval, and terminal Z3 outcomes (Accepted, Needs attention, or Rejected).*
+
+Purpose: show the proposed one-shot M-002 interaction between user actions, Z2/Z3 workspace surfaces, source approval, governed ingestion, and visible Z3 outcomes (automatic approved-provider retrieval runs alongside symbol attachment under SR-4.1.1/4.1.2 and is omitted from this user-submission sequence for clarity). It is a journey proposal, not an API sequence or implementation contract.
+
+```mermaid
+sequenceDiagram
+  title J-TFI-1.1 — M-002 Workspace-to-Ingestion Interaction Sequence (Proposed)
+  autonumber
+  actor User
+  participant Z2 as Z2 Compact Symbol Switcher
+  participant Z3 as Z3 Insights Workspace
+  participant Data as ELT Ingestion Pipeline
+  participant Store as Basic Accepted Evidence Store
+
+  User->>Z2: Search/select symbol (or via Z3 empty-state prompt)
+  Z2->>Data: Resolve symbol against Vietnam-listed symbol list
+  alt Symbol unresolved or ambiguous
+    Data-->>Z3: Unresolved-symbol outcome
+    Z3-->>User: Show unresolved feedback (no symbol attached)
+  else Symbol resolved
+    Data-->>Z3: Resolved symbol identity
+    Z3-->>User: Show symbol header, docked chart, and intake controls
+    User->>Z3: Submit manual entry, machine-readable file, or link URL + structured metadata
+    Z3->>Data: Check source policy (pre-defined vs out-of-list)
+    alt Out-of-list source
+      Data-->>Z3: Awaiting explicit source approval
+      Z3-->>User: Prompt to approve or reject out-of-list source
+      User->>Z3: Approve or reject source
+      opt Source rejected by user
+        Z3-->>User: Show Rejected outcome (source unapproved) and stop without accepted evidence
+      end
+    end
+    opt Pre-defined source or user-approved out-of-list source
+      Z3->>Data: Validate submission (format / URL+metadata without remote scraping)
+      alt Outcome = Accepted
+        Data->>Store: Persist basic accepted evidence + provenance (owner-ID partitioned)
+        Store-->>Z3: Normalized record, source, received time, source time (if available), confidence
+        Z3-->>User: Display Ready state with preview and vi-VN formatted provenance
+      else Outcome = Needs attention or Rejected
+        Data-->>Z3: Non-accepted outcome (Needs attention or Rejected) + reason
+        Z3-->>User: Display stopped outcome and reason (not shown as accepted evidence)
+      end
+    end
+  end
+```
+
+*Figure 3 — Proposed M-002 one-shot sequence across the Investor, Z2 compact symbol switcher, Z3 Insights workspace, ELT ingestion pipeline, and basic accepted-evidence store (journey-level proposal; automatic approved-provider retrieval omitted for clarity).*
+
+The interaction evaluates one symbol and one user-evidence submission attempt at a time. M-002 ends either with basic accepted evidence and provenance visible in Z3, or with a stopped one-shot outcome (`Needs attention` or `Rejected`) that identifies why the submission was not accepted (with no in-flow resubmission transition). AI explanation and the Working Thesis transition are later workflow steps.
+
+The baselined SRS lines below govern M-002's J-TFI-1.1 scope (slice-level acceptance scenarios remain for pitch and slice specification):
+
+| SRS item | Contribution to J-TFI-1.1 | Coverage boundary |
+|---|---|---|
+| [SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) | Current market-data retrieval for a selected symbol (P0) | External-provider retrieval is admitted only through the Vietnam-first source policy |
+| [SR-4.1.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) | Fundamental data retrieval (P1 secondary enrichment in M-002) | Provider retrieval remains separate from direct user submission and must preserve attribution |
+| [SR-4.2.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-2-1) | Search, resolve and attach a symbol to the active Insights work item (P0) | Unambiguous resolution from the pre-defined symbol list and attachment to Insights |
+| [SR-4.4.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-1) | Vietnam-first, approved-provider ingestion (P0) | Separates pre-defined automatic sources from explicit out-of-list user approval |
+| [SR-4.4.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-2) | Provenance and confidence for provider or approved user-provided ingress (P0) | Records source, mandatory received/ingestion time, available source/observation time (never invented), and confidence (machine-readable payload/file or validated link + structured metadata, no scraping) |
+| [SR-4.4.3](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-3) | Provenance shown in the active Insights view (P0) | Displays source, received time, available source/observation time (vi-VN formatted), and confidence; non-accepted submissions show outcome only |
+| [SR-4.4.4](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-4) | Direct/manual, file, or link+metadata submission with accepted/rejected/needs-attention outcome (P0) | Validated without remote web-page scraping; only accepted items persist as evidence |
+| [SR-9.1.3](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3) | Basic accepted-evidence record for an attached symbol (P0) | Fully scoped to M-002 (stores/lists basic symbol-linked evidence); matured Insights capture & curation remain SR-9.1.1 in M-003 |
+| [SNR-3.2.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2) | Pre-auth owner-identifier partitioning (P0) | Fully scoped to M-002 (simple unauthenticated user-ID partitioning); authenticated isolation remains SNR-3.2.1 in M-000 Pitch A |
+| [SNR-3.3.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-3-1) | API-boundary input validation and sanitization (P0) | Validates and sanitizes manual entries, uploaded files, and submitted URLs/metadata |
+| [SNR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-4-1-1) | Schema validation at ingress and persistence (P0) | Enforces machine-readable format or link+metadata checks and required persisted evidence/provenance/owner fields |
+
+For M-002, SR-4.2.1 covers symbol resolution and attachment; SR-4.4.1 covers approved/out-of-list source selection; SR-4.4.2–4.4.4 and SNR-4.1.1 (P0) cover provenance, confidence, validation and submission outcomes; SR-9.1.3 covers basic symbol-linked accepted-evidence records (fully scoped to M-002, while SR-9.1.1 matures Insights in M-003); and SNR-3.2.2 + SNR-3.3.1 cover pre-auth simple user-ID partitioning and input validation (while SNR-3.2.1 authenticated isolation stays in M-000 Pitch A, landing after M-002). OI-6 is resolved: Phase 1 confidence is positive when a payload/file is valid and machine-readable (such as JSON or Excel/spreadsheet formats) or when a web link passes URL validation with required user-supplied structured metadata (stored as a link reference without remote page scraping). Provider sources come from a pre-defined list; a source outside that list requires explicit user approval. Licensing and redistribution terms are deferred and are not an M-002 implementation gate.
+
+Purpose: show a provisional W2b content arrangement for M-002 while preserving the locked zone anatomy; this is not a design lock.
+
+```mermaid
+---
+title: "Frame W2b — Provisional M-002 Insights Zone & Content Arrangement (Proposed)"
+---
+flowchart TB
+  Z2["Z2 Top chrome<br/>Compact symbol picker/switcher · Insights cue · utilities corner"]
+  subgraph work["Adaptive Workspace"]
+    direction LR
+    Z1["Z1 Left sidebar<br/>Track A active · Insights stage"]
+    subgraph Z3["Z3 Main workspace · W2b proposed content"]
+      direction TB
+      Head["Symbol identity (or empty-state symbol picker prompt)<br/>Company · ticker · market"]
+      Actions["Add information<br/>Manual entry · file upload · link + metadata"]
+      Approval["Out-of-list source approval (conditional)<br/>Explicit approve / reject before validation"]
+      Status["Ingestion outcome (one-shot)<br/>Processing · Ready (accepted) · Needs attention · Rejected"]
+      Evidence["Basic accepted evidence<br/>Data preview · source · source time (if available) · received time (vi-VN)<br/>Confidence: valid machine-readable or link + metadata"]
+      Chart["Docked price chart<br/>Sandbox market anchor"]
+      Head --> Actions --> Approval --> Status --> Evidence --> Chart
+    end
+    Z4["Z4 AI companion<br/>Supporting context; not the source of truth"]
+  end
+  Z2 --> Z1
+  Z2 --> Z3
+  Z1 --- Z3
+  Z3 --- Z4
+```
+
+*Figure 4 — Proposed W2b content arrangement for M-002 inside the locked Z1–Z4 Adaptive Workspace anatomy, placing symbol identity, intake actions, conditional source approval, one-shot ingestion status, basic accepted evidence with `vi-VN` provenance, and the docked price chart in Z3 (provisional concept, not a design lock).*
+
+The proposed display states are intentionally outcome-oriented, not design acceptance:
+
+| State | Z3 treatment in the concept | Open design/requirement question |
+|---|---|---|
+| No submission yet | Keep the attached symbol header and chart (or empty-state symbol prompt if none attached, plus unresolved feedback on invalid symbol); offer manual entry, file upload, or link + metadata | Which input fields, file types, and required link-metadata fields are in the first slice? |
+| Awaiting source approval | Pause before validation when the source is outside the pre-defined approved list; prompt the user to explicitly approve or reject that source | What source details are shown in the approval prompt, and does approval apply per submission only? |
+| Processing | Show that validation/ingestion is in progress and not yet available as accepted evidence | Is processing synchronous or asynchronous, and can an in-flight submission be cancelled? |
+| Ready (Accepted) | Show the accepted evidence preview with source, received time, source/observation time when available (`vi-VN` formatted), and positive confidence; retain the chart anchor | Which provenance fields are mandatory vs optional in the display card? |
+| Needs attention | Stop without accepting as evidence; explain what is incomplete or inconsistent (one-shot outcome; no in-flow resubmit loop) | Which validation cases classify as `Needs attention` vs `Rejected`? |
+| Rejected | Stop without accepting as evidence; explain why the source or payload was rejected (unapproved out-of-list source, unsupported/unreadable file, or invalid URL/schema; one-shot outcome) | Which rejection reasons and error codes are surfaced to the user? |
+
+**Unresolved before slice specification:** supported symbol universe and duplicate behaviour; manual-input fields, accepted file formats, and required structured metadata fields for web-link references; who supplies/attests source attribution; ELT validation and partial-failure semantics; ingestion completion/cancellation; exact provenance fields and display labels; the pre-defined provider list; and the exact source approval interaction. OI-6 confidence (machine-readable payloads/files or validated link reference + structured metadata, without remote scraping), pre-auth simple user-ID partitioning (SNR-3.2.2), basic evidence records vs M-003 maturation (SR-9.1.3 vs SR-9.1.1), and the SRS requirement baseline (SR-4.2.1, SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.2.2, SNR-3.3.1, SNR-4.1.1 P0) are resolved. Licensing and redistribution are deferred and are not acceptance criteria for M-002. These remaining items are `[NEEDS CLARIFICATION]`, not implied acceptance criteria.
 
 **Soft UX lean (not ontology).** The UI may offer a Case link at Thesis or after Pass ("Start a Case for this Position", or attach the Position to an existing Case). Optional only.
 
@@ -164,7 +310,7 @@ Frames prove the IA map; they do not define a second zone map. Each frame shows 
 
 ![W2b · Insights with docked price chart in Z3 and the Continue to Working Thesis CTA](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2b.png)
 
-- **Intent:** Sandbox Z3 = docked price chart plus the active Insight Core; the chart is a market anchor, not a Core domain.
+- **Intent:** Sandbox Z3 = docked price chart plus the active Insight Core; the chart is a market anchor, not a Core domain. The proposed M-002 intake and evidence arrangement is described in §2.1.1; this existing snapshot does not contain it.
 - **Serves:** J-TFI-1.1 and J-TFI-2.1 (default frame; flow start).
 
 ### 3.5 W3 · Working Thesis + Multi-stance (no-chart variant)
@@ -246,6 +392,9 @@ A PO can answer from this doc alone:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.0.12 | 2026-12-19 | Reconciled J-TFI-1.1 with M-002, IA v1.0.4 and SRS 0.3.7: aligned flowchart, sequence diagram, W2b provisional wireframe and 6-state table around one-shot user submission (no resubmit loop; provider fetch noted separately), Z2 compact symbol switcher + Z3 empty-state prompt, out-of-list source approval, `Accepted`/`Needs attention`/`Rejected` outcomes, mandatory received time + available source time (`vi-VN`), standalone **SR-9.1.3** / **SNR-3.2.2**, and web-link reference + structured metadata ingress (no scraping). Updated related-document versions. |
+| v1.0.11 | 2026-12-19 | Aligned the J-TFI-1.1 SRS coverage table with SRS 0.3.7, including SR-4.2.1 and SR-4.4.4; removed obsolete unresolved wording and the M-002 Continue-to-Thesis wireframe element. |
+| v1.0.10 | 2026-12-19 | Updated J-TFI-1.1 finishing states to accepted evidence visible in Z3 or stopped with an ingestion outcome, removing the Working Thesis and resubmission transition from M-002. |
 | v1.0.3 | 2026-10-19 | Terminology only: the product doc is now Product (Product Definition and Specification), so "Spec §" pointers read "Product §". Header Owner is now the Product Owner role. No IA or journey change. |
 | v1.0.2 | 2026-10-14 | Aligned to Spec v1.7.2: W4 checklist meaning; Fail keeps a Decision record, no Position; Phase 1 Monitoring is a light status cue on the Position (J-TFI-1.4, W6). Frames unchanged; see backlog #3. |
 | v1.0.1 | 2026-10-08 | Fail wording aligned to Phan's 2026-10-08 decision: Fail keeps a Decision record (outcome Fail) and creates no Position (§3.7 W4 intent, §5). Frames unchanged. |
@@ -416,4 +565,4 @@ Kept for one version for reference only; superseded by §3 and removed in the ne
 
 ---
 
-*End of User Journeys with Wireframes · v1.0.4 · 2026-11-05*
+*End of User Journeys with Wireframes · v1.0.12 · 2026-12-19*

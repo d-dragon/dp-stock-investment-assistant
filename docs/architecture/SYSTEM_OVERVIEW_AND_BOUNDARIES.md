@@ -6,14 +6,14 @@
 |---|---|
 | Document | System architecture description |
 | Path | `docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md` |
-| Version | 0.8.9 |
-| Date | 2026-11-13 |
-| Status | Local working draft. Not committed. Builds on v0.8.3, on v0.6 committed at `59e26e0`. |
+| Version | 0.8.10 |
+| Date | 2026-12-19 |
+| Status | Local working draft. Not committed. Builds on v0.8.9, on v0.6 committed at `59e26e0`. |
 | Standards stance | **Aligned** to ISO/IEC/IEEE 42010. Not a certification claim. |
 | Shape | Same architecture-description shape as the [agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md): entity, stakeholders, viewpoints, views, correspondences, rationale. |
-| Target horizon | **Phase 1** of [Spec §3.4 Phase boundaries](../system/PRODUCT_SPECIFICATION.md#34-phase-boundaries). Later phases appear only as labels marked "future". |
+| Target horizon | **Phase 1** of [Product §3.4 Phase boundaries](../system/PRODUCT_SPECIFICATION.md#34-phase-boundaries). Later phases appear only as labels marked "future". |
 | arc42 owned here | §1.2 Quality goals, §2 Constraints, §3 Context and scope, §4 Solution strategy, §5 Building blocks at system level, plus a system-level runtime view, cross-cutting list, and risk list. See §1.7. |
-| Product input, frozen | [Spec v1.7.2](../system/PRODUCT_SPECIFICATION.md), [IA map v1.0.1](../system/CONCEPTUAL_IA_MAP.md), [Journeys v1.0.2](../system/USER_JOURNEYS_WITH_WIREFRAMES.md), under `docs/system/`. |
+| Product input, frozen | [Product v1.8.5](../system/PRODUCT_SPECIFICATION.md), [IA map v1.0.4](../system/CONCEPTUAL_IA_MAP.md), [Journeys v1.0.12](../system/USER_JOURNEYS_WITH_WIREFRAMES.md), [Master System SRS 0.3.7](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md), under `docs/system/`. |
 | Governing references, not copied | [Agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md). [Frontend ADR-001](../domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md) and [ADR-002](../domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md). [Data-pipeline ELT proposal](../research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md). |
 
 ## 1. Architecture description overview
@@ -28,7 +28,7 @@ It follows the [agent architecture description](../domains/agent/ARCHITECTURE_DE
 
 ### 1.2 Quality goals
 
-**Prerequisite, not a ranked goal: identity.** Every Phase 1 Core write belongs to one verified user, so the gate and the Core modules are built only after [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) decides how the Backend establishes the user. Today: not met; identity is a caller-set `X-User-ID` header.
+**Prerequisite, not a ranked goal: identity.** Every matured Phase 1 Core write belongs to one verified user, so the gate and matured Core modules close only after [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) authenticated identity lands under Milestone M-000 Pitch A ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)). Pre-auth Data Hub intake (Milestone M-002) operates initially with simple unauthenticated user-identifier partitioning ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2)) until M-000 closes full authenticated isolation. Today: not met; identity is a caller-set `X-User-ID` header.
 
 Proposed, owner to confirm. Ranked. Each goal comes from the [Spec §1.5 Product principles](../system/PRODUCT_SPECIFICATION.md#15-product-principles) or [Spec §3.5 Integration and trust boundaries](../system/PRODUCT_SPECIFICATION.md#35-integration--trust-boundaries). Each is written as a scenario: stimulus, response, measure.
 
@@ -80,7 +80,7 @@ It does not replace:
 | Phase 1 timeline | Owner to supply |
 | Team capacity | Owner to supply |
 | LLM budget | Owner to supply |
-| Market data licensing | Persisted vendor data must be licensed for that use; yfinance's terms are personal use only. [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md) |
+| Market data sourcing & licensing | Automatic ingestion uses a pre-defined approved Vietnam-first provider list; out-of-list sources require explicit user approval per source or submission. Provider licensing and redistribution terms are deferred as a Phase 1 delivery gate while keeping existing legal obligations intact (yfinance remains personal-use/dev only). [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md) |
 | Regulatory posture: the system advises, it does not trade | [Spec §3.3 Scope](../system/PRODUCT_SPECIFICATION.md#33-in-scope-vs-out-of-scope) |
 | One deployable shell and one adaptive workspace, not separately deployed frontends | [Frontend ADR-001](../domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md), [IA §2.6 Layout lock](../system/CONCEPTUAL_IA_MAP.md#26-layout-lock-normative) |
 | Existing stack: React and TypeScript, Python and Flask, MongoDB, Redis | §4.6 |
@@ -193,11 +193,13 @@ C4Context
     Rel(dpstock, tv, "Requests chart pictures")
 ```
 
+*Figure 1 — C4 Level 1 system context (Phase 1 target): external actors and Phase 1 neighbouring systems interacting with DP Stock across advisory AI, Vietnam-first market/news provenance, and chart visualization boundaries.*
+
 | Neighbour | Direction | What crosses the boundary | Authority | Phase | Today |
 |---|---|---|---|---|---|
-| Investor | In and out | Work on Insights, Working Thesis, the gate, Positions; chat with the AI Companion | The user owns all investment meaning ([Spec §4.7](../system/PRODUCT_SPECIFICATION.md#47-core-invariants) #2) | Phase 1 | Chat only |
+| Investor | In and out | Work on Insights (including symbol attachment and user-provided supporting information: manual entry, machine-readable files, or validated web-link references + structured metadata), Working Thesis, the gate, Positions; chat with the AI Companion | The user owns all investment meaning ([Spec §4.7](../system/PRODUCT_SPECIFICATION.md#47-core-invariants) #2) | Phase 1 | Chat only |
 | AI Model Providers | Out and in | Context out; reasoning and drafts in | Advisory. Never a source of market facts | Phase 1 | Present |
-| Market Data Providers | In | Prices, history, fundamentals | Evidence. Attributed, licence-aware, freshness-checked | Phase 1 | Partial. The live read is Yahoo Finance; the Vietnam provider path stamps policy but does not fetch |
+| Market Data Providers | In | Prices, history, fundamentals (Vietnam-first pre-defined approved list automatically; out-of-list sources only after explicit user approval per [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)) | Evidence. Attributed, provenance-stamped, confidence-checked | Phase 1 | Partial. Today's live read is direct Agent tool fetch (Yahoo Finance / Alpha Vantage — current-state legacy; future work routes through the Backend/Data ingestion & read boundary) |
 | News & Filings Sources | In | Articles, disclosures | Evidence with provenance | Phase 1 | Absent. Schema only |
 | TradingView | In | Chart payloads | Visualization provenance only, never financial truth | Phase 1 | Present in chat; the UI shows no chart |
 | Broker / Portfolio Sources | In | Positions, fills | External record of holdings | Future | Absent |
@@ -227,15 +229,17 @@ C4Container
     System_Ext(news, "News & Filings Sources", "Outside the system")
     System_Ext(tv, "TradingView", "Outside the system")
 
-    Rel(investor, fe, "Uses", "Workspace")
-    Rel(fe, be, "Calls", "HTTPS and server-sent events")
+    Rel(investor, fe, "Uses", "Workspace & evidence submission")
+    Rel(fe, be, "Calls", "HTTPS (JSON / multipart) and SSE")
     Rel(be, mongo, "Reads and writes", "Repository")
     Rel(be, redis, "Caches live reads")
     Rel(be, models, "Requests reasoning")
-    Rel(be, market, "Reads", "Tool read")
+    Rel(be, market, "Ingests & reads", "Governed ELT pipeline / tool read")
     Rel(be, news, "Reads", "Ingest with provenance")
     Rel(be, tv, "Requests", "Chart payload")
 ```
+
+*Figure 2 — C4 Level 2 container view (Phase 1 target): Frontend, Backend (hosting Core modules and the in-process Agent), MongoDB system of record, Redis live-read cache, and governed external integrations including ELT ingestion.*
 
 | Container | Owns | Must not | Today |
 |---|---|---|---|
@@ -250,15 +254,16 @@ C4Container
 
 | From | To | Interface | What crosses it |
 |---|---|---|---|
-| Investor | Frontend | Workspace | One shell |
-| Frontend | Backend | HTTPS and server-sent events | API calls and the companion stream. Not Socket.IO |
+| Investor | Frontend | Browser workspace (HTTP / SSE) | One shell; symbol attachment and user-submitted evidence (manual entry, machine-readable files, or validated link + structured metadata) |
+| Frontend | Backend | HTTPS (JSON / multipart) and SSE (`text/event-stream`) | REST API calls, user evidence submissions, and the companion stream. Socket.IO WebSocket is current-state legacy being retired ([Frontend ADR-002](../domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md)) |
+| Application services | Ingestion pipeline | In-process / Backend-Data boundary | User-submitted evidence and approved Vietnam-first provider payloads validated and persisted with provenance (no remote web-page scraping in Phase 1; [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)) |
 | Application services | Agent | In-process advice request | One turn. Never a Core write |
 | Agent | Core modules | Governed tools | Reads; its outputs reach Core only through application services |
-| Backend | MongoDB | Repository | Records; only application services write Core |
-| Backend | Redis | Cache | Live reads |
-| Agent | AI Model Providers | API calls: Completion, Reponse, Web Search,... | Reasoning, advice only |
-| Agent | Market Data Providers, TradingView | Tool read | Facts with provenance; chart pictures as visualization only |
-| Application services | News & Filings Sources | Ingest | Evidence with provenance |
+| Backend | MongoDB | TCP / Repository | System-of-record persistence; only application services and the governed ingestion pipeline write Core/evidence records |
+| Backend | Redis | TCP / Cache | Live-read caching |
+| Agent | AI Model Providers | HTTPS API calls (OpenAI, xAI Grok via model factory) | Completion, reasoning, advice only |
+| Ingestion pipeline | Market Data Providers, News & Filings | HTTPS ingest | Vietnam-first pre-defined approved providers (automatic) or user-approved out-of-list sources, stored with source, timestamp and ingress confidence |
+| Agent | Market Data Providers, TradingView | HTTPS tool read | Direct financial-API tool calls (Yahoo Finance, Alpha Vantage) are **current-state legacy** (future alignment routes Agent market/evidence access through the governed Backend/Data pipeline and read boundary); TradingView chart payloads remain visualization only |
 
 **Dependency rules, target.** Enforcement tests are follow-ups of [ADR-SYS-002](./DECISIONS/ADR-SYS-002-DECISION-GATE.md).
 
@@ -296,25 +301,32 @@ The blocks are split so that presentation, authority over Core, reasoning, data 
 | Who the caller is and what they may touch | API edge and identity | Applied once per request. No other block repeats or widens it. |
 | Core rules and every Core write | Orchestration services and Core modules | A write happens only on a user action or through an admitted Agent output path below. |
 | Decision and Position | Investment Core modules, at the Decision gate | Written only at the gate, after the user confirms. Never by the Agent. |
-| Data collection | Agent, through the ingestion pipeline | Collected data enters with provenance and stays data, never instructions. Ingestion is an admitted write path. Phase 1 target. |
+| User & provider evidence ingress | Orchestration services and Ingestion pipeline | Validates manual entries, machine-readable files, validated web-link references + structured metadata (no remote scraping), and approved/user-approved provider fetches; persists only accepted evidence with provenance ([ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)). Phase 1 target (M-002). |
+| Agent data collection | Agent, through the ingestion pipeline | Collected data enters with provenance and stays data, never instructions. Direct Agent external-API fetches today are legacy; future work routes collection and reads through the governed Backend/Data pipeline. |
 | Analysis and reports | Agent | Saved through the application services, tagged AI-assisted, never evidence on their own. Phase 1 target; today analysis is returned in chat only. |
 | Generated UI | Agent proposes, Frontend renders | Renders only inside existing zones (Z4, or a draft in Z3) and is checked before it is shown. A Z3 draft becomes a Core object only through a user action. Future; outside Phase 1 ([IA §1.2](../system/CONCEPTUAL_IA_MAP.md)). |
-| Provider choice and licensing | Governed tool boundary, ingestion pipeline | Never visible to the model as a provider list. |
+| Provider choice and source approval | Governed tool boundary, ingestion pipeline | Pre-defined approved provider list runs automatically; out-of-list sources require explicit user approval ([ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)). Never chosen freely by the model. |
 
 ```mermaid
-flowchart LR
-  FE[Workspace shell] -->|request| EDGE[API edge and identity]
+---
+title: "Logical Building Blocks — Control, Ingress, and Admitted Write Paths (Phase 1 Target + Future Agent Collection)"
+---
+flowchart TB
+  FE[Workspace shell] -->|request / user evidence| EDGE[API edge and identity]
   EDGE --> ORC[Orchestration services]
   ORC -->|assist request| AG[AI Companion]
   ORC -->|user action, Core rules| CORE[Investment Core modules, incl. Decision gate]
+  ORC -->|user & approved-provider ingress| ING[Ingestion pipeline]
   AG -->|governed tools| TB[Governed tool boundary]
   AG -.->|proposed outputs: reports, drafts| ORC
   TB -.->|read| CORE
-  TB -->|collect| ING[Ingestion pipeline]
+  TB -->|collect: future target| ING
   CORE --> SOR[(System of record)]
   ING --> SOR
   TB --> C[(Cache)]
 ```
+
+*Figure 3 — Logical responsibility and write-admission boundaries (mixed Phase 1 target and future target): user and approved-provider ingress enters the Ingestion pipeline through Orchestration services (M-002 Phase 1 target), Core writes pass only through Orchestration/Core rules, and Agent-driven collection via the governed tool boundary is marked as a future target.*
 
 **Agent write rule (the one home).** The Agent writes nothing directly. Its only write paths are collect (through the ingestion pipeline), save report and propose draft (through the application services). Each has its own admission rule, recorded with [ADR-SYS-002](./DECISIONS/ADR-SYS-002-DECISION-GATE.md) and needed in Phase 1. Decision and Position are written only at the gate after the user confirms. §4.2 and §4.9 link here. **Today** the Agent has four read-only tools (symbol price, Vietnam market data, reporting, TradingView link) and three response formats, and it writes nothing.
 
@@ -329,6 +341,9 @@ flowchart LR
 | Persistence | System of record, cache | Stores. Reached only through repositories and the cache interface. |
 
 ```mermaid
+---
+title: "Logical Layering — Downward Dependency Direction (Phase 1 Target)"
+---
 flowchart TD
   P[Presentation] --> A[Application]
   A --> D[Business rules]
@@ -337,6 +352,8 @@ flowchart TD
   D --> S[Persistence]
   I --> S
 ```
+
+*Figure 4 — Five-layer dependency model (Phase 1 target): Presentation, Application, Business rules, Integration, and Persistence, enforcing downward-only dependencies and read-port isolation between Integration and Business rules.*
 
 Dependencies point down only. Dependency rules 1 to 5 above are this picture applied to the Agent and Core.
 
@@ -353,6 +370,11 @@ Dependencies point down only. Dependency rules 1 to 5 above are this picture app
 
 The proposal's gold layer names session analyses, idea records, and vector memory as marts. This architecture does not accept that naming: those records are not a Working Thesis, a Position, or an Insight. Vector memory stays after Phase 1. ADR-SYS-004 adopts the pipeline with this naming excluded.
 
+**Phase 1 ingress rules ([ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md), amended 2026-12-19):**
+- **Source admission:** automatic ingestion uses a pre-defined Vietnam-first approved provider list; any source outside that list requires explicit user approval per source or submission.
+- **Ingress confidence:** positive confidence at Phase 1 means either (a) a provider payload, structured manual entry, or uploaded file is valid and machine-readable in an accepted format (such as JSON or Excel/spreadsheet formats), or (b) a web-link submission passes URL validation and carries required user-supplied structured metadata (stored as a link reference without remote page scraping). It does not assert financial accuracy.
+- **Owner partitioning:** pre-auth symbol-linked basic accepted evidence ([SR-9.1.3](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3)) partitions records by a simple unauthenticated user identifier ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2)) until authenticated `sub` isolation ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)) closes under M-000.
+
 ### 4.4 Process view
 
 Drawn at system level. The [runtime document](./RUNTIME_AND_INTEGRATION_FLOWS.md) owns the step-by-step.
@@ -362,6 +384,9 @@ Drawn at system level. The [runtime document](./RUNTIME_AND_INTEGRATION_FLOWS.md
 **Phase 1 target.** The Research Sandbox holds the Working Thesis. The Decision gate is the only way out. Pass creates a Position on the Execution Portfolio, and the Thesis remains why we hold. Fail writes a Decision record and no holding; Revise is the path back to the thesis after Fail. Pass writes its Decision record and creates the Position in one atomic step (goal 1). Only Pass creates a Position. Fail is an outcome, not a button. Case is optional and is not created by Pass. See [Spec §4.6](../system/PRODUCT_SPECIFICATION.md#46-decision-gate-and-object-ontology-normative), [J-TFI-1](../system/USER_JOURNEYS_WITH_WIREFRAMES.md#21-j-tfi-1--pass--position-on-portfolio-primary) and [J-TFI-2](../system/USER_JOURNEYS_WITH_WIREFRAMES.md#22-j-tfi-2--fail--revise--working-thesis-no-position).
 
 ```mermaid
+---
+title: "Decision Gate Lifecycle — Research Sandbox to Execution Portfolio (Phase 1 Target)"
+---
 flowchart LR
     Sandbox["Research Sandbox\nWorking Thesis"]
     Gate["Decision gate"]
@@ -376,10 +401,13 @@ flowchart LR
     Fail -- "Revise" --> Sandbox
 ```
 
+*Figure 5 — System-level Decision gate process flow (Phase 1 target): atomic Decision record and Position creation on Pass, versus Decision record persistence without a Position and return via Revise on Fail.*
+
 **Today.** A chat turn. Nothing in that turn creates a Position.
 
 ```mermaid
 sequenceDiagram
+    title Current-State Chat Turn and Direct Agent Tool Read (Today)
     actor Investor
     participant Frontend
     participant Backend
@@ -395,6 +423,8 @@ sequenceDiagram
     Backend-->>Frontend: Server-sent events
     Note over Investor,Backend: No Position is created
 ```
+
+*Figure 6 — Current-state runtime chat turn ("Today" at baseline): HTTPS/SSE advice request with legacy direct Agent market-data tool read and LLM completion, creating no Core objects or Positions.*
 
 ### 4.5 Patterns applied
 
@@ -491,6 +521,7 @@ The Investor as user signs in through an identity provider (IdP) with OpenID Con
 
 ```mermaid
 sequenceDiagram
+  title OIDC Authorization-Code Sign-In (PKCE) and Request Verification (Phase 1 Target — M-000)
   actor I as Investor
   participant F as Frontend
   participant P as Identity Provider
@@ -506,6 +537,8 @@ sequenceDiagram
   B-->>F: 200, or 401 / 403 / 404
 ```
 
+*Figure 7 — Target authentication and authorization sequence (Phase 1 target, delivered in M-000 after M-002): OIDC authorization-code flow with PKCE via the Identity Provider, followed by Backend token verification, role-permission check, and owner (`sub`) enforcement.*
+
 Roles and the identity provider (Auth0) are architecture-derived, not Spec names. The Backend application layer makes two checks once per request, in this order. First, the user's role must grant the permission the call needs, such as `thesis:write`. Second, the record's owner must equal `sub`, the user id in the token. A role never grants access to another user's records. Agent tools do not repeat these checks. They receive the caller's `sub` from the Backend.
 
 | Role | Permissions (examples) | Scope |
@@ -516,6 +549,9 @@ Roles and the identity provider (Auth0) are architecture-derived, not Spec names
 | external agent (future) | `research:read`, `proposal:create`, never `decision:write` | Its own delegated, audience-bound token; [ADR-SYS-005](DECISIONS/ADR-SYS-005-EXTERNAL-AI-AGENT-ACCESS.md) |
 
 ```mermaid
+---
+title: "Verified User Context Propagation Across Backend, Agent, and Storage (Phase 1 Target — M-000)"
+---
 flowchart LR
   F[Frontend] -- Bearer JWT --> B[Backend: authN and authZ]
   P[Identity Provider] -. Signing keys .-> B
@@ -523,6 +559,8 @@ flowchart LR
   A -- "Read-only tools, as the user" --> B
   B --> M[(MongoDB, scoped by sub)]
 ```
+
+*Figure 8 — Target identity propagation boundary (Phase 1 target, M-000): the Backend verifies Identity Provider signing keys and scopes both in-process Agent read-only tool execution and MongoDB persistence to the authenticated user (`sub`).*
 
 The Agent holds no token and no rights of its own. It always acts as the calling user, and every Core write still passes the gate with the user's confirmation.
 
@@ -622,3 +660,4 @@ Anything else waits.
 | 0.8.7 | 2026-11-13 | Local only. §7 sentence: Frontend ADR-003, 004, 005 and 007 Accepted; ADR-006 stays Proposed (future). |
 | 0.8.8 | 2026-11-13 | Local only. §7 sentence adds Frontend ADR-008 (Accepted). |
 | 0.8.9 | 2026-11-13 | Local only. ADR-SYS-001 token storage accepted (Backend-for-Frontend, HttpOnly cookie): identity-and-access text and decision index updated. |
+| 0.8.10 | 2026-12-19 | Local only. Absorbed technical container/interface topology and legacy-vs-target external data flows from Master System SRS §4.2–§4.3; aligned §1.2, §1.5, §4.1–§4.3 with amended ADR-SYS-004 (Vietnam-first approved provider list + user approval, user manual/file/link+metadata ingress without remote scraping, deferred licensing gate) and M-002 pre-auth simple owner-ID partitioning (SNR-3.2.2); marked direct Agent financial-API tool fetch and Socket.IO as current-state legacy; updated product/SRS input versions. |

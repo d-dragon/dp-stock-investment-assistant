@@ -171,8 +171,8 @@ srs_documents:
     reverse_output: docs/domains/agent/SRS_SPEC_TRACEABILITY.md
   system:
     path: docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md
-    version: "0.3.3"
-    last_updated: 2026-11-13
+    version: "0.3.7"
+    last_updated: 2026-12-19
     reverse_output: docs/system/SRS_SPEC_TRACEABILITY.md
 
 status_rules:
@@ -1584,7 +1584,7 @@ features:
         - specs/004-m000-b-frontend-foundation-core/.verify-done
     srs_mapping:
       srs: system
-      baseline_version: "0.3.3"
+      baseline_version: "0.3.7"
       coverage_status: partial
       mapped_srs_items:
         - SR-5.1.2
@@ -1664,7 +1664,7 @@ features:
         - specs/005-m000-b-frontend-foundation-shell-qa/review.md
     srs_mapping:
       srs: system
-      baseline_version: "0.3.3"
+      baseline_version: "0.3.7"
       coverage_status: partial
       mapped_srs_items:
         - SR-1.4.1
@@ -1717,6 +1717,53 @@ features:
           label: Verification report
     lifecycle:
       status: implemented
+      current_step: verify
+
+  - feature_id: 006-m001-canvas-zones-and-chart
+    feature_title: M-001 canvas zones and docked chart (S1 and S3)
+    feature_path: specs/006-m001-canvas-zones-and-chart
+    reference_document: specs/006-m001-canvas-zones-and-chart/spec.md
+    reference_anchor: slice-header
+    mapping_status: mapped
+    feature_kind: implementation-feature
+    status_sync:
+      source_of_truth: derived
+      gate_enforced: true
+      synchronized_documents:
+        - specs/006-m001-canvas-zones-and-chart/spec.md
+        - specs/006-m001-canvas-zones-and-chart/plan.md
+        - specs/006-m001-canvas-zones-and-chart/tasks.md
+        - specs/006-m001-canvas-zones-and-chart/review.md
+    srs_mapping:
+      srs: system
+      baseline_version: "0.3.7"
+      coverage_status: full
+      mapped_srs_items:
+        - SR-1.3.1
+      mapped_functional_groups:
+        - group: SR-1.3
+          coverage: partial
+          includes:
+            - SR-1.3.1
+      sync_notes:
+        - "Spec 006 is Verified on 2026-12-16. It closes S1-D1 and S1-D2 for the four-zone arrangement and both-track visibility under SR-1.3.1."
+        - "S1-D3 through S1-D6 cover additional shell behavior but remain registered against SR-1.3.1 because spec 006 has them in scope."
+        - "S2 and SR-1.3.2 remain separate delivery work. S3-D1 and SR-1.3.5 have separate scope; do not infer closure from this entry."
+    speckit_mapping:
+      evidence_paths:
+        - path: specs/006-m001-canvas-zones-and-chart/spec.md
+          label: Feature specification
+          anchor: slice-header
+        - path: specs/006-m001-canvas-zones-and-chart/plan.md
+          label: Implementation plan
+        - path: specs/006-m001-canvas-zones-and-chart/tasks.md
+          label: Implementation tasks
+        - path: specs/006-m001-canvas-zones-and-chart/review.md
+          label: Verification review
+        - path: specs/006-m001-canvas-zones-and-chart/.verify-done
+          label: Verify marker
+    lifecycle:
+      status: verified
       current_step: verify
 
 # BEGIN GENERATED: pitch-trace

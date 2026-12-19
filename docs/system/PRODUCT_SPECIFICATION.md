@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Document | Product Definition and Specification (short name: Product) · DP Stock-Investment Assistant |
-| Version | v1.8.3 |
-| Date | 2026-11-05 |
+| Version | v1.8.5 |
+| Date | 2026-12-19 |
 | Status | Working source of truth · ontology frozen 2026-09-24 |
 | Owner | Product Owner |
-| Related | [IA map v1.0.2](./CONCEPTUAL_IA_MAP.md) · [Journeys v1.0.3](./USER_JOURNEYS_WITH_WIREFRAMES.md) · [Capabilities charter](./PRODUCT_CAPABILITIES%5BReserved%5D.md) (2026-09-03) |
+| Related | [IA map v1.0.4](./CONCEPTUAL_IA_MAP.md) · [Journeys v1.0.12](./USER_JOURNEYS_WITH_WIREFRAMES.md) · [Capabilities charter](./PRODUCT_CAPABILITIES%5BReserved%5D.md) (2026-09-03) |
 
 ---
 
@@ -173,6 +173,9 @@ Vietnamese retail investors and active traders face four structural problems:
 ### 2.2 Foundational Concepts
 
 ```mermaid
+---
+title: "DP Stock Foundational Concepts — Platform, Investment Core, and Linking"
+---
 mindmap
   root((DP Stock))
     Platform
@@ -190,6 +193,8 @@ mindmap
       Investment Lifecycle path
       Intelligence Loop
 ```
+
+*Figure 1 — Conceptual taxonomy of DP Stock showing the Platform enabling layer, five Investment Core business domains, and cross-cutting linking concepts (target product model).*
 
 #### Concept Definitions
 
@@ -209,7 +214,10 @@ mindmap
 ### 2.3 Product Model (Conceptual)
 
 ```mermaid
-flowchart BR
+---
+title: "Conceptual Product Model — Platform Enabling Investment Core"
+---
+flowchart TB
 
     subgraph Core["INVESTMENT CORE"]
         INS[Insights<br/>Research / Analysis]
@@ -234,9 +242,14 @@ flowchart BR
     DEC <--> MON
 ```
 
+*Figure 2 — High-level conceptual product model illustrating how Platform capabilities enable and serve the interacting Investment Core domains (target product model).*
+
 ### 2.4 Core User Flow (Lifecycle Path)
 
 ```mermaid
+---
+title: "Core User Flow — 6-Stage Investment Lifecycle Path"
+---
 stateDiagram-v2
     [*] --> Insights: Start research / open work
     Insights --> Thesis: Evidence sufficient
@@ -266,6 +279,8 @@ stateDiagram-v2
         Feeds Personal Memory
     end note
 ```
+
+*Figure 3 — End-to-end 6-stage Investment Lifecycle path across Insights, Thesis, Decision (Pass → Position vs. Fail → Revise), Portfolio, Monitoring, and Journal (target product lifecycle; Phase 1 covers Insights through Portfolio with light Monitoring status).*
 
 ### 2.5 Dual-Track Workspace Paradigm
 
@@ -337,6 +352,8 @@ C4Context
     Rel(dp, broker, "Imports positions / trades (future)")
 ```
 
+*Figure 4 — Product-level C4 Level 1 system context showing DP Stock Workspace boundaries with primary and future external actors and providers (target product model; technical protocols live in System Architecture Overview).*
+
 ### 3.2 Actors
 
 | Actor | Type | Description | Primary Interaction |
@@ -407,6 +424,9 @@ These come from the architecture and technical design, not from product decision
 ### 4.1 Domain Map (High-Level)
 
 ```mermaid
+---
+title: "Domain Map — Platform Enabling Investment Core Domains"
+---
 flowchart TB
     subgraph Platform["PLATFORM"]
         direction TB
@@ -432,6 +452,8 @@ flowchart TB
     MON <--> INS
     DEC <--> MON
 ```
+
+*Figure 5 — High-level domain map separating the three Platform enabling domains from the five interacting Investment Core domains (target domain model).*
 
 **Positioning one-liner:**  
 Platform (Workspace, AI+Memory, Data) enables a multi-domain Investment Core (Insights, Thesis, Decision+Journal, Portfolio, Monitoring), with the Investment Case as an optional binder across the lifecycle.
@@ -586,6 +608,8 @@ quadrantChart
     Global Data: [0.50, 0.15]
 ```
 
+*Figure 6 — Strategic delivery priority quadrant balancing lifecycle impact against delivery horizon across Phases 1–4 (planning view).*
+
 ### 5.2 High-Level Timeline (12 Months)
 
 ```mermaid
@@ -615,6 +639,8 @@ gantt
     Global data extensibility      :p4c, 2027-08, 2M
 ```
 
+*Figure 7 — 12-month planning timeline across Phases 1–4 (target horizon; dates are owner-confirmed planning targets, not delivery commitments).*
+
 *Dates are planning targets, owner-confirmed 2026-10-14.*
 
 ### 5.3 Phase Goals & Prioritized Deliverables
@@ -626,10 +652,10 @@ The roadmap defines the delivery plan as Milestones. Each Milestone has a stable
 
 | Milestone | Priority | Deliverable | Why | Requirements | Pitches |
 |----|----------|-------------|-----|--------------|---|
-| <a id="m-000"></a>M-000 | **P0** | Platform foundation (identity + FE shell) | Platform: unblocks Canvas and Core with sign-in, owner scope, and a modern FE shell; appetite flexible / agentic OK across pitches | [SR-10.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-1), [SR-10.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-2), [SR-10.1.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-3), [SR-1.4.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-4-1), [SR-1.4.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-4-2), [SR-5.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md), [SNR-3.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1), [SNR-6.1.4](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-6-1-4), [SNR-7.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md), [SNR-7.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md) | [M-000 Identity & session](../../specs/pitches/M-000-A-identity-and-session.md) *(planned)*; [M-000 Frontend foundation](../../specs/pitches/M-000-B-frontend-foundation.md) *(planned)*; Pitch C deferred |
+| <a id="m-000"></a>M-000 | **P0** | Platform foundation (identity + FE shell) | Platform: modern FE shell plus authenticated identity and full owner isolation (Pitch A auth lands after M-002); appetite flexible / agentic OK across pitches | [SR-10.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-1), [SR-10.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-2), [SR-10.1.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-10-1-3), [SR-1.4.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-4-1), [SR-1.4.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-4-2), [SR-5.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-5-1-2), [SNR-3.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1), [SNR-6.1.4](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-6-1-4), [SNR-7.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.1.1), [SNR-7.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.2.1) | [M-000 Identity & session](../../specs/pitches/M-000-A-identity-and-session.md) *(planned; after M-002)*; [M-000 Frontend foundation](../../specs/pitches/M-000-B-frontend-foundation.md) *(planned)*; Pitch C deferred |
 | <a id="m-001"></a>M-001 | **P0** | Adaptive Visual Canvas (multi-pane, context preserved) | Platform: keeps work in one place | [SR-1.3.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-3-1), [SR-1.3.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-3-2), [SR-1.3.5](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-3-5) | [M-001 Adaptive Visual Canvas](../../specs/pitches/M-001-adaptive-visual-canvas.md) *(shaped; prerequisites: [M-000 Identity & session](../../specs/pitches/M-000-A-identity-and-session.md), [M-000 Frontend foundation](../../specs/pitches/M-000-B-frontend-foundation.md))* |
-| <a id="m-002"></a>M-002 | **P0** | Vietnam-first Data Hub + provenance | Platform: enables quality Insights | [SR-4.4.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-1), [SR-4.4.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-2), [SR-4.4.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-3) | — |
-| <a id="m-003"></a>M-003 | **P0** | Insights foundation (evidence capture) | Core: start of lifecycle path | [SR-9.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-1), [SR-9.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-2), [SNR-3.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1) | — |
+| <a id="m-002"></a>M-002 | **P0** | Vietnam-first symbol intake and sourced evidence with provenance | Platform/Core: let the investor add a Vietnam-listed symbol to Insights, provide supporting information (manual, file, or link reference + structured metadata), and inspect basic accepted evidence, provenance and ingestion outcome in Z3 under simple user-ID isolation (pre-auth); see [J-TFI-1.1](./USER_JOURNEYS_WITH_WIREFRAMES.md) and the data-ingress boundary in [ADR-SYS-004](../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md) | [SR-4.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1), [SR-4.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) *(P1 secondary)*, [SR-4.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-2-1), [SR-4.4.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-1), [SR-4.4.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-2), [SR-4.4.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-3), [SR-4.4.4](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-4), [SR-9.1.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3), [SNR-3.2.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2), [SNR-3.3.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-3-1), [SNR-4.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-4-1-1) | — |
+| <a id="m-003"></a>M-003 | **P0** | Insights foundation (matured evidence capture & curation) | Core: mature accepted evidence into structured Insights, curation and AI-assisted attribution (builds on M-000 auth & M-002 basic evidence) | [SR-9.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-1), [SR-9.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-2) | — |
 | <a id="m-004"></a>M-004 | **P0** | Dual-Track Workspace IA (Sandbox vs Portfolio) | Platform/Core: prevent research from mutating portfolio risk | — (pending) | — |
 | <a id="m-005"></a>M-005 | **P0** | Living Thesis Builder v1 + Multi-stance (Bull/Bear) | Core: heart of reasoning | — (pending) | — |
 | <a id="m-006"></a>M-006 | **P0** | Basic Decision gate + checklist | Core: commit actions | [SR-1.3.4](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-1-3-4) | — |
@@ -638,6 +664,8 @@ The roadmap defines the delivery plan as Milestones. Each Milestone has a stable
 | <a id="m-009"></a>M-009 | **P1** | Saved layout presets | Platform: speed across work | — (pending) | — |
 
 Each Milestone links down to the [master SRS](SYSTEM_REQUIREMENTS_SPECIFICATION.md) IDs it needs and to the pitches that deliver them. A pitch turns a Milestone into time, cost and work against those IDs (rules: [Requirements Method and Governance](REQUIREMENTS_METHOD_AND_GOVERNANCE.md)).
+
+**M-002 scope and traceability note.** M-002 is the P0 milestone that delivers symbol attachment, sourced evidence ingestion, and basic accepted-evidence storage/display in Z3; M-003 delivers matured Insights evidence capture, curation, and AI-assisted attribution. [SR-4.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-2-1) covers search, resolution and attachment to the active Insights work item; [SR-4.4.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-1)–[SR-4.4.4](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-4) cover approved/out-of-list sources, provenance, evidence display and manual/file/link+metadata submission outcomes (web links are stored as validated URL references with structured metadata, without remote page scraping); [SR-4.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) covers P0 current market-data retrieval while [SR-4.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) remains P1 secondary fundamental enrichment; [SR-9.1.3](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3) covers basic symbol-linked accepted-evidence records (fully scoped to M-002); [SNR-3.2.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2) covers pre-auth simple user-identifier partitioning (fully scoped to M-002, prior to M-000 authentication); [SNR-3.3.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-3-1) and [SNR-4.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-4-1-1) (P0) cover input, ingress and persistence validation. Matured Insights capture ([SR-9.1.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-1)) and AI-assisted attribution ([SR-9.1.2](SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-2)) are fully scoped to M-003, and authenticated user data isolation ([SNR-3.2.1](SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)) is fully scoped to M-000 Pitch A. The scope ends at basic accepted evidence or a visible stopped ingestion outcome in Z3. Provider licensing and redistribution remain deferred. The M-002 Pitches cell stays empty until a pitch is shaped; the non-authoritative [M-002 flow and artifact study](../research/M-002-PITCH-FLOW-ARTIFACTS-STUDY.md) records the explored shaping approach.
 
 #### Phase 2 – v1
 **Goal:** Monitoring and Journal begin closing the loop; domains complement each other in production use.
@@ -726,6 +754,9 @@ Product Definition and Specification (this file) — Milestones
 ### 6.3 Agentic Workflow
 
 ```mermaid
+---
+title: "Spec-Driven Delivery Flow — Product Milestones to Verified Evidence"
+---
 flowchart LR
     A[Product Milestones] --> B[Pitch]
     B --> C[SRS lines]
@@ -735,6 +766,8 @@ flowchart LR
     F -->|Yes| G[Evidence back to SRS]
     F -->|No| D
 ```
+
+*Figure 8 — End-to-end Spec-Driven Development workflow linking Product Milestones through Pitches, SRS lines, Spec Kit slices, implementation/tests, and verification evidence back to the SRS (current governance process).*
 
 **Rules for agents:**
 
@@ -792,7 +825,9 @@ Pre-Pass work is the Working Thesis; ontology per Product §4.6. Slice cites its
 
 | Version | Date | Change |
 |---|---|---|
-| v1.8.3 | 2026-11-10 | M-001 adds SR-1.3.5, a docked price chart proof of concept. Richer charting and chart-yield stay with M-006 (SR-1.3.4).
+| v1.8.5 | 2026-12-19 | Reconciled M-002 with SRS 0.3.7: baselined SR-4.2.1, SR-4.4.1–4.4.4, SNR-3.3.1 and SNR-4.1.1 (P0), marked SR-4.1.2 as P1 secondary enrichment, separated partial requirements into standalone IDs (**SR-9.1.3** and **SNR-3.2.2** fully scoped to M-002; **SR-9.1.1**/**SR-9.1.2** fully scoped to M-003; **SNR-3.2.1** fully scoped to M-000 Pitch A), clarified web-link reference + structured metadata ingress (no scraping), and updated related-document versions. |
+| v1.8.4 | 2026-12-18 | Clarified M-002 as symbol intake, user-provided supporting information, and provenance in Insights; linked J-TFI-1.1 and ADR-SYS-004, mapped related existing SRS lines, and recorded user-upload/ingestion-outcome coverage gaps for SRS reconciliation. No SRS baseline changed. |
+| v1.8.3 | 2026-11-10 | M-001 adds SR-1.3.5, a docked price chart proof of concept. Richer charting and chart-yield stay with M-006 (SR-1.3.4). |
 | v1.8.2 | 2026-11-05 | Add Milestone M-000 Platform foundation (P0, before M-001) with planned pitches M-000-identity-and-session and M-000-frontend-foundation; M-001 lists those pitches as prerequisites; SRS IDs SR-10.1.x / SR-1.4.x / SNR-6.1.4 cited. Pitch C deferred.
 | v1.8.1 | 2026-11-05 | SR-1.3.4 moves fully to M-006 (removed from M-001). §6 hierarchy, workflow and next items follow Product → Pitch → SRS → slice → code. |
 | v1.8.0 | 2026-10-19 | Renamed "Product Definition and Specification", short name Product, so "spec" means only a spec-kit `spec.md`; file path unchanged. §5.3 roadmap rows become Milestones `M-001`–`M-024` (column "Milestone", anchors `m-001`…), replacing `RM-nn`; each Milestone links down to its SRS IDs and, in a new Pitches column, to the pitches that deliver it. Header Owner is now the Product Owner role. §0.2 adds Product and Milestone. §6.2 maps Milestones to pitch and slice. No product meaning changed. |
@@ -807,4 +842,4 @@ Pre-Pass work is the Working Thesis; ontology per Product §4.6. Slice cites its
 
 ---
 
-*End of Product Definition and Specification · v1.8.3 · 2026-11-10*
+*End of Product Definition and Specification · v1.8.5 · 2026-12-19*
