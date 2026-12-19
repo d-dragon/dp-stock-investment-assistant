@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-19",
+  "briefKind": "eod_prev+overnight+preopen",
+  "market": {
+    "vnindex_prior": {"price": 1643.33, "change": -5.3, "changePct": -0.32, "source": "src-stockbiz / Vietstock multiple"},
+    "hose_value_bn": 13511,
+    "foreign_hose_net_bn": 108,
+    "foreign_total_net_bn": 143,
+    "proprietary_net_bn": 946,
+    "proprietary_note": "mostly put-through; matched ~-73",
+    "hnx": 239.75,
+    "upcom": 121.10
+  },
+  "news_events": [
+    "VN-Index 1.643,33 fourth consecutive decline, late selling real estate",
+    "Foreign reverse to net buy ~143 tỷ on ETF rebalancing Q4",
+    "Proprietary net buy ~946 tỷ put-through STB/MCH",
+    "US SPX +1.46% Nasdaq +1.92% third day rally",
+    "HSI +0.61% to 22.006, Nikkei futures strong"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin"
+  },
+  "gaps": ["community volume thin", "exact matched proprietary print partial"]
+}
