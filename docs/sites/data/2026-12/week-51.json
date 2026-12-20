@@ -8,7 +8,7 @@
     "start": "2026-12-14",
     "end": "2026-12-20"
   },
-  "updatedAt": "2026-12-19T08:35:00+07:00",
+  "updatedAt": "2026-12-20T08:35:00+07:00",
   "storage": "day-shards",
   "days": [
     {
@@ -51,6 +51,13 @@
       "dayPath": "2026-12/d/2026-12-19.json",
       "newsPath": "2026-12/n/2026-12-19.json",
       "analysisPath": "2026-12/a/2026-12-19.md",
+      "status": "preopen"
+    },
+    {
+      "date": "2026-12-20",
+      "dayPath": "2026-12/d/2026-12-20.json",
+      "newsPath": "2026-12/n/2026-12-20.json",
+      "analysisPath": "2026-12/a/2026-12-20.md",
       "status": "preopen"
     }
   ]

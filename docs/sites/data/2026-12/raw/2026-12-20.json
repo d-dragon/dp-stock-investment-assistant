@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-20",
+  "market": {
+    "vnindex_prior": 1643.33,
+    "foreign_hose_net_bn": 108,
+    "proprietary_net_bn": 946,
+    "liquidity_hose_bn": 13511
+  },
+  "news_events": [
+    "US rebound third day SPX +1.46%",
+    "Asia futures green Nikkei +1.5% HSI premium"
+  ],
+  "sentiment": {
+    "community": "thin"
+  },
+  "gaps": [
+    "No official close for 19/12 as market closed weekend",
+    "Proprietary matched vs put-through detail partial"
+  ]
+}

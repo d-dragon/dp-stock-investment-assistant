@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "items": [
+    {
+      "id": "n-2026-12-20-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index prior 1.643,33 (-0,32%) phiên 18/12 giảm thứ tư liên tiếp",
+      "url": "https://stockbiz.vn/en/news/vn-index-continues-to-fall-as-energy-stocks-buck-the-trend-with-strong-gains/43212680",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-18T15:00:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Đóng cửa 1.643,33 sau 4 phiên giảm.",
+      "whyImpact": "Prior close chính thức khóa cho pre-open thứ Hai."
+    },
+    {
+      "id": "n-2026-12-20-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Ngoại mua ròng ~108 tỷ HoSE / ~143 tỷ tổng phiên ETF",
+      "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong-142-ty-dong-phien-cuoi-tuan.htm",
+      "sourceId": "src-vneconomy",
+      "publishedAt": "2026-12-18T20:37:00+07:00",
+      "tickers": [
+        "ACB",
+        "VIC",
+        "HPG"
+      ],
+      "excerpt": "Đảo chiều mua ròng sau ETF rebalance.",
+      "whyImpact": "Dòng ngoại đảo chiều có thể hỗ trợ mở cửa."
+    },
+    {
+      "id": "n-2026-12-20-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "news",
+      "board": "global",
+      "title": "US SPX 7.301,33 (+1,46%) Nasdaq 24.888 (+1,92%) Dow +1,23%",
+      "url": "https://www.moneycontrol.com/news/business/markets/stocks-rise-for-third-day-but-micron-stalls-chip-rally-14107444.html",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-19T09:00:00+07:00",
+      "excerpt": "Ngày thứ ba tăng liên tiếp.",
+      "whyImpact": "Rebound US mạnh truyền risk-on Asia."
+    },
+    {
+      "id": "n-2026-12-20-004",
+      "impact": "high",
+      "impactScore": 82,
+      "rank": 4,
+      "kind": "news",
+      "board": "global",
+      "title": "Nikkei futures đêm ~61.450 (+1,5%) HSI futures 22.055",
+      "url": "https://longbridge.com/en/news/309241875",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-19T07:59:00+07:00",
+      "excerpt": "Asia night session xanh.",
+      "whyImpact": "Futures Asia hỗ trợ mở cửa thứ Hai."
+    },
+    {
+      "id": "n-2026-12-20-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh mua ròng ~946 tỷ (thỏa thuận STB/MCH)",
+      "url": "https://24hmoney.vn/news/tu-doanh-mua-rong-gan-946-ty-dong-du-vn-index-lui-nhe-c1a2872183.html",
+      "sourceId": "src-24h",
+      "publishedAt": "2026-12-18T16:00:00+07:00",
+      "tickers": [
+        "STB",
+        "MCH"
+      ],
+      "excerpt": "Thỏa thuận lớn.",
+      "whyImpact": "Dòng tự doanh mạnh nhưng chủ yếu put-through."
+    },
+    {
+      "id": "n-2026-12-20-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "news",
+      "board": "vn",
+      "title": "ACB ngoại mua ~93 tỷ, VIC bán ~142 tỷ",
+      "url": "https://stockbiz.vn/tin-tuc/phien-1812-khoi-ngoai-dao-chieu-mua-rong-phien-co-cau-etf-gom-loat-co-phieu-bluechips/43212609",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-18T15:36:00+07:00",
+      "tickers": [
+        "ACB",
+        "VIC"
+      ],
+      "excerpt": "Phân hóa bluechip.",
+      "whyImpact": "VIC vẫn bị xả dù ngoại tổng mua."
+    },
+    {
+      "id": "n-2026-12-20-007",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 7,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY ~106,44 tăng 0,37%",
+      "url": "https://hyeongeonnoil.com/en/market/dxy",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-19T05:00:00+07:00",
+      "excerpt": "USD mạnh tuần thứ 8.",
+      "whyImpact": "USD mạnh có thể hạn chế dòng ngoại VN."
+    },
+    {
+      "id": "n-2026-12-20-008",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 8,
+      "kind": "news",
+      "board": "vn",
+      "title": "BSR +5,5% dầu khí xanh, DXG/VPI đỏ",
+      "url": "https://en.vietstock.vn/2026/12/vn-index-falls-for-four-days-in-a-row-36-648465.htm",
+      "sourceId": "src-vietstock",
+      "publishedAt": "2026-12-18T22:39:00+07:00",
+      "tickers": [
+        "BSR",
+        "DXG",
+        "VPI"
+      ],
+      "excerpt": "Phân hóa sector.",
+      "whyImpact": "Oil/gas dẫn dắt trong khi BĐS yếu."
+    },
+    {
+      "id": "n-2026-12-20-009",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 9,
+      "kind": "community",
+      "board": "vn",
+      "title": "Community FireAnt thin trên prior close",
+      "url": "https://fireant.vn/thi-truong",
+      "sourceId": "src-fireant",
+      "publishedAt": "2026-12-20T07:40:00+07:00",
+      "excerpt": "Thảo luận ít.",
+      "whyImpact": "Sentiment color only."
+    },
+    {
+      "id": "n-2026-12-20-010",
+      "impact": "low",
+      "impactScore": 35,
+      "rank": 10,
+      "kind": "news",
+      "board": "global",
+      "title": "BTC ~47.000 +2,9%",
+      "url": "https://finance.yahoo.com/quote/BTC-USD/",
+      "sourceId": "src-yahoo-btc",
+      "publishedAt": "2026-12-20T07:00:00+07:00",
+      "excerpt": "Crypto rebound nhẹ.",
+      "whyImpact": "Không phải driver chính cho VN."
+    }
+  ]
+}
