@@ -4,9 +4,12 @@ description: Adversarially verify claims in spec/plan artifacts against primary 
   and record verdicts
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: harness:commands/speckit.harness.verify.md
+  author: formin
+  source: extension:harness
+  version: 1.0.0
 ---
+
+# Harness Verify Skill
 
 # Claim Verification
 

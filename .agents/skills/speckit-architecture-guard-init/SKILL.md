@@ -4,9 +4,12 @@ description: Initialize or refine the project governance and architecture consti
   for Architecture Guard.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/init.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Init Skill
 
 # Purpose
 

@@ -6,9 +6,12 @@ description: 'Orchestrate a full feature lifecycle through all SpecKit phases wi
   complete features and resumes from the right phase.'
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: fleet:commands/fleet.md
+  author: sharathsatish
+  source: extension:fleet
+  version: 1.1.0
 ---
+
+# Fleet Run Skill
 
 ## User Input
 

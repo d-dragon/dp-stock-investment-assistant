@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Tool System M2b.2",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:01:58.606Z"
+    }
+  ],
+  "telemetryInstanceId": "ce2aa274-c5a8-48a9-8c72-7da93f28cee4"
+}

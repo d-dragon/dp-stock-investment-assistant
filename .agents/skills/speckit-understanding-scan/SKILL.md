@@ -4,9 +4,12 @@ description: Scan spec for 31 requirements quality metrics across 6 categories (
   Testability, Readability, Cognitive, Semantic, Behavioral) with quality gates.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: understanding:commands/scan.md
+  author: Ladislav Bihari
+  source: extension:understanding
+  version: 3.4.0
 ---
+
+# Understanding Scan Skill
 
 ## User Input
 

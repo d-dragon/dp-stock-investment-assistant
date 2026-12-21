@@ -3,9 +3,12 @@ name: speckit-security-review-apply
 description: Apply approved security follow-up items into Spec-Kit planning artifacts
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-apply.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Apply Skill
 
 # Security Review - Apply Follow-Ups
 

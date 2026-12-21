@@ -45,7 +45,7 @@ def _coerce_value(raw: str):
 
 
 # `request` is write-once, so only `set_request` may write it.
-PROTECTED_SET_KEYS = frozenset({"history", "transitions", "status", "currentStep", "request"})
+PROTECTED_SET_KEYS = frozenset({"history", "transitions", "status", "currentStep", "request", "hookRuns"})
 # Kept exactly as written: a ticket named "42" or "none" is still that ticket.
 TEXT_SET_KEYS = frozenset({"source", "extends", "supersedes"})
 
@@ -398,6 +398,85 @@ def append_decisions(feature_dir: Path, raws: list[str]) -> Path | None:
     if not changed:
         return target
     ctx["decisions"] = merged
+    atomic_write(target, ctx)
+    return target
+
+
+def append_amendments(feature_dir: Path, raws: list[str]) -> Path | None:
+    """Amendments, each stamped with who made it and when; every one is kept, none de-duped."""
+    entries = [e for e in (_coerce_entry(r, "what") for r in raws) if e]
+    if not entries:
+        return None
+    target = feature_dir / ".spec-context.json"
+    branch = _git_branch(_repo_root_for(feature_dir)) or "main"
+    ctx = read_ctx(target)
+    fill_required(ctx, feature_dir, branch)
+    prior = ctx.get("amendments")
+    now = _now_iso()
+    for entry in entries:
+        entry["what"] = str(entry["what"])
+        why = entry.get("why")
+        if why is not None:
+            entry["why"] = json.dumps(why, ensure_ascii=False) if isinstance(why, (dict, list)) else str(why)
+        entry["by"] = str(entry["by"]) if _filled(entry.get("by")) else "ai"
+        if not _readable_time(entry.get("at")):
+            entry["at"] = now
+        replanned = entry.get("replanned")
+        if isinstance(replanned, str):
+            replanned = replanned.strip().lower() == "true"
+        entry["replanned"] = replanned if isinstance(replanned, bool) else False
+    ctx["amendments"] = (list(prior) if isinstance(prior, list) else []) + entries
+    atomic_write(target, ctx)
+    return target
+
+
+HOOK_TYPES = ("command", "prompt", "node", "skill")
+HOOK_OUTCOMES = ("ran", "skipped")
+_HOOK_OUTCOME = re.compile(
+    r"^(?P<step>[\w.-]+)/(?P<when>before|after)/(?P<anchor>[^/=\s]+)/(?P<index>\d+)/"
+    r"(?P<type>[a-z]+)(?::(?P<ref>[^/=\s]+))?=(?P<outcome>[a-z]+)\s*(?::\s*(?P<reason>.*))?$",
+    re.S)
+
+
+def parse_hook_outcome(raw: str) -> dict:
+    """`specify/after/finalize/0/skill:review=skipped: no time` as a hook record.
+
+    Raises ValueError naming what is wrong, so a bad record writes nothing.
+    """
+    found = _HOOK_OUTCOME.match(str(raw).strip())
+    if not found:
+        raise ValueError(f"{raw!r} is not <step>/<when>/<anchor>/<index>/<type>[:<ref>]=ran|skipped[: why]")
+    if found["type"] not in HOOK_TYPES:
+        raise ValueError(f"{found['type']!r} is not a hook type ({', '.join(HOOK_TYPES)})")
+    if found["outcome"] not in HOOK_OUTCOMES:
+        raise ValueError(f"{found['outcome']!r} is not an outcome (ran or skipped)")
+    record = {
+        "step": found["step"], "when": found["when"], "anchor": found["anchor"],
+        "index": int(found["index"]), "type": found["type"], "ref": found["ref"] or "",
+        "outcome": found["outcome"],
+    }
+    reason = " ".join((found["reason"] or "").split())[:200]
+    if reason:
+        record["reason"] = reason
+    return record
+
+
+def append_hook_runs(feature_dir: Path, records: list[dict]) -> Path | None:
+    """Append hook records to `hookRuns`: the assistant's own word on each hook, never rewritten.
+
+    A list of its own, not rows in `history`: every history reader takes a row
+    with no substep, no task and an unknown kind for a step start.
+    """
+    if not records:
+        return None
+    target = feature_dir / ".spec-context.json"
+    branch = _git_branch(_repo_root_for(feature_dir)) or "main"
+    ctx = read_ctx(target)
+    fill_required(ctx, feature_dir, branch)
+    prior = ctx.get("hookRuns")
+    now = _now_iso()
+    stamped = [{**r, "by": "ai", "at": now} for r in records]
+    ctx["hookRuns"] = (list(prior) if isinstance(prior, list) else []) + stamped
     atomic_write(target, ctx)
     return target
 
@@ -851,7 +930,7 @@ def set_classification(feature_dir: Path, raw: str) -> Path:
 # rewrites, not the record.
 # --------------------------------------------------------------------------- #
 
-BATCH_KEYS = ("verified", "decisions", "concerns", "expectations", "context",
+BATCH_KEYS = ("verified", "decisions", "amendments", "concerns", "expectations", "context",
               "coverage", "step_summary", "last_action", "classification", "set")
 
 
@@ -869,7 +948,7 @@ def _parsed_batch(raw: str) -> dict:
             f"--batch has unknown key(s): {', '.join(unknown)}. "
             f"Known keys: {', '.join(BATCH_KEYS)}."
         )
-    for key in ("verified", "decisions", "concerns", "expectations", "context", "coverage"):
+    for key in ("verified", "decisions", "amendments", "concerns", "expectations", "context", "coverage"):
         if key in doc and not isinstance(doc[key], list):
             raise ValueError(f"--batch '{key}' must be a list")
     if "set" in doc and doc["set"] is not None:
@@ -912,6 +991,9 @@ def apply_batch(feature_dir: Path, raw: str, step: str) -> tuple:
     decisions = doc.get("decisions")
     if decisions:
         note(append_decisions(feature_dir, _as_raw(decisions)), f"{len(decisions)} decisions")
+    amendments = doc.get("amendments")
+    if amendments:
+        note(append_amendments(feature_dir, _as_raw(amendments)), f"{len(amendments)} amendments")
     for field, key, identity in (
         ("verified", "verified", "what"),
         ("concerns", "concerns", "note"),

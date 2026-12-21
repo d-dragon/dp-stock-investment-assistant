@@ -3,9 +3,12 @@ name: speckit-security-review-init
 description: Initialize or update the Security Constitution for the project.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/init.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Init Skill
 
 # Security Review Initialization
 

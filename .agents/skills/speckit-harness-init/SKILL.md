@@ -4,9 +4,12 @@ description: Initialize externalized harness state (budget, candidates, curated 
   evidence, verification, observations) for the active feature
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: harness:commands/speckit.harness.init.md
+  author: formin
+  source: extension:harness
+  version: 1.0.0
 ---
+
+# Harness Init Skill
 
 # Initialize Research Harness
 

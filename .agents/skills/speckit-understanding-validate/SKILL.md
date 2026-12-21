@@ -4,9 +4,12 @@ description: Enforce quality gates on spec — exits with code 1 if any gate fai
   Use in CI/CD or before proceeding to implementation.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: understanding:commands/validate.md
+  author: Ladislav Bihari
+  source: extension:understanding
+  version: 3.4.0
 ---
+
+# Understanding Validate Skill
 
 ## User Input
 

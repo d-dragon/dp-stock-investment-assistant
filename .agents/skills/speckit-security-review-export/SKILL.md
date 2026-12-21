@@ -4,9 +4,12 @@ description: Export security review findings as a formal Executive and Technical
   Report.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-export.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Export Skill
 
 # Security Review — Formal Export (Whitebox Pentest Style)
 

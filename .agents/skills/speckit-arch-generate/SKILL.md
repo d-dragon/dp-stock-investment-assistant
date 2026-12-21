@@ -4,9 +4,12 @@ description: Execute the 4+1 architecture workflow and generate architecture vie
   artifacts.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: arch:commands/speckit.arch.generate.md
+  author: bigsmartben
+  source: extension:arch
+  version: 1.1.0
 ---
+
+# Arch Generate Skill
 
 ## User Input
 

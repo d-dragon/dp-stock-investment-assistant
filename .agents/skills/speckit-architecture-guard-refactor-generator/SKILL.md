@@ -4,9 +4,12 @@ description: Convert architecture violations into non-blocking, structured refac
   tasks.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/refactor-generator.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Refactor Generator Skill
 
 # Refactor Generator Command
 

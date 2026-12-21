@@ -4,9 +4,12 @@ description: Performs broader or full-system security review across the codebase
   Recommended for milestone reviews, release reviews, or major architecture validation.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Audit Skill
 
 # Security Review — Full Project
 

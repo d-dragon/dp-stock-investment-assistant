@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Short Term Memory",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:42.909Z"
+    }
+  ],
+  "telemetryInstanceId": "b9738fd9-c84e-4226-a480-a130333f0070"
+}

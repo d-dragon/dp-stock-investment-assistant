@@ -1,11 +1,11 @@
 ---
 name: speckit-doctor
-description: 'Validate project health: templates, agent config, scripts, constitution,
-  and feature artifacts'
+description: 'Validate project health: templates, agent config, scripts, constitution, and feature artifacts'
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: Matt Van Horn
   source: speckit-utils:commands/doctor.md
+  version: 1.0.0
 ---
 
 ## User Input

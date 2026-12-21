@@ -1,0 +1,18 @@
+{
+  "workflow": "companion",
+  "specName": "003-agent-structured-outputs",
+  "branch": "003-agent-structured-outputs",
+  "selectedAt": "2026-12-19T04:00:14.115Z",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:26.763Z"
+    }
+  ],
+  "telemetryInstanceId": "fd386bdd-a881-441f-9175-948f164ff35e"
+}

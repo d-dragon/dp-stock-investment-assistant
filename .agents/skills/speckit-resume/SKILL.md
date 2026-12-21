@@ -1,11 +1,11 @@
 ---
 name: speckit-resume
-description: Resume an interrupted session by detecting feature state and suggesting
-  the next command
+description: Resume an interrupted session by detecting feature state and suggesting the next command
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: Matt Van Horn
   source: speckit-utils:commands/resume.md
+  version: 1.0.0
 ---
 
 ## User Input

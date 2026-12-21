@@ -4,9 +4,12 @@ description: Run the repository document/spec synchronization gate and report ge
   traceability status.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: doc-sync:commands/speckit.doc-sync.gate.md
+  author: dp-stock-investment-assistant
+  source: extension:doc-sync
+  version: 1.0.1
 ---
+
+# Doc Sync Gate Skill
 
 ## User Input
 

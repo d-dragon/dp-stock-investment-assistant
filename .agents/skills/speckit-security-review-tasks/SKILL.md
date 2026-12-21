@@ -3,9 +3,12 @@ name: speckit-security-review-tasks
 description: Security review of Spec-Kit task artifacts and implementation sequencing
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-tasks.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Tasks Skill
 
 # Security Review — Task Review
 

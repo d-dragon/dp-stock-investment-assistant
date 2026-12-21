@@ -3,9 +3,12 @@ name: speckit-security-review-staged
 description: Security review of staged changes only (git diff --cached)
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-staged.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Staged Skill
 
 # Security Review — Staged Changes Only
 

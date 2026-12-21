@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Spec Driven Development Pilot",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:46.326Z"
+    }
+  ],
+  "telemetryInstanceId": "814eb896-1b78-415b-9627-20a5d141a1d1"
+}

@@ -4,9 +4,12 @@ description: Run a budget-aware exploration loop that externalizes every finding
   the harness state files
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: harness:commands/speckit.harness.explore.md
+  author: formin
+  source: extension:harness
+  version: 1.0.0
 ---
+
+# Harness Explore Skill
 
 # Budget-Aware Exploration Loop
 

@@ -4,9 +4,12 @@ description: Orchestrate a governed planning workflow that coordinates flash-mem
   Security Review, and Architecture Guard validation.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/governed-plan.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Governed Plan Skill
 
 # Governed Plan Command
 

@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Prompt System Milestone1",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:34.886Z"
+    }
+  ],
+  "telemetryInstanceId": "b714b66b-a1d4-4a41-860c-af52823fc8ac"
+}

@@ -5,9 +5,12 @@ description: Cross-model evaluation of plan.md and tasks.md before implementatio
   correctness using a different model than was used to generate the artifacts.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: fleet:commands/review.md
+  author: sharathsatish
+  source: extension:fleet
+  version: 1.1.0
 ---
+
+# Fleet Review Skill
 
 ## User Input
 

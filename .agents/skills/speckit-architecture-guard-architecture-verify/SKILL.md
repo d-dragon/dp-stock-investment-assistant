@@ -4,9 +4,12 @@ description: Perform an architecture-aware verification gate validating implemen
   against spec.md, plan.md, tasks.md, and the Architecture Constitution.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/architecture-verify.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Architecture Verify Skill
 
 # Architecture Verification
 

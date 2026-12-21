@@ -4,9 +4,12 @@ description: Verify spec-to-task traceability and check that completed tasks pro
   expected files
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: speckit-utils:commands/validate.md
+  author: Matt Van Horn
+  source: extension:speckit-utils
+  version: 1.0.0
 ---
+
+# Speckit Utils Validate Skill
 
 ## User Input
 

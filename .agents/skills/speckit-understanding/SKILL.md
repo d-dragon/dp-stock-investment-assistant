@@ -1,11 +1,11 @@
 ---
 name: speckit-understanding
-description: Scan spec for 31 requirements quality metrics across 6 categories (Structure,
-  Testability, Readability, Cognitive, Semantic, Behavioral) with quality gates.
+description: Scan spec for 31 requirements quality metrics across 6 categories (Structure, Testability, Readability, Cognitive, Semantic, Behavioral) with quality gates.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: Ladislav Bihari
   source: understanding:commands/scan.md
+  version: 3.4.0
 ---
 
 ## User Input

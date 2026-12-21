@@ -4,9 +4,12 @@ description: Run a single architecture workflow that prefers memory-first contex
   and can incorporate security review when available.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/architecture-workflow.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Architecture Workflow Skill
 
 # Architecture Workflow Command
 

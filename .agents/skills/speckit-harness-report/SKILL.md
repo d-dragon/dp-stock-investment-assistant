@@ -4,9 +4,12 @@ description: Synthesize curated evidence and verification records into the featu
   research.md with a coverage table
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: harness:commands/speckit.harness.report.md
+  author: formin
+  source: extension:harness
+  version: 1.0.0
 ---
+
+# Harness Report Skill
 
 # Research Report — Harness → Spec Kit Artifacts
 

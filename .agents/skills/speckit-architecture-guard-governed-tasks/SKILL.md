@@ -4,9 +4,12 @@ description: Generate or validate implementation tasks with memory context, secu
   constraints, and architecture refactor/migration awareness.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/governed-tasks.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Governed Tasks Skill
 
 # Governed Tasks Command
 

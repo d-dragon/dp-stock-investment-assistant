@@ -4,9 +4,12 @@ description: Run implementation with memory context, then review the produced im
   against security and architecture constraints.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/governed-implement.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Governed Implement Skill
 
 # Governed Implement Command
 

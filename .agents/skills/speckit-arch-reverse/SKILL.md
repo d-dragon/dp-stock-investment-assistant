@@ -4,9 +4,12 @@ description: Reverse-generate 4+1 architecture artifacts from observable reposit
   facts.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: arch:commands/speckit.arch.reverse.md
+  author: bigsmartben
+  source: extension:arch
+  version: 1.1.0
 ---
+
+# Arch Reverse Skill
 
 ## User Input
 

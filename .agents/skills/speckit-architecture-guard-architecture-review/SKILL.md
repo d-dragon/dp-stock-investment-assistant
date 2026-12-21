@@ -4,9 +4,12 @@ description: Perform a framework-agnostic architecture review validating impleme
   against spec.md, plan.md, tasks.md, and the governance and architecture constitutions.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/architecture-review.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Architecture Review Skill
 
 # Architecture Review Command
 

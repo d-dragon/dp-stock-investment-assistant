@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Stm Domain Service Refactor",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:40.286Z"
+    }
+  ],
+  "telemetryInstanceId": "a2cd948d-0f79-40c6-8ac0-61a9b1329f66"
+}

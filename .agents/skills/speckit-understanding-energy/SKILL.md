@@ -4,9 +4,12 @@ description: '[Experimental] Detect ambiguity hotspots using token-level perplex
   from a local language model. A second pair of eyes beyond the 31 rule-based metrics.'
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: understanding:commands/energy.md
+  author: Ladislav Bihari
+  source: extension:understanding
+  version: 3.4.0
 ---
+
+# Understanding Energy Skill
 
 ## User Input
 

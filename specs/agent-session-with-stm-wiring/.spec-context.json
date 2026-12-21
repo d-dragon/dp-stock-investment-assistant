@@ -1,0 +1,17 @@
+{
+  "workflow": "speckit",
+  "specName": "Agent Session With Stm Wiring",
+  "branch": "",
+  "currentStep": "specify",
+  "status": "completed",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-19T04:00:30.863Z"
+    }
+  ],
+  "telemetryInstanceId": "efe1dd41-4184-49e9-b746-3a61d1ce8dcd"
+}

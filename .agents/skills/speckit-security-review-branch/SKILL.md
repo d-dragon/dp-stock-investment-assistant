@@ -4,9 +4,12 @@ description: Reviews security risks introduced by the current branch or implemen
   changes. Recommended for normal feature development workflows.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-branch.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Branch Skill
 
 # Security Review — Branch / PR Diff Only
 

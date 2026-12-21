@@ -4,9 +4,12 @@ description: Render a compact, budget-aware slice of the harness state with a re
   next action
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: harness:commands/speckit.harness.status.md
+  author: formin
+  source: extension:harness
+  version: 1.0.0
 ---
+
+# Harness Status Skill
 
 # Harness Status — Budget-Aware Context Rendering
 

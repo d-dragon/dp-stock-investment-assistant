@@ -4,9 +4,12 @@ description: Apply approved architecture refactors by updating plan and task art
   directly.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: architecture-guard:commands/architecture-apply.md
+  author: DyanGalih
+  source: extension:architecture-guard
+  version: 1.8.16
 ---
+
+# Architecture Guard Architecture Apply Skill
 
 # Architecture Apply Command
 

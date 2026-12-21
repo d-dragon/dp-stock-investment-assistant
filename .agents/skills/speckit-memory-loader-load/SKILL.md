@@ -3,9 +3,12 @@ name: speckit-memory-loader-load
 description: Read all project memory files and output their contents for LLM context
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: memory-loader:commands/speckit.memory-loader.load.md
+  author: KevinBrown5280
+  source: extension:memory-loader
+  version: 1.0.0
 ---
+
+# Memory Loader Load Skill
 
 # Load Project Memory
 

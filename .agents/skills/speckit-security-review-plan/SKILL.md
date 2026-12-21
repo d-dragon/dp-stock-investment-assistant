@@ -3,9 +3,12 @@ name: speckit-security-review-plan
 description: Security review of Spec-Kit plan artifacts and supporting design docs
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-plan.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Plan Skill
 
 # Security Review — Plan Review
 

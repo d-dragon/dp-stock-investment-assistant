@@ -4,9 +4,12 @@ description: Create remediation plans or technical-debt tasks from security revi
   findings
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: security-review:commands/security-review-followup.md
+  author: Spec-Kit Security Team
+  source: extension:security-review
+  version: 1.5.3
 ---
+
+# Security Review Followup Skill
 
 # Security Review — Follow-Up Planning
 
