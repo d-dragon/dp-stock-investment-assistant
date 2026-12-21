@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2.1.0",
+  "yearMonth": "2026-12",
+  "week": {
+    "isoYear": 2026,
+    "isoWeek": 52,
+    "id": "2026-W52",
+    "start": "2026-12-21",
+    "end": "2026-12-27"
+  },
+  "updatedAt": "2026-12-21T08:35:00+07:00",
+  "storage": "day-shards",
+  "days": [
+    {
+      "date": "2026-12-21",
+      "dayPath": "2026-12/d/2026-12-21.json",
+      "newsPath": "2026-12/n/2026-12-21.json",
+      "analysisPath": "2026-12/a/2026-12-21.md",
+      "status": "preopen"
+    }
+  ]
+}

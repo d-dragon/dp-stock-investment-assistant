@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-21",
+  "market": {
+    "vn": {
+      "eodDate": "2026-12-18",
+      "vnindex": 1643.33,
+      "change": -5.30,
+      "changePct": -0.32,
+      "hnx": 239.75,
+      "hnxChangePct": 1.42,
+      "volumeHose": 646620489,
+      "valueHoseBn": 13510.79,
+      "foreignNetHoseBn": 107.5,
+      "proprietaryNetHoseBn": 946,
+      "note": "Foreign net ~+108 tỷ HoSE (StockBiz/Vietcap); proprietary ~+946–953 tỷ mostly put-through (nmquan/StockBiz). Liquidity ~13.5 nghìn tỷ."
+    },
+    "us": {
+      "date": "2026-12-18",
+      "spx": 7301.33,
+      "spxPct": 1.46,
+      "nasdaq": 24888.18,
+      "nasdaqPct": 1.92,
+      "dji": 49574.63,
+      "djiPct": 1.23
+    },
+    "asia": {
+      "nikkeiFuturesPct": 1.5,
+      "hsiLast": 22006.64,
+      "hsiPct": 0.61
+    },
+    "fxCommod": {
+      "dxy": 106.3,
+      "wti": 81.0,
+      "gold": 3670,
+      "btc": 46400,
+      "usdvndSell": 26250
+    }
+  },
+  "news_events": [
+    "VN-Index 4 phiên giảm liên tiếp về 1.643,33; năng lượng xanh nhưng Vingroup/ngân hàng kéo xuống",
+    "Khối ngoại đảo chiều mua ròng phiên cơ cấu ETF Q4; VIC bị bán mạnh nhất",
+    "Tự doanh gom mạnh STB/MCH qua thỏa thuận",
+    "US đóng cửa thứ Sáu mạnh nhờ consumer discretionary; Micron cảnh báo làm chậm chip",
+    "Asia mở cửa thứ Hai xanh theo Wall Street; Nikkei ~+1.5%"
+  ],
+  "sentiment": {
+    "fireant": "thin; chuyên gia thận trọng biên 1.600-1.670",
+    "f247": "thin",
+    "newf319": "thin"
+  },
+  "gaps": [
+    "Không có print chính thức phiên 21/12 (pre-open)",
+    "Community sentiment mỏng",
+    "Một số print WTI/gold hơi lệch nguồn"
+  ]
+}
