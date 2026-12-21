@@ -2,6 +2,7 @@ installed:
 - agent-context
 - arch
 - architecture-guard
+- assess
 - companion
 - doc-sync
 - harness

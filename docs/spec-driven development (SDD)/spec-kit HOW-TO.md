@@ -13,6 +13,7 @@ The most important rule in this repository is simple: governed feature work live
 - [Spec-Kit HOW-TO](#spec-kit-how-to)
   - [1. Overview](#1-overview)
   - [2. Quick Start in This Repo](#2-quick-start-in-this-repo)
+    - [2.7 Optional Idea Assessment in Phase 0](#27-optional-idea-assessment-in-phase-0)
   - [3. Workflow and SDLC Loop](#3-workflow-and-sdlc-loop)
   - [4. Repository Artifact Authority](#4-repository-artifact-authority)
   - [5. Extensions and Automation](#5-extensions-and-automation)
@@ -53,6 +54,7 @@ This HOW-TO is for everyone who contributes to a governed change, not only the p
 This repository does not use Spec Kit as a generic demo flow. It extends core Spec Kit into a broader SDLC practice with project-specific governance, artifact authority, and synchronization disciplines.
 
 - requirements engineering is part of the governed method: SRS artifacts, scoped requirements, and traceability are treated as first-class delivery inputs and outputs
+- optional idea assessment can contribute evidence and a decision to Phase 0 when a proposal needs discovery before its requirements and architecture are baselined
 - architecture and technical design are explicit lifecycle concerns: solution boundaries, design constraints, and technical documentation are reviewed and synchronized alongside specifications and code
 - QA, testing, deployment, operations, and maintenance are included in the loop: verification evidence, operational readiness, contract updates, and maintenance synchronization are governed responsibilities rather than afterthoughts
 - root [../../specs/](../../specs/) is the source of truth for governed feature artifacts
@@ -61,6 +63,8 @@ This repository does not use Spec Kit as a generic demo flow. It extends core Sp
 - sync reporting must stay current in [../../specs/spec-sync-status.md](../../specs/spec-sync-status.md)
 - REST API changes must keep [../../docs/openapi.yaml](../../docs/openapi.yaml) aligned with implementation
 - repository-specific review and verification extensions act as quality gates around the core Spec Kit flow
+
+Assessment is not a new SDLC phase, an automatic prerequisite, or a second requirements system. Use it as an optional input within the existing Phase 0 when the problem or value of an idea needs evidence; already-approved requirements and scoped fixes can continue directly through the established process.
 
 ### 1.4 Constraints, Limits, and Pitfalls
 
@@ -313,6 +317,38 @@ In addition to generated Spec Kit skills, this repository includes project-local
 - Commit shared Spec Kit artifacts such as `.specify/`, `specs/`, `.specify/integration.json`, `AGENTS.md`, `.agents/skills/`, and relevant Copilot prompt files so teammates receive the same workflow.
 - Do not manually edit generated integration files unless repository governance requires it. Prefer `specify integration upgrade <key>` after upgrading the CLI; the official [Upgrade an Integration](https://github.github.io/spec-kit/reference/integrations.html#upgrade-an-integration) reference documents the supported refresh path.
 
+### 2.7 Optional Idea Assessment in Phase 0
+
+Use the Spec Kit `assess` extension when an idea needs discovery before it is ready to contribute to the requirements and architecture baseline. Assessment is an optional activity within Phase 0, not a new lifecycle phase or a required gate. Existing approved requirements, scoped bug fixes, and well-understood changes can enter the normal Phase 0 work directly.
+
+Check whether the extension is available in this checkout, and install it from the initialized project root only if it is missing:
+
+```powershell
+specify extension list
+specify extension add assess
+specify extension list
+```
+
+Run the stages one at a time and review each artifact before continuing. These examples use GitHub Copilot invocation syntax; Codex uses the corresponding `$speckit-assess-*` skill names:
+
+```text
+/speckit-assess-intake "Let users work offline and sync when they reconnect." slug=offline-mode
+/speckit-assess-research slug=offline-mode
+/speckit-assess-define slug=offline-mode
+/speckit-assess-shape slug=offline-mode
+/speckit-assess-decide slug=offline-mode
+```
+
+Each stage writes to `.specify/assessments/<slug>/`: `intake.md`, `research.md`, `problem.md`, `concept.md`, and `decision.md`. Reuse the same slug at every stage. `define` can start directly from an idea when intake and research are unnecessary; `shape` requires `problem.md`; `decide` requires `problem.md`, and a `go` requires adequate evidence and a shaped concept.
+
+| Verdict | Phase 0 action |
+|---|---|
+| `go` | Use the decision handoff as input to the existing requirements and architecture work. Confirm the authoritative Product, pitch, SRS, architecture, and traceability impacts before deciding whether to hand a scoped feature to `speckit.specify`. A verdict alone does not bypass those project rules or automatically start SDD. |
+| `needs-clarification` | Supply the missing facts, revisit the stage named in `decision.md` with the same slug, then rerun `decide`. |
+| `kill` | Stop pursuing the idea for now and retain the recorded rationale; stopping is a successful assessment outcome. |
+
+Assessment is standalone and installs no lifecycle hooks. Evidence must include appropriate sources and confidence; research should test the idea as well as gather supporting evidence. See the official [Idea Assessment Quickstart](https://github.github.com/spec-kit/guides/assessment.html) and [Agentic Idea Assessment reference](https://github.github.com/spec-kit/reference/agentic-assessment.html) for the full stage behavior, overwrite rules, slug handling, and URL trust policy.
+
 ## 3. Workflow and SDLC Loop
 
 This section describes the repository's full Spec-Driven Development operating model across the SDLC, not only the core Spec Kit command chain. In this project, the loop starts with requirements engineering, architecture, and technical design; uses Spec Kit to govern specification, clarification, planning, task generation, implementation, and review; and then closes through QA and testing evidence, traceability refresh, operational alignment, and maintenance synchronization.
@@ -330,7 +366,9 @@ The following diagram illustrates the iterative Spec-Driven Development (SDD) li
 ```mermaid
 flowchart LR
   %% Main Flow
+  AS["Optional idea assessment<br/>within Phase 0"]
   RQ([Requirements and Architecture]) -->|Scoped| SP[Spec Authoring and Planning]
+  AS -. "informs Phase 0 baseline" .-> RQ
   SP -->|Decision-ready| GT{{Readiness and Review}}
   GT -->|Approved| DV[Delivery and Verification]
   DV -->|Verified| SY[(Synchronization and Maintenance)]
@@ -367,6 +405,7 @@ flowchart LR
   classDef note fill:#FFFFFF,stroke:#94A3B8,stroke-width:1px,stroke-dasharray: 4 4,color:#475569;
 
   class RQ,FB,L_Neutral neutral;
+  class AS note;
   class SP,DV,L_Core core;
   class GT,L_Gate gate;
   class SY,L_Sync sync;
@@ -374,6 +413,8 @@ flowchart LR
 ```
 
 Verification and synchronization are not terminal stages in this repository. They close the loop by refreshing the governed baseline, so the next clarification, plan revision, defect fix, or feature cycle starts from current specs, current contracts, current QA evidence, and current traceability.
+
+The assessment node is an optional contribution inside the Requirements and Architecture phase (Phase 0). It informs, but does not replace, the authoritative requirements and architecture work; it does not add a lifecycle step or change the handoff into Spec Authoring and Planning.
 
 QA is embedded through the full loop in this repository: requirements define testability, plans define intended verification, readiness gates check coverage and consistency, delivery produces QA results, and synchronization preserves those results as governed evidence.
 
@@ -403,7 +444,7 @@ Testing and QA are woven into the loop rather than deferred to the end. Steps `1
 
 | SDLC Phase | Steps | Main Inputs | Main Outputs and Sync Targets |
 |------------|-------|-------------|-------------------------------|
-| Requirements and Architecture | `0-1` | [PRODUCT_SPECIFICATION.md](../system/PRODUCT_SPECIFICATION.md) (Product; roadmap Milestones `M-nnn`)<br/>pitches in [specs/pitches/](../../specs/pitches/README.md)<br/>UX-UI design loop output for design rows: decided DDR and lock ([UX-UI Design Workflow](../domains/frontend/UX_UI_DESIGN_WORKFLOW.md))<br/>[SOFTWARE_REQUIREMENTS_SPECIFICATION.md](../domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md)<br/>[SYSTEM_REQUIREMENTS_SPECIFICATION.md](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)<br/>[REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md)<br/>[SYSTEM_OVERVIEW_AND_BOUNDARIES.md](../architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md)<br/>domain technical design docs under [domains/](../domains/)<br/>research/proposal documents and benchmark review reports as non-authoritative inputs | Scoped requirement set, affected architecture boundaries, long-lived document impact map, planned propagation targets, requirements/design increments, initial acceptance and testability expectations, and expected delivery or operational impact |
+| Requirements and Architecture | `0-1` | Optional assessment artifacts under `.specify/assessments/<slug>/` as Phase 0 inputs<br/>[PRODUCT_SPECIFICATION.md](../system/PRODUCT_SPECIFICATION.md) (Product; roadmap Milestones `M-nnn`)<br/>pitches in [specs/pitches/](../../specs/pitches/README.md)<br/>UX-UI design loop output for design rows: decided DDR and lock ([UX-UI Design Workflow](../domains/frontend/UX_UI_DESIGN_WORKFLOW.md))<br/>[SOFTWARE_REQUIREMENTS_SPECIFICATION.md](../domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md)<br/>[SYSTEM_REQUIREMENTS_SPECIFICATION.md](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)<br/>[REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md)<br/>[SYSTEM_OVERVIEW_AND_BOUNDARIES.md](../architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md)<br/>domain technical design docs under [domains/](../domains/)<br/>research/proposal documents and benchmark review reports as non-authoritative inputs | Scoped requirement set, affected architecture boundaries, long-lived document impact map, planned propagation targets, requirements/design increments, initial acceptance and testability expectations, and expected delivery or operational impact; assessment records remain supporting inputs rather than authoritative outputs |
 | Spec Authoring and Planning | `2-5` | requirements baseline, architecture references, [spec-traceability.yaml](../../specs/spec-traceability.yaml) | `specs/feature/spec.md`<br/>`specs/feature/plan.md`<br/>updated feature-to-SRS mapping, draft QA intent, and expected application or IaC change scope |
 | Readiness and Review | `6-11` | governed spec and plan artifacts, planned test intent, review criteria | `specs/feature/tasks.md`<br/>`specs/feature/analysis.md`<br/>review findings, readiness verdict, QA scope, and expected test coverage |
 | Delivery and Verification | `12-14` | tasks, review findings, [VERIFICATION_AND_TRACEABILITY_STRATEGY.md](../testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md)<br/>[HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md](../testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md) | implemented application changes in `src/` and `frontend/`<br/>IaC artifacts in `IaC/Dockerfile.api`, `IaC/Dockerfile.agent`, `IaC/helm/dp-stock/`, `IaC/infra/terraform/`, and `IaC/ci-cd/`<br/>QA and testing results in `tests/` and `specs/<feature>/review.md` |
@@ -416,6 +457,8 @@ The 18-step lifecycle below is the detailed execution model inside the SDLC loop
 The installed `speckit` workflow currently executes 14 concrete steps, including sync gates after planning, implementation, and verification. The 18-step model below remains the broader SDLC governance overlay that explains requirement intake, architecture/design promotion, readiness, delivery, synchronization, and maintenance responsibilities around that installed workflow.
 
 #### 3.3.1 Requirements and Architecture Foundation
+
+Phase 0 may use the optional Spec Kit `assess` extension when an idea is not yet ready to become a requirements or architecture increment. Assessment contributes to the existing steps below; it does not add a numbered step or replace the Product, SRS, architecture, or other authoritative artifacts. For already-approved scope or a well-understood fix, continue directly with the relevant Phase 0 activity.
 
 0. **Requirements Baseline**: Define functional and non-functional requirements as traceable SRS items with stable identifiers, measurable behavior, and explicit scope boundaries.
    - **Mapped Long-Lived Documents**:
@@ -439,6 +482,24 @@ The installed `speckit` workflow currently executes 14 concrete steps, including
      - Keep research and proposal documents as evidence inputs for both skills; neither skill makes the proposal itself authoritative.
    - **Cross-Reference Prompt Hint**:
      > *Prompt Hint*: "Treat the research report as non-authoritative input. Extract only stable, reusable decisions or requirements and map each item to the smallest long-lived document that should own it."
+
+##### Assessment stages as Phase 0 inputs
+
+The assessment pipeline maps into the existing Phase 0 activities as follows:
+
+| Assessment stage | Artifact | Contribution to the existing Phase 0 |
+|---|---|---|
+| `intake` | `intake.md` | Captures the idea and its origin as an input to research/proposal intake (`0a`). |
+| `research` | `research.md` | Gathers evidence for and against the idea, with sources and confidence, as supporting evidence for `0a`. |
+| `define` | `problem.md` | Identifies affected users, problem, goals, non-goals, success measures, and cost of inaction to inform the requirements baseline (`0`). |
+| `shape` | `concept.md` | Compares concept-level options, appetite, and trade-offs to inform impact mapping (`0b`) and requirements increment planning (`0c`); it does not produce architecture, technical design, or implementation tasks. |
+| `decide` | `decision.md` | Records a scorecard and `go`, `needs-clarification`, or `kill` verdict. The verdict informs whether Phase 0 proceeds, pauses for named clarification, or stops. |
+
+This mapping assigns assessment outputs to existing work; it does not change the order or numbering of the repository's lifecycle steps. Apply the evidence and decisions iteratively as Phase 0 establishes the authoritative baseline.
+
+The normal path is `intake -> research -> define -> shape -> decide`, but the extension permits `define` to start directly from user input. `shape` requires `problem.md`; `decide` requires `problem.md`, and `go` additionally requires adequate evidence and a recommended concept. If a verdict is `needs-clarification`, provide the missing facts, revisit the named stage with the same slug, and decide again. A `kill` is a valid outcome.
+
+Assessment records are stored in `.specify/assessments/<slug>/`; they are not SRS requirements, approved architecture decisions, pitches, or governed feature specs. For a `go`, continue the normal Phase 0 authority and impact-mapping work. Only after the scope and required repository inputs are established should a contributor choose to pass the decision handoff to `speckit.specify`, which publishes delivery artifacts under `specs/`. Assessment never invokes specification or delivery automatically.
 
 0b. **Long-Lived Document Impact Mapping**: Identify which authoritative or long-lived documents must absorb the proposed increment before delivery work starts.
    - **Document Responsibility Map**:
@@ -1153,6 +1214,7 @@ Use Living Spec behavior only for long-lived authority documents outside a compl
 | [../../specs/pitches/](../../specs/pitches/README.md) | Pitches and betting order | Canonical for bets | One pitch per bet on a Product Milestone (`M-nnn-<slug>.md`); the README holds the ranking. Rules: [Governance §2.3](../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md#23-pitch-template-l15). |
 | [../../specs/spec-traceability.yaml](../../specs/spec-traceability.yaml) | SRS to feature traceability | Canonical | Update when a feature gains, removes, or changes SRS scope. The block between `# BEGIN GENERATED: pitch-trace` and `# END GENERATED: pitch-trace` (pitch, slice, spec, and row links) is script-owned; do not hand-edit it. |
 | [../../specs/spec-sync-status.md](../../specs/spec-sync-status.md) | Feature sync reporting | Canonical | Reflects current coverage, derived status, and evidence links. |
+| `.specify/assessments/` | Pre-SDD idea assessment records | Supporting input | Assessment artifacts inform Phase 0 but do not become governed feature specs or authority for requirements, architecture, or delivery. |
 | [../../.specify/](../../.specify/) | Runtime and automation area | Supporting | Stores templates, workflows, integration metadata, extension catalogs, scripts, and local command assets. |
 | [../../.specify/templates/](../../.specify/templates/) | Spec Kit templates | Supporting | Use as references when shaping governed artifacts, but publish governed outputs in root `specs/`. |
 | [../../docs/spec-driven development (SDD)/](../../docs/spec-driven%20development%20(SDD)/) | Process guidance | Supporting | Method guidance lives here, not governed feature delivery artifacts. |
@@ -1225,6 +1287,8 @@ The current supported synchronization posture is local-script first: `speckit.do
 - Keep [../../specs/spec-traceability.yaml](../../specs/spec-traceability.yaml) synchronized whenever SRS scope changes.
 - Keep [../../specs/spec-sync-status.md](../../specs/spec-sync-status.md) aligned with actual feature status and evidence by running `speckit.doc-sync.gate` / `python scripts/sync_spec_status.py --gate` after planning, implementation, verification, traceability, status, or review changes.
 - Treat the project constitution in [../../.specify/memory/constitution.md](../../.specify/memory/constitution.md) as binding when reviewing or implementing work.
+- Use assessment only when discovery is needed in Phase 0; keep its evidence and verdict separate from authoritative requirements, architecture, and feature-delivery artifacts.
+- When using assessment, review evidence both for and against the idea; treat `go` as input to Phase 0, not automatic approval to specify or implement, and treat `kill` as a successful stop.
 - Use [../../docs/openapi.yaml](../../docs/openapi.yaml) as a mandatory synchronization target for REST API changes.
 - Prefer current official documentation links from `https://github.github.io/spec-kit/` over older repository blob links.
 - Keep diagrams, tables, command names, and prose synchronized so the workflow description does not drift.
@@ -1237,6 +1301,7 @@ The current supported synchronization posture is local-script first: `speckit.do
 
 - **`specify` is not available**: install the CLI with `uv tool install` or use one-shot execution with `uvx --from git+https://github.com/github/spec-kit.git specify ...`.
 - **A command does not appear in the agent**: run `specify extension list`, confirm the related extension is available locally, and review [../../.specify/extensions.yml](../../.specify/extensions.yml).
+- **An assessment command is missing**: confirm the `assess` extension with `specify extension list`; if it is not installed, add it with `specify extension add assess` from the initialized project root, then use the invocation syntax for the active agent integration.
 - **The integration looks wrong**: run `specify integration status` and `specify integration list`; this repository currently expects Codex as default, Copilot installed for portability, and PowerShell-oriented scripts.
 - **Integration status exits non-zero**: the current known condition is `unsafe-multi-install` plus managed-file modification warnings with missing managed files `0` and invalid manifest paths `0`. Missing or invalid managed files, unexpected default integration changes, or new manifest errors require investigation before feature work continues.
 - **The active feature looks wrong**: inspect [../../.specify/feature.json](../../.specify/feature.json). If it does not point at the intended `specs/<feature>/`, fix the feature pointer through the appropriate Spec Kit workflow before running plan, tasks, implement, verify, or sync commands.
@@ -1291,3 +1356,5 @@ The current supported synchronization posture is local-script first: `speckit.do
 - [Integrations Reference](https://github.github.io/spec-kit/reference/integrations.html)
 - [Extensions Reference](https://github.github.io/spec-kit/reference/extensions.html)
 - [Workflows Reference](https://github.github.io/spec-kit/reference/workflows.html)
+- [Idea Assessment Quickstart](https://github.github.io/spec-kit/guides/assessment.html)
+- [Agentic Idea Assessment](https://github.github.io/spec-kit/reference/agentic-assessment.html)

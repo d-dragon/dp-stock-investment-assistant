@@ -13,8 +13,9 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 - If the working branch predates that file, read the fallback copy at `C:\Users\Dell 7470\Documents\dphan\wt-lead-agent-memory\.agents\memory\lead.md`.
 
 ## Safety rules (read first)
-- **Never edit the main working tree.** It holds many uncommitted changes. Make every edit in a named git worktree.
-- After the M-001 pilot, agent edits go in named worktrees on the assigned branch, as the rule above says (D-f applies to the pilot only).
+- **Default: edit in a named worktree.** The primary worktree may contain uncommitted changes, so agent edits MUST use a named git worktree on the assigned branch unless owner (Phan) explicitly requests and authorizes editing the primary worktree for the current task.
+- **Explicit primary-worktree exception:** When Phan gives that authorization, the agent MAY edit only the requested files in the primary worktree. Before writing, inspect `git status` and the target-file diff; preserve all pre-existing changes and do not stage or modify unrelated files. This exception does not override the assigned-branch rule or the prohibition on touching `main`/`master`.
+- Agent edits go in named worktrees on the assigned branch by default; the explicit current-task exception above applies when Phan requests and authorizes it.
 - **No commits, pushes, PRs or branch deletions without Phan's explicit approval** given for that action.
 - **Never touch `main`/`master`.** Work only on the branch Phan assigns for the task; if none is named, ask before writing.
 - Don't stage unrelated changes. In particular, leave the existing `.github/prompts` deletions out unless Phan asks for them.
