@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-22",
+  "briefKind": "eod_prev+overnight+preopen",
+  "eodDate": "2026-12-21",
+  "market": {
+    "vnindex": {"last": 1618.66, "change": -24.67, "changePct": -1.50, "source": "src-stockbiz", "note": "EOD 21/12 locked StockBiz/Vietstock/CafeF"},
+    "hnx": {"last": 238.68, "change": -1.07, "changePct": -0.45, "source": "src-stockbiz"},
+    "foreignNetHoSE": -765,
+    "proprietaryNetHoSE": 35,
+    "note": "Foreign ~-765 tỷ HoSE (VJC dominant ~-525); proprietary prints ~+29 to +40.9 (matched positive, put-through negative)"
+  },
+  "news_events": [
+    "VN-Index mất 24,67 điểm về 1.618,66, xuyên 1.630",
+    "Khối ngoại bán ròng ~765 tỷ HoSE, VJC ~-525",
+    "US SPX +0,66% Nasdaq Comp +0,52% DJI +0,45%",
+    "DXY ~106,14-106,20",
+    "Asia futures mixed, HSI night mildly positive"
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin"
+  },
+  "gaps": ["proprietary exact matched vs total disagree slightly", "NDX not separately locked", "community thin"]
+}

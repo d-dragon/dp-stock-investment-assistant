@@ -4,6 +4,18 @@
   "layout": "monthly-weekly",
   "reports": [
     {
+      "id": "daily-brief-2026-12-22",
+      "date": "2026-12-22",
+      "title": "Nhật ký 22/12 — Prior 1.618,66 mất mạnh, ngoại ~-765 tỷ HoSE, tự doanh ~+35 tỷ, US SPX +0,66%",
+      "status": "preopen",
+      "weekId": "2026-W52",
+      "weekPath": "2026-12/week-52.json",
+      "dayPath": "2026-12/d/2026-12-22.json",
+      "newsPath": "2026-12/n/2026-12-22.json",
+      "analysisPath": "2026-12/a/2026-12-22.md",
+      "path": "index.html#/2026-12-22"
+    },
+    {
       "id": "daily-brief-2026-12-21",
       "date": "2026-12-21",
       "title": "Nhật ký 21/12 — Prior 1.643,33 sau 4 phiên giảm, ngoại ~+108 tỷ HoSE đảo chiều ETF, tự doanh ~+946 tỷ thỏa thuận, US SPX +1,46% Nasdaq +1,92%, Asia futures xanh, mở cửa thứ Hai",

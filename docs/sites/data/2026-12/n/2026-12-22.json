@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-22",
+  "items": [
+    {
+      "id": "n-2026-12-22-001",
+      "impact": "high",
+      "impactScore": 95,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index đóng cửa 1.618,66 điểm (-24,67 / -1,50%), xuyên hỗ trợ 1.630",
+      "url": "https://stockbiz.vn/tin-tuc/chung-khoan-ngay-2112-ap-luc-ban-gia-tang-vn-index-giam-diem-manh-trong-phien-dau-tuan/43235203",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-21T17:55:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Áp lực bán diện rộng, độ rộng nghiêng giảm, thanh khoản HoSE ~14.722 tỷ.",
+      "whyImpact": "Mốc prior locked cho pre-open thứ Ba; bias kỹ thuật về vùng 1.600-1.618."
+    },
+    {
+      "id": "n-2026-12-22-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại bán ròng ~765 tỷ HoSE, VJC chịu ~525 tỷ",
+      "url": "https://cafef.vn/mot-co-phieu-bluechips-bi-khoi-ngoai-xa-hon-500-ty-trong-ngay-vn-index-mat-25-diem-188261221155233615.chn",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-21T15:52:00+07:00",
+      "tickers": [
+        "VJC",
+        "HDB",
+        "TCB",
+        "FPT",
+        "VNM"
+      ],
+      "excerpt": "VJC -525, HDB -102, TCB -100; mua FPT +114, VNM +100.",
+      "whyImpact": "Dòng ngoại đảo chiều bán sau phiên trước; trọng số lớn ảnh hưởng chỉ số."
+    },
+    {
+      "id": "n-2026-12-22-003",
+      "impact": "medium",
+      "impactScore": 72,
+      "rank": 3,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh mua ròng nhẹ ~+30-41 tỷ HoSE (khớp lệnh dương, thỏa thuận âm)",
+      "url": "https://cafef.vn/tu-doanh-ctck-am-tham-gom-hon-1000-ty-dong-tai-bo-doi-co-phieu-chi-trong-2-phien-188261221185406286.chn",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-21T18:53:00+07:00",
+      "tickers": [
+        "BWE",
+        "MCH"
+      ],
+      "excerpt": "CafeF ~+29, nmquan +40,9; BWE và MCH được gom thỏa thuận.",
+      "whyImpact": "Không đủ sức đỡ khi ngoại bán mạnh; phân hóa rõ."
+    },
+    {
+      "id": "n-2026-12-22-004",
+      "impact": "high",
+      "impactScore": 80,
+      "rank": 4,
+      "kind": "market",
+      "board": "global",
+      "title": "US SPX +0,66% lên 7.349,16, Nasdaq Comp +0,52%, DJI +0,45%",
+      "url": "https://www.reuters.com/business/wall-st-futures-edge-up-chips-megacaps-fuel-year-end-rally-hopes-2026-12-21/",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-21T17:54:00+07:00",
+      "tickers": [
+        "SPX",
+        "DJI",
+        "NDX"
+      ],
+      "excerpt": "Megacap (Alphabet, Meta) dẫn dắt, chip yếu hơn; phiên thứ 4 tăng liên tiếp.",
+      "whyImpact": "Overnight risk-on nhẹ hỗ trợ tâm lý mở cửa VN, nhưng chip divergence cần theo dõi."
+    },
+    {
+      "id": "n-2026-12-22-005",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 5,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY đóng cửa khoảng 106,14-106,20",
+      "url": "https://portfolio-terminal.com/markets/us-dollar-index",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-21T22:00:00+07:00",
+      "tickers": [
+        "DXY"
+      ],
+      "excerpt": "Dollar ổn định quanh vùng cao; 10Y ~5,01%.",
+      "whyImpact": "Áp lực tỷ giá không tăng thêm cho VN."
+    },
+    {
+      "id": "n-2026-12-22-006",
+      "impact": "medium",
+      "impactScore": 60,
+      "rank": 6,
+      "kind": "market",
+      "board": "global",
+      "title": "Asia futures mixed: HSI night mildly positive, Nikkei soft",
+      "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/asian-tech-stocks-may-decline-ai-rally-wavers",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-22T07:18:00+07:00",
+      "tickers": [
+        "HSI",
+        "NKY"
+      ],
+      "excerpt": "HSI futures night ~+0,16-0,2%; Nikkei futures/open soft on chip concerns.",
+      "whyImpact": "Truyền dẫn overnight không đồng thuận; VN phụ thuộc nội lực hơn."
+    },
+    {
+      "id": "n-2026-12-22-007",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 7,
+      "kind": "community",
+      "board": "vn",
+      "title": "Cộng đồng FireAnt/F247/newF319 thin trên phiên giảm mạnh",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-22T08:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Không có thread lớn thảo luận ngoại hay tự doanh.",
+      "whyImpact": "Sentiment color only; không phải print."
+    },
+    {
+      "id": "n-2026-12-22-008",
+      "impact": "medium",
+      "impactScore": 55,
+      "rank": 8,
+      "kind": "news",
+      "board": "vn",
+      "title": "HNX-Index giảm 1,07 điểm về 238,68",
+      "url": "https://en.vietstock.vn/2026/12/market-opens-new-week-on-a-negative-note-36-648544.htm",
+      "sourceId": "src-vietstock",
+      "publishedAt": "2026-12-21T21:02:00+07:00",
+      "tickers": [
+        "HNX"
+      ],
+      "excerpt": "Độ rộng âm toàn thị trường.",
+      "whyImpact": "Xác nhận áp lực bán không chỉ tập trung HoSE."
+    }
+  ]
+}
