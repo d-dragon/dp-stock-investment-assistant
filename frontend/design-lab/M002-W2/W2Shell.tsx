@@ -6,9 +6,9 @@ export function W2Shell({state}:{state:W2State}){
   <header className="w2-z2"><strong>dp Stock Assistant</strong>
    <div className="w2-picker"><label>Symbol <input aria-label="Symbol picker" defaultValue={state==='W2c'?'VC':'VCB · Vietcombank'} /></label>
    {state==='W2c'&&<div className="w2-suggest" role="listbox" aria-label="Symbol suggestions">
-     <button aria-selected="true"><b>VCB</b><span>Vietcombank</span><span>HOSE</span></button>
-     <button aria-selected="false"><b>VCG</b><span>Vinaconex</span><span>HOSE</span></button>
-     <button aria-selected="false"><b>VNINDEX</b><span>Index</span></button></div>}</div>
+     <button role="option" aria-selected="true"><b>VCB</b><span>Vietcombank</span><span>HOSE</span></button>
+     <button role="option" aria-selected="false"><b>VCG</b><span>Vinaconex</span><span>HOSE</span></button>
+     <button role="option" aria-selected="false"><b>VNINDEX</b><span>Index</span></button></div>}</div>
    <span>Track · Research Sandbox</span><span>Stage · Insights</span><b>Workspace</b><span>Market Watch</span>
    <span style={{marginLeft:'auto'}}>Search ⌘K</span></header>
   <div className="w2-row">
@@ -16,7 +16,7 @@ export function W2Shell({state}:{state:W2State}){
    <main className="w2-z3"><div>VCB · HOSE 24.10 +2.77%</div>
     <div className="w2-chart">Docked chart · EOD provenance · Tham chiếu / Trần / Sàn: not available</div>
     <div className="w2-tabs" role="tablist"><button role="tab" aria-selected={state!=='W2g'}>Evidence</button><button role="tab" aria-selected={state==='W2g'}>Insights</button>
-    <button style={{marginLeft:'auto'}}>+ Add evidence</button></div>
+    </div><button>+ Add evidence</button><div></div>
     {state==='W2d'&&<p>No evidence yet for VCB · HOSE</p>}
     {(state==='W2e'||state==='W2f')&&<table className="w2-evidence"><tbody>{rows.map(r=><tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>✓</td></tr>)}</tbody></table>}
     {state==='W2g'&&<div className="w2-cards">{[['Price','24.10 +2.77%'],['Liquidity','18.6M'],['Foreign flow','+48.2B VND'],['Room ngoại còn lại','45.28%']].map(k=><div className="w2-kpi" key={k[0]}><div>{k[0]}</div><strong>{k[1]}</strong><p>Source · Observed 22 Dec 2026</p></div>)}</div>}
