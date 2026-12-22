@@ -48,9 +48,9 @@ function FileCard({ file = defaultFile, onReplace, onRemove }: {
   )
 }
 
-function DeclaredSource({ id, value }: { id: string; value?: string }) {
+function DeclaredSource({ id, value, className }: { id: string; value?: string; className?: string }) {
   return (
-    <div className="od-source-block">
+    <div className={className ? `od-source-block ${className}` : 'od-source-block'}>
       <label htmlFor={id}>Declared source</label>
       <input id={id} key={value} defaultValue={value ?? 'vietstock-vcb-export.xlsx — User upload'} />
       <span className="w2-hint">Shown in Evidence as the source for this submission.</span>
@@ -113,7 +113,6 @@ export function W2Shell({ state }: { state: W2State }) {
           <DocIcon /> Insights
         </button>
       </div>
-      {state !== 'W2d' && <span className="w2-head-meta">· Evidence · 14 items · 0 need attention</span>}
       <button type="button" className="od-ghost w2-add" onClick={() => setDialogOpen(true)}>+ Add evidence</button>
     </>
   )
@@ -238,7 +237,7 @@ export function W2Shell({ state }: { state: W2State }) {
       {({ dismiss }) => (
         <div className="od-sources">
           <FileCard />
-          <DeclaredSource id={`${baseId}-declared-f`} />
+          <DeclaredSource id={`${baseId}-declared-f`} className="w2-declared-left" />
           <ul className="w2-approve-points">
             <li><b>⚠ Outside approved list</b><span>This user-uploaded source is not on the approved source list for VCB · HOSE.</span></li>
             <li><b>▦ This submission only</b><span>Approval applies only to this one file for the current Insight. It does not add this source to the approved list.</span></li>
