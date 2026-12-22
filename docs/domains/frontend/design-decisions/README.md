@@ -14,4 +14,5 @@ Design decision records for frontend UX/UI choices: one ADR-lite file per choice
 |---|---|---|---|---|
 | [DDR-001](./DDR-001-s1-d1-zone-layout.md) | S1-D1 | Zone layout Z1–Z4: Option D, Insight Studio workbench (pilot L1) | decided | 2026-12-15 |
 | [DDR-002](./DDR-002-s3-d1-docked-chart.md) | S3-D1 | Docked chart in Sandbox Z3 (pilot L2); no band lines; visual-only range pills | decided | 2026-12-16 |
-| DDR-003 | S1-D1 | Change request on the L1 decision (pilot L3; only if it supersedes DDR-001) | not started | — |
+| [DDR-003](./DDR-003-a3-d1-symbol-intake.md) | A3-D1 | Symbol intake in Z2 picker (W2c–W2d); Z3 prompt deferred | decided | 2026-12-22 |
+| [DDR-004](./DDR-004-b3-d1-evidence-desk.md) | B3-D1 | EvidenceDesk finalized stage (W2e–W2g) | decided | 2026-12-22 |
