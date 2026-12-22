@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document | User Journeys with Wireframes · DP Stock-Investment Assistant |
-| Version | v1.0.14 |
+| Version | v1.0.15 |
 | Date | 2026-12-22 |
-| Status | Review · W2b includes a proposed M-002 intake concept; frame snapshots remain journey-v1.0.0 |
+| Status | Review · W2b–W2g include the proposed M-002 intake wireframes (§2.1.1, §3); W1–W6 snapshots remain journey-v1.0.0, W2c–W2g snapshots exported alongside journey-v1.0.0, pending Figma frames |
 | Owner | Product Owner |
 | Maintainer | UX Designer |
 | Related | [Product v1.8.8](./PRODUCT_SPECIFICATION.md) · [IA map v1.0.4](./CONCEPTUAL_IA_MAP.md) · `frames.json` → Figma (Journeys v1.0.0) |
@@ -56,7 +56,7 @@ Every frame follows these rules; they are defined elsewhere and not restated her
 | **J-TFI-1** | Journey | Pass: Insights → Working Thesis → Decision gate Pass → Position on Portfolio |
 | **J-TFI-2** | Journey | Fail/Revise: same path to the Decision gate → Revise, no Position → Working Thesis |
 | **J-TFI-B1–B4** | Branch | Named branches without frames (§2.3) |
-| **W1–W6, W2b, W3b** | Frame | 8 frames (§3) |
+| **W1–W6, W2b–W2g, W3b** | Frame | 13 frames (§3); W2c–W2g are the J-TFI-1.1 M-002 intake states |
 
 ---
 
@@ -85,7 +85,7 @@ flowchart LR
 
 | Step | User intent | Product focus | Placement (zones) | Frame | Entry → Exit |
 |---|---|---|---|---|---|
-| **J-TFI-1.1** | Add a Vietnam-listed symbol and gather evidence | Insights first; user-provided information may be submitted for ingestion; show basic accepted data with provenance or a stopped ingestion outcome; both tracks visible; no Position | Z2 symbol + Insights · Z1 A, > Insights · Z3 Insight + intake/evidence area + docked chart · Z4 | W2b (proposed intake concept below) | Open Workspace → find and add symbol to Insights → provide information manually, by machine-readable file, or by validated link + structured metadata → inspect basic accepted evidence/provenance or stopped ingestion outcome in Z3 → remain in Insights |
+| **J-TFI-1.1** | Add a Vietnam-listed symbol and gather evidence | Insights first; user-provided information may be submitted for ingestion; show basic accepted data with provenance or a stopped ingestion outcome; both tracks visible; no Position | Z2 symbol + Insights · Z1 A, > Insights · Z3 Insight + intake/evidence area + docked chart · Z4 | W2b + W2c–W2g (§3) | Open Workspace → find and add symbol to Insights → provide information manually, by machine-readable file, or by validated link + structured metadata → inspect basic accepted evidence/provenance or stopped ingestion outcome in Z3 → remain in Insights |
 | **J-TFI-1.2** | Form the Working Thesis with Bull/Bear | Multi-stance ≠ Dual-Track; still Track A; no Position | Z2 Working Thesis · Z1 A, > Thesis · Z3 Working Thesis + Multi-stance + docked chart · Z4 | W3b | From Insights → Z3 CTA **Go to Decision gate** |
 | **J-TFI-1.3** | Promote or revise | Checklist fixed at gate open; Pass available only when all mandatory items are met and creates a Position + Decision record; Revise records Fail, no Position; no Case is created | Z2 Decision gate · Z1 A, > Decision · Z3 checklist, chart yielded · Z4 | W4 | From Working Thesis → **Pass → Position** (J-TFI-1.4) or **Revise** (J-TFI-2) |
 | **J-TFI-1.4** | Work the Position on Track B | Portfolio hosts the Position; Thesis attached; Case chip only when Case-on | Z2 Position + Portfolio (+ Case chip) · Z1 B, > Portfolio · Z3 size / stop / levels · Z4 | W6 | Decision gate Pass → Position active (size, stop, carried levels) |
@@ -191,7 +191,7 @@ The baselined SRS lines below govern M-002's J-TFI-1.1 scope (slice-level accept
 
 For M-002, SR-4.2.1 covers symbol resolution and attachment; SR-4.4.1 covers approved/out-of-list source selection; SR-4.4.2–4.4.4 and SNR-4.1.1 (P0) cover provenance, confidence, validation and submission outcomes; SR-9.1.3 covers basic symbol-linked accepted-evidence records (fully scoped to M-002, while SR-9.1.1 matures Insights in M-003); and SNR-3.2.2 + SNR-3.3.1 cover pre-auth simple user-ID partitioning and input validation (while SNR-3.2.1 authenticated isolation stays in M-000 Pitch A, landing after M-002). OI-6 is resolved: Phase 1 confidence is positive when a payload/file is valid and machine-readable (such as JSON or Excel/spreadsheet formats) or when a web link passes URL validation with required user-supplied structured metadata (stored as a link reference without remote page scraping). Provider sources come from a pre-defined list; a source outside that list requires explicit user approval. Licensing and redistribution terms are deferred and are not an M-002 implementation gate.
 
-Purpose: show a provisional W2b content arrangement for M-002 while preserving the locked zone anatomy; this is not a design lock.
+Purpose: show the W2b–W2g content arrangement for M-002 (PO-reviewed wireframes, 2026-12-22) while preserving the locked zone anatomy; this is not a design lock. Z3 general arrangement: downsized one-line symbol strip and docked chart on top, saving space for the Insights area below; tabs **[Evidence] [Insights]** (Evidence left, Insights right of Evidence); Adding evidence is a pop-up panel; listed evidence is dense rows under the Evidence tab; the Insights tab shows charts, cards, text and infographics derived from evidences. No `Active` or `Accepted` label is displayed on the UI.
 
 ```mermaid
 ---
@@ -202,15 +202,20 @@ flowchart TB
   subgraph work["Adaptive Workspace"]
     direction LR
     Z1["Z1 Left sidebar<br/>Track A active · Insights stage"]
-    subgraph Z3["Z3 Main workspace · W2b proposed content"]
+    subgraph Z3["Z3 Main workspace · W2b–W2g content"]
       direction TB
-      Head["Symbol identity (or empty-state symbol picker prompt)<br/>Company · ticker · market"]
-      Actions["Add information<br/>Manual entry · file upload · link + metadata"]
+      Head["Downsized symbol strip (one line)<br/>Ticker · market · price (or empty-state symbol prompt)"]
+      Chart["Docked price chart (compact, on top)<br/>Sandbox market anchor · EOD provenance"]
+      Tabs["Tabs: [Evidence] [Insights]<br/>Evidence left · Insights right of Evidence"]
+      Evidence["Evidence tab: listed evidence dense rows<br/>Evidence · Source · Observed · Added · State<br/>Expanded provenance (vi-VN)"]
+      Insights["Insights tab: charts · cards · text · infographics<br/>derived from evidences, provenance footer"]
+      Actions["Add evidence → pop-up panel<br/>Manual · File · Link + metadata"]
       Approval["Out-of-list source approval (conditional)<br/>Explicit approve / reject before validation"]
-      Status["Ingestion outcome (one-shot)<br/>Processing · Ready (accepted) · Needs attention · Rejected"]
-      Evidence["Basic accepted evidence<br/>Data preview · source · source time (if available) · received time (vi-VN)<br/>Confidence: valid machine-readable or link + metadata"]
-      Chart["Docked price chart<br/>Sandbox market anchor"]
-      Head --> Actions --> Approval --> Status --> Evidence --> Chart
+      Status["Ingestion outcome (one-shot, no Accepted label)<br/>Processing · Ready · Needs attention · Rejected"]
+      Head --> Chart --> Tabs
+      Tabs --> Evidence
+      Tabs --> Insights
+      Actions --> Approval --> Status --> Evidence
     end
     Z4["Z4 AI companion<br/>Supporting context; not the source of truth"]
   end
@@ -220,16 +225,16 @@ flowchart TB
   Z3 --- Z4
 ```
 
-*Figure 4 — Proposed W2b content arrangement for M-002 inside the locked Z1–Z4 Adaptive Workspace anatomy, placing symbol identity, intake actions, conditional source approval, one-shot ingestion status, basic accepted evidence with `vi-VN` provenance, and the docked price chart in Z3 (provisional concept, not a design lock).*
+*Figure 4 — W2b–W2g content arrangement for M-002 inside the locked Z1–Z4 Adaptive Workspace anatomy: downsized symbol strip and docked chart on top of Z3, [Evidence] [Insights] tabs below (listed evidence dense rows; evidence-derived charts/cards/text/infographics), Adding-evidence pop-up, conditional source approval, and one-shot outcome (not a design lock).*
 
 The proposed display states are intentionally outcome-oriented, not design acceptance:
 
 | State | Z3 treatment in the concept | Open design/requirement question |
 |---|---|---|
-| No submission yet | Keep the attached symbol header and chart (or empty-state symbol prompt if none attached, plus unresolved feedback on invalid symbol); offer manual entry, file upload, or link + metadata | Which input fields, file types, and required link-metadata fields are in the first slice? |
+| No submission yet | Keep the downsized symbol strip and compact chart (or empty-state symbol prompt if none attached, plus unresolved feedback on invalid symbol); offer manual entry, file upload, or link + metadata | Which input fields, file types, and required link-metadata fields are in the first slice? |
 | Awaiting source approval | Pause before validation when the source is outside the pre-defined approved list; prompt the user to explicitly approve or reject that source | What source details are shown in the approval prompt, and does approval apply per submission only? |
 | Processing | Show that validation/ingestion is in progress and not yet available as accepted evidence | Is processing synchronous or asynchronous, and can an in-flight submission be cancelled? |
-| Ready (Accepted) | Show the accepted evidence preview with source, received time, source/observation time when available (`vi-VN` formatted), and positive confidence; retain the chart anchor | Which provenance fields are mandatory vs optional in the display card? |
+| Ready (Accepted) | Show listed evidence (Evidence tab) and evidence-derived content (Insights tab) with source, received time, source/observation time when available (`vi-VN` formatted), and positive confidence; retain the chart anchor | Which provenance fields are mandatory vs optional in the display card? |
 | Needs attention | Stop without accepting as evidence; explain what is incomplete or inconsistent (one-shot outcome; no in-flow resubmit loop) | Which validation cases classify as `Needs attention` vs `Rejected`? |
 | Rejected | Stop without accepting as evidence; explain why the source or payload was rejected (unapproved out-of-list source, unsupported/unreadable file, or invalid URL/schema; one-shot outcome) | Which rejection reasons and error codes are surfaced to the user? |
 
@@ -285,6 +290,11 @@ Frames prove the IA map; they do not define a second zone map. Each frame shows 
 | W1 | Empty Adaptive Workspace shell | Zone anatomy: Z2, Z1 (nothing active), Z3 + Z4 | Orientation / Figma start |
 | W2 | Insights landing (no-chart variant) | Insights default landing on Track A | J-TFI-1.1 (variant) |
 | W2b | Insights + chart | Sandbox chart lock with the Insight Core | **J-TFI-1.1**, **J-TFI-2.1** |
+| W2c | Find & attach symbol | Symbol search/resolve entry to Insights | **J-TFI-1.1** |
+| W2d | Attached · no evidence yet | Downsized symbol strip, compact chart, empty [Evidence] [Insights] tabs | **J-TFI-1.1** |
+| W2e | Adding evidence (pop-up) | One-shot submission pop-up over Evidence tab | **J-TFI-1.1** |
+| W2f | Awaiting source approval | Out-of-list source pause before validation | **J-TFI-1.1** |
+| W2g | Evidence listed · Insights content | Dense listed evidence + provenance; Insights charts/cards/text/infographics | **J-TFI-1.1** |
 | W3 | Working Thesis + Multi-stance (no-chart variant) | Bull/Bear ≠ Dual-Track | J-TFI-1.2 (variant) |
 | W3b | Working Thesis + chart | Sandbox chart lock with the Working Thesis Core | **J-TFI-1.2**, **J-TFI-2.2** |
 | W4 | Decision gate | Promotion A → B; chart yields; Pass (only when all mandatory items are met) → Position; Revise → Fail recorded, unmet items shown | **J-TFI-1.3**, **J-TFI-2.3** |
@@ -309,8 +319,64 @@ Frames prove the IA map; they do not define a second zone map. Each frame shows 
 
 ![W2b · Insights with docked price chart in Z3 and the Continue to Working Thesis CTA](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2b.png)
 
-- **Intent:** Sandbox Z3 = docked price chart plus the active Insight Core; the chart is a market anchor, not a Core domain. The proposed M-002 intake and evidence arrangement is described in §2.1.1; this existing snapshot does not contain it.
+- **Intent:** Sandbox Z3 = docked price chart plus the active Insight Core; the chart is a market anchor, not a Core domain. The M-002 intake states are W2c–W2g (§3.4.1–3.4.5, described in §2.1.1); this existing snapshot does not contain them.
 - **Serves:** J-TFI-1.1 and J-TFI-2.1 (default frame; flow start).
+
+#### W2c–W2g · J-TFI-1.1 M-002 intake wireframes (proposed)
+
+Wireframes (PO-reviewed 2026-12-22) with PNG snapshots in `docs/figma/snapshots/journey-v1.0.0/Design System/Wireframe/` (`W2c.png`–`W2g.png`), pending Figma frames in `frames.json`. Common anatomy: Z2 top chrome with header utilities at right; Z1 Dual-Track/Lifecycle status only; Z3 downsized one-line symbol strip and compact docked chart on top (saving space for the Insights area), tabs **[Evidence] [Insights]** below (Evidence left, Insights right of Evidence); Z4 AI companion explains/drafts only. No `Active` or `Accepted` label is displayed. Corner cases are notes, not frames: unresolved symbol (feedback, stop, nothing attached), Processing (outcome area only, not yet evidence), Needs attention / Rejected (outcome + reason only, never a listed-evidence row, nothing stored), degraded/unavailable (explicit cue, distinct from not-found). Locks: chart is a docked market anchor, not a Core domain, and Insight stays primary; Pass later creates a Position (not a Case); Case optional, never required; branches B1/B2 deferred, no frames.
+
+### 3.4.1 W2c · Find & attach symbol
+
+![W2c · Find and attach a Vietnam-listed symbol to Insights, search prompt in Z3](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2c.png)
+
+- **Intent:** attach one Vietnam-listed symbol or benchmark index to Insights; no Position yet.
+- **Z2:** `[Search symbol] [Insights]` plus header utilities.
+- **Z1:** Track A, > Insights.
+- **Z3:** search by ticker or company name (Z3 empty-state prompt; Z2 picker mirrors it); results show ticker, Vietnamese name, exchange/index; chart area is a neutral placeholder; Insights area starts after attach.
+- **Z4:** asks which symbol evidence is being gathered on; writes nothing.
+- **Serves:** J-TFI-1.1 entry. Trace: SR-4.2.1. Open: symbol universe/duplicates `[NEEDS CLARIFICATION]`.
+
+### 3.4.2 W2d · Attached · no evidence yet
+
+![W2d · Attached symbol with downsized strip, compact docked chart, empty Evidence and Insights tabs](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2d.png)
+
+- **Intent:** gather evidence on the attached symbol; chart anchors, Insight is the primary work.
+- **Z2:** `[VCB] [Insights]` plus header utilities.
+- **Z1:** Track A, > Insights; no Position.
+- **Z3:** downsized one-line symbol strip; compact docked chart with EOD provenance and explicit unavailable cue for absent tham chiếu/trần/sàn bands; tabs [Evidence] [Insights]; Evidence tab shows empty listed-evidence rows (Evidence · Source · Observed · Added · State) and an **Add evidence** action opening the W2e pop-up.
+- **Z4:** helps mark levels that matter; chart is not the product.
+- **Serves:** J-TFI-1.1. Trace: SR-4.1.1, SR-4.2.1.
+
+### 3.4.3 W2e · Adding evidence (pop-up panel)
+
+![W2e · Adding evidence pop-up over the Evidence tab listed rows](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2e.png)
+
+- **Intent:** submit one one-shot evidence attempt; listed evidence stays visible behind the pop-up.
+- **Z2 / Z1:** as W2d.
+- **Z3:** Evidence tab (left, selected by tab styling only) with listed evidence dimmed behind a centred **Add evidence** pop-up: Manual / File / Link + metadata modes, declared source, one-shot warning (no resubmit/retry in this flow), Back / Submit. No parse preview, dry-run counts, or column-mapping wizard unless a later PO decision adds them.
+- **Z4:** may draft the note; the user submits it.
+- **Serves:** J-TFI-1.1. Trace: SR-4.4.4, SNR-3.3.1, SNR-4.1.1. Open: manual/file/link field sets `[NEEDS CLARIFICATION]`.
+
+### 3.4.4 W2f · Awaiting source approval
+
+![W2f · Awaiting out-of-list source approval before validation](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2f.png)
+
+- **Intent:** pause before validation for an out-of-list source; decision is per submission.
+- **Z2 / Z1:** as W2d.
+- **Z3:** source-outside-approved-list prompt naming the declared source, **Approve / Reject**, stating validation has not run yet; listed evidence unchanged behind/below. Reject ends as a Rejected outcome with reason and nothing stored (corner-case note, no frame).
+- **Z4:** explains the source is not on the approved list; decides nothing.
+- **Serves:** J-TFI-1.1. Trace: SR-4.4.1. Open: approval details shown `[NEEDS CLARIFICATION]`.
+
+### 3.4.5 W2g · Evidence listed · Insights content
+
+![W2g · Listed evidence dense rows with provenance and Insights evidence-derived content](../figma/snapshots/journey-v1.0.0/Design%20System/Wireframe/W2g.png)
+
+- **Intent:** inspect basic accepted evidence and its provenance in Z3 and remain in Insights.
+- **Z2 / Z1:** as W2d; no Position.
+- **Z3:** downsized symbol strip and compact chart on top. **Evidence tab:** listed evidence dense rows (Evidence · Source · Observed · Added · State), expanded provenance with source posture, observed vs received times (`vi-VN`, Asia/Ho_Chi_Minh), and confidence; outcome counts, if shown, await partial-failure semantics. **Insights tab** (right of Evidence): charts, cards, text and infographics derived from evidences, each with a provenance footer; basic preview in M-002, curation and AI attribution remain M-003 (SR-9.1.1/9.1.2). **Add evidence** reopens the W2e pop-up for a new one-shot submission.
+- **Z4:** summarises only what the listed evidence supports.
+- **Serves:** J-TFI-1.1 exit. Trace: SR-4.4.2, SR-4.4.3, SR-9.1.3.
 
 ### 3.5 W3 · Working Thesis + Multi-stance (no-chart variant)
 
@@ -384,6 +450,7 @@ A PO can answer from this doc alone:
 | 3 | Next snapshot release | Re-export the 8 PNGs after the v1.0.0 text fixes (zone and track labels, W6 link removal, Z1 title overlap fix in the plugin); W4 Pass-disabled state and unmet-items list; W6 light status cue. |
 | 4 | Remove Appendix A | Drop the legacy ASCII frames in the next version. |
 | 5 | Detailed Z1 sidebar and Z2 utilities design | Deferred per IA §2.6. |
+| 6 | Figma frames for W2c–W2g | PNG snapshots exported (§3.4.1–3.4.5); `frames.json` frames still pending. |
 
 ---
 
@@ -391,6 +458,7 @@ A PO can answer from this doc alone:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.0.15 | 2026-12-22 | Added PO-reviewed J-TFI-1.1 M-002 intake wireframes W2c–W2g to §3 (find/attach, attached-empty, Adding-evidence pop-up, source approval, listed evidence + Insights content; corner cases as notes) and updated §2.1.1/Figure 4: downsized symbol strip and compact docked chart on top, [Evidence] [Insights] tabs (Evidence left), listed evidence dense rows, Insights charts/cards/text/infographics from evidences, no Active/Accepted labels. PNG snapshots `W2c.png`–`W2g.png` exported to the journey-v1.0.0 Wireframe snapshot folder and linked per §3 convention; Figma frames pending. |
 | v1.0.14 | 2026-12-22 | Synced J-TFI-1.1 `SR-4.2.1` row with Product v1.8.8, SRS 0.3.9, and the `vietnam-symbol-list` assessment `go` decision (Option B): included benchmark indices (`asset_type='index'`), accepted ~586-ticker EODHD `VN` subset note, and persisted work-item attachment. |
 | v1.0.13 | 2026-12-22 | Synced J-TFI-1.1 M-002 coverage note and table with Product v1.8.7, SRS 0.3.8, and the `vietnam-market-data-providers` assessment decision: updated SR-4.1.1 to on-demand market price/EOD retrieval (with absent bands marked unavailable), updated SR-4.2.1 to the admitted Vietnam symbol directory, and noted SR-4.1.2 (P1 fundamentals) deferral to Phase 2 `M-014`. |
 | v1.0.12 | 2026-12-19 | Reconciled J-TFI-1.1 with M-002, IA v1.0.4 and SRS 0.3.7: aligned flowchart, sequence diagram, W2b provisional wireframe and 6-state table around one-shot user submission (no resubmit loop; provider fetch noted separately), Z2 compact symbol switcher + Z3 empty-state prompt, out-of-list source approval, `Accepted`/`Needs attention`/`Rejected` outcomes, mandatory received time + available source time (`vi-VN`), standalone **SR-9.1.3** / **SNR-3.2.2**, and web-link reference + structured metadata ingress (no scraping). Updated related-document versions. |
