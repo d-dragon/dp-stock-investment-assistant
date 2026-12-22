@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState, type DragEvent } from 'react'
 import { DialogShell } from '../S1-D1/optionD/dialog'
 import { EvidenceGrid } from '../S1-D1/optionD/EvidenceGrid'
 import { CheckIcon, DocIcon } from '../S1-D1/optionD/icons'
@@ -25,25 +25,34 @@ const suggestions = [
 ] as const
 type Method = 'manual' | 'file' | 'link'
 
-function FileCard() {
+type UploadedFile = { name: string; sizeLabel: string }
+const defaultFile: UploadedFile = { name: 'vietstock-vcb-export.xlsx', sizeLabel: '1.2 MB' }
+function formatSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+function FileCard({ file = defaultFile, onReplace, onRemove }: {
+  file?: UploadedFile; onReplace?: () => void; onRemove?: () => void
+}) {
   return (
     <div className="w2-file-card">
       <span className="w2-file-badge" aria-hidden="true">▦</span>
       <span className="w2-file-meta">
-        <b>vietstock-vcb-export.xlsx</b>
-        <span>1.2 MB · Uploaded just now</span>
+        <b>{file.name}</b>
+        <span>{file.sizeLabel} · Uploaded just now</span>
       </span>
-      <button type="button" className="od-icon-btn" aria-label="Replace file">⛓</button>
-      <button type="button" className="od-icon-btn" aria-label="Remove file">🗑</button>
+      <button type="button" className="od-icon-btn" aria-label="Replace file" onClick={onReplace}>⛓</button>
+      <button type="button" className="od-icon-btn" aria-label="Remove file" onClick={onRemove}>🗑</button>
     </div>
   )
 }
 
-function DeclaredSource({ id }: { id: string }) {
+function DeclaredSource({ id, value }: { id: string; value?: string }) {
   return (
     <div className="od-source-block">
       <label htmlFor={id}>Declared source</label>
-      <input id={id} defaultValue="vietstock-vcb-export.xlsx — User upload" />
+      <input id={id} key={value} defaultValue={value ?? 'vietstock-vcb-export.xlsx — User upload'} />
       <span className="w2-hint">Shown in Evidence as the source for this submission.</span>
     </div>
   )
@@ -55,6 +64,21 @@ export function W2Shell({ state }: { state: W2State }) {
   const [query, setQuery] = useState(state === 'W2c' ? 'VC' : 'VCB · Vietcombank')
   const [dialogOpen, setDialogOpen] = useState(state === 'W2e' || state === 'W2f')
   const [method, setMethod] = useState<Method>('file')
+  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(defaultFile)
+  const [dragging, setDragging] = useState(false)
+  const [linkUrl, setLinkUrl] = useState('')
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const acceptFile = (file: File | undefined) => {
+    if (file) setUploadedFile({ name: file.name, sizeLabel: formatSize(file.size) })
+  }
+  const onDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault(); setDragging(false); acceptFile(e.dataTransfer.files[0])
+  }
+  const linkHost = (() => { try { return linkUrl ? new URL(linkUrl).host : '' } catch { return '' } })()
+  const declaredValue = method === 'link'
+    ? `${linkHost || 'Link'} — User link`
+    : method === 'manual' ? 'Manual entry — User input'
+    : `${uploadedFile?.name ?? 'No file selected'} — User upload`
   const [tab, setTab] = useState<'evidence' | 'insights'>(state === 'W2g' ? 'insights' : 'evidence')
   const insights = tab === 'insights'
 
@@ -155,12 +179,24 @@ export function W2Shell({ state }: { state: W2State }) {
           </div>
           <div role="tabpanel" id={`${baseId}-method-panel`} aria-labelledby={`${baseId}-method-${method}`} className="od-method-panel">
             {method === 'file' && (
-              <div className="w2-drop">
-                <div>
+              <div className={dragging ? 'w2-drop w2-drop-dragging' : 'w2-drop'}
+                onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
+                onDragLeave={() => setDragging(false)} onDrop={onDrop}>
+                <div className="w2-drop-copy">
                   <p><b>JSON, CSV or XLSX - one file per submission</b></p>
                   <p className="w2-hint">Only one file is accepted per submission. The file will be stored as provided.</p>
+                  <p className="w2-hint">{dragging ? 'Drop the file to upload it.' : 'Drag and drop a file here, or'}</p>
+                  <button type="button" className="od-ghost w2-upload" onClick={() => fileInputRef.current?.click()}>
+                    ⬆ Upload
+                  </button>
+                  <input ref={fileInputRef} className="od-sr" type="file" aria-label="Upload evidence file"
+                    accept=".json,.csv,.xlsx,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    onChange={(e) => { acceptFile(e.target.files?.[0]); e.target.value = '' }} />
                 </div>
-                <FileCard />
+                {uploadedFile
+                  ? <FileCard file={uploadedFile} onReplace={() => fileInputRef.current?.click()}
+                      onRemove={() => setUploadedFile(null)} />
+                  : <p className="w2-hint w2-no-file">No file selected yet.</p>}
               </div>
             )}
             {method === 'manual' && (
@@ -170,20 +206,21 @@ export function W2Shell({ state }: { state: W2State }) {
               </div>
             )}
             {method === 'link' && (
-              <div className="od-source-block">
+              <div className="od-source-block w2-link-block">
                 <label htmlFor={`${baseId}-link`}>Link + metadata</label>
-                <input id={`${baseId}-link`} type="url" placeholder="https://…" />
+                <input id={`${baseId}-link`} type="url" placeholder="https://…" value={linkUrl}
+                  onChange={(e) => setLinkUrl(e.target.value)} />
                 <span className="w2-hint">Validated link with structured metadata. The page is not fetched.</span>
               </div>
             )}
           </div>
-          <DeclaredSource id={`${baseId}-declared`} />
+          <DeclaredSource id={`${baseId}-declared`} value={declaredValue} />
           <div className="w2-warn" role="note">
             <p><b>⚠ One-shot submission — cannot be edited, no resubmit or retry in this flow</b></p>
-            <p>Once you submit, this file becomes locked evidence for VCB · HOSE and cannot be changed, replaced, or resubmitted.</p>
+            <p>Once you submit, this submission becomes locked evidence for VCB · HOSE and cannot be changed, replaced, or resubmitted.</p>
           </div>
           <div className="w2-dialog-foot">
-            <span className="w2-hint">Draft autosaved · Source: Local file</span>
+            <span className="w2-hint">Draft autosaved · Source: {method === 'link' ? 'User link' : method === 'manual' ? 'Manual entry' : 'Local file'}</span>
             <span className="od-dialog-actions">
               <button type="button" className="od-ghost" onClick={dismiss}>Back</button>
               <button type="button" className="od-primary w2-primary" onClick={dismiss}>Submit evidence →</button>
