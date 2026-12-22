@@ -1,17 +1,8 @@
-.w2{font-family:system-ui,sans-serif;background:var(--surface-bg);color:var(--surface-text);min-height:100vh}
-.w2-z2{display:flex;gap:16px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--surface-line);position:relative}
-.w2-picker{position:relative}.w2-picker input{background:var(--surface-card);color:var(--surface-text);border:1px solid var(--accent);border-radius:6px;padding:6px 10px}
-.w2-suggest{position:absolute;top:calc(100% + 4px);left:0;width:340px;background:var(--surface-card);border:1px solid var(--surface-line);border-radius:8px;z-index:5}
-.w2-suggest button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--surface-text);padding:10px;cursor:pointer}
-.w2-suggest button[aria-selected=true]{background:var(--accent)}
-.w2-row{display:flex}.w2-z1{width:200px;padding:14px;border-right:1px solid var(--surface-line);color:var(--surface-text)}
-.w2-z3{flex:1;padding:14px}.w2-z4{width:320px;padding:14px;border-left:1px solid var(--surface-line);color:var(--surface-text)}
-.w2-chart{height:260px;border:1px solid var(--surface-line);border-radius:8px;display:grid;place-items:center;color:var(--surface-text);margin:10px 0}
-.w2-tabs{display:flex;gap:18px;border-bottom:1px solid var(--surface-line)}
-.w2-tabs button{background:none;border:0;color:var(--surface-text);padding:10px 2px;cursor:pointer}
-.w2-tabs button[aria-selected=true]{color:var(--surface-text);border-bottom:2px solid var(--accent)}
-.w2-evidence{width:100%;border-collapse:collapse}.w2-evidence td{padding:10px;border-bottom:1px solid var(--surface-line)}
-.w2-dialog{position:fixed;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--surface-bg) 70%,transparent)}
-.w2-card{background:var(--surface-card);border:1px solid var(--surface-line);border-radius:12px;padding:20px;width:560px}
-.w2-warn{color:var(--surface-text)} .w2-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.w2-kpi{border:1px solid var(--surface-line);border-radius:8px;padding:14px}
+/* Positioning only; all color/style from S1-D1 optionD.css */
+.w2-picker{position:relative}
+.w2-picker input{width:150px;padding:2px 6px;background:var(--surface-bg);color:var(--surface-text);border:1px solid var(--surface-line);border-radius:4px}
+.w2-suggest{position:absolute;top:calc(100% + 4px);left:0;z-index:20;display:flex;flex-direction:column;gap:4px;width:340px;padding:6px;background:var(--surface-card);border:1px solid var(--surface-line);border-radius:6px}
+.w2-suggest .od-menu-item{justify-content:flex-start;color:var(--surface-text);background:var(--surface-card)}
+.w2-evidence{width:100%}
+.w2-evidence td{color:var(--surface-text)}
+.od-root button.w2-primary{color:var(--surface-text)}
