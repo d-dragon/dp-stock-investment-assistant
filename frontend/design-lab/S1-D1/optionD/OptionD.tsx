@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import './optionD.css'
 import { DataSourcesDialog } from './DataSourcesDialog'
 import { DialogShell } from './dialog'
@@ -38,7 +38,7 @@ function workspaceRows(stage: StageId, chartCollapsed: boolean, chartPx: number,
 
 export type AccentChoice = 'bone' | 'cool'
 
-export function OptionDLayout({ accent = 'cool' }: { accent?: AccentChoice }) {
+export function OptionDLayout({ accent = 'cool', symbolPicker, insightHead, insightBody, overlay }: { accent?: AccentChoice; symbolPicker?: ReactNode; insightHead?: ReactNode; insightBody?: ReactNode; overlay?: ReactNode }) {
   const baseId = useId()
   const z1Id = `${baseId}-z1`
   const workspaceTabId = `${baseId}-tab-workspace`
@@ -232,6 +232,7 @@ export function OptionDLayout({ accent = 'cool' }: { accent?: AccentChoice }) {
         workspacePanelId={workspacePanelId}
         marketPanelId={marketPanelId}
         onTab={setTab}
+        symbolPicker={symbolPicker}
       />
       <div
         ref={workspaceRef}
@@ -303,6 +304,8 @@ export function OptionDLayout({ accent = 'cool' }: { accent?: AccentChoice }) {
           maximizeRef={maximizeRef}
           chartRef={chartRef}
           chartSplitRef={chartSplitRef}
+          insightHead={insightHead}
+          insightBody={insightBody}
         />
         <Splitter
           orientation="vertical"
@@ -379,6 +382,7 @@ export function OptionDLayout({ accent = 'cool' }: { accent?: AccentChoice }) {
         )}
       </DialogShell>
       <DataSourcesDialog open={sourcesOpen} onDismiss={() => setSourcesOpen(false)} />
+      {overlay}
     </div>
   )
 }

@@ -1,8 +1,37 @@
-/* Positioning only; all color/style from S1-D1 optionD.css */
-.w2-picker{position:relative}
-.w2-picker input{width:150px;padding:2px 6px;background:var(--surface-bg);color:var(--surface-text);border:1px solid var(--surface-line);border-radius:4px}
-.w2-suggest{position:absolute;top:calc(100% + 4px);left:0;z-index:20;display:flex;flex-direction:column;gap:4px;width:340px;padding:6px;background:var(--surface-card);border:1px solid var(--surface-line);border-radius:6px}
-.w2-suggest .od-menu-item{justify-content:flex-start;color:var(--surface-text);background:var(--surface-card)}
+/* W2 concept positioning on S1-D1 optionD.css; colors from surface tokens only */
+.w2-picker{position:relative;display:inline-flex}
+.w2-picker input{width:230px;padding:4px 8px;background:var(--surface-bg);color:var(--surface-text);border:1px solid var(--accent);border-radius:6px}
+.w2-suggest{position:absolute;top:calc(100% + 6px);left:0;z-index:30;display:flex;flex-direction:column;gap:2px;width:360px;padding:6px;background:var(--surface-card);border:1px solid var(--surface-line);border-radius:8px}
+.w2-suggest .od-menu-item{gap:16px;padding:10px;color:var(--surface-text);background:transparent;border:0;text-align:left;cursor:pointer}
+.w2-suggest .w2-suggest-on{background:var(--accent);color:var(--surface-text);border-radius:6px}
+.w2-suggest-x{margin-left:auto}
+.w2-tabs{display:flex;gap:20px;align-items:center}
+.w2-tabs [role='tab']{display:inline-flex;gap:6px;align-items:center;padding:8px 2px;color:var(--surface-text);background:transparent;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.w2-tabs [role='tab'][aria-selected='true']{border-bottom-color:var(--accent);font-weight:600}
+.w2-count{padding:0 6px;border-radius:8px;background:var(--surface-line);color:var(--surface-text);font-size:11px}
+.w2-head-meta{color:var(--surface-text);font-size:12px}
+.w2-add{margin-left:auto}
 .w2-evidence{width:100%}
-.w2-evidence td{color:var(--surface-text)}
+.w2-evidence td{padding:10px 4px;color:var(--surface-text)}
+.w2-check{color:var(--state-success)}
+.w2-empty{display:grid;place-content:center;gap:6px;min-height:240px;text-align:center}
+.w2-hint{color:var(--surface-text);font-size:12px;line-height:16px}
+.w2-kpi-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.w2-kpi-card{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--surface-line);border-radius:8px;background:var(--surface-card)}
+.w2-kpi-card footer{margin-top:auto;padding-top:8px;border-top:1px solid var(--surface-line)}
+.od-dialog.w2-dialog{width:min(760px,100%);border-radius:12px}
+.w2-seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.w2-drop{display:flex;gap:16px;align-items:center;width:100%;padding:16px;border:1px dashed var(--surface-line);border-radius:8px;background:var(--surface-bg)}
+.w2-file-card{display:flex;gap:12px;align-items:center;flex:1;padding:12px;border:1px dashed var(--surface-line);border-radius:8px;background:var(--surface-card);color:var(--surface-text)}
+.w2-file-badge{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:transparent;color:var(--state-success);border:1px solid var(--state-success)}
+.w2-file-meta{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+.w2-warn{width:100%;padding:14px;border:1px solid var(--state-warn);border-radius:8px;color:var(--surface-text);background:color-mix(in srgb,var(--state-warn) 18%,var(--surface-card))}
+.w2-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.w2-approve-points{display:flex;flex-direction:column;gap:12px;width:100%;margin:0;padding:0;list-style:none;color:var(--surface-text)}
+.w2-approve-points li{display:flex;flex-direction:column;gap:2px}
 .od-root button.w2-primary{color:var(--surface-text)}
+.w2-seg [role='tab']{color:var(--surface-text)}
+.w2-evidence th{color:var(--surface-text)}
+.od-root .w2-seg [role='tab']{color:var(--surface-text)}
+.od-root .w2-evidence th{color:var(--surface-text)}
+.od-root .w2-tabs [role='tab']{color:var(--surface-text)}

@@ -1,4 +1,4 @@
-import { useId, useRef, type KeyboardEvent } from 'react'
+import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { symbol } from '../shared'
 import { issuerName } from './copy.vi'
 import { BellIcon, SearchIcon } from './icons'
@@ -16,6 +16,7 @@ export function Z2Bar({
   workspacePanelId,
   marketPanelId,
   onTab,
+  symbolPicker,
 }: {
   tab: StudioTab
   stage: StageId
@@ -25,6 +26,7 @@ export function Z2Bar({
   workspacePanelId: string
   marketPanelId: string
   onTab: (next: StudioTab) => void
+  symbolPicker?: ReactNode
 }) {
   const searchId = useId()
   const workspaceRef = useRef<HTMLButtonElement>(null)
@@ -60,11 +62,13 @@ export function Z2Bar({
         <span className="od-meta-sep" aria-hidden="true">
           |
         </span>
-        <span className="od-meta-v">
-          <span className="od-num">{symbol}</span>
-          {' · '}
-          {issuerName}
-        </span>
+        {symbolPicker ?? (
+          <span className="od-meta-v">
+            <span className="od-num">{symbol}</span>
+            {' · '}
+            {issuerName}
+          </span>
+        )}
       </span>
       <span className="od-meta od-meta-on">
         <span className="od-meta-k">{t('trackLabel')}</span>
