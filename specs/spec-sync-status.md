@@ -1,7 +1,7 @@
 # Spec Sync Status
 
 > **Document Version**: 1.21
-> **Generated**: 2026-12-18 07:40:40Z
+> **Generated**: 2026-12-22 04:12:56Z
 > **Status**: Active
 > **Traceability Manifest Version**: 1
 
@@ -46,6 +46,12 @@
 | [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S1` | [006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md) | `verified` |
 | [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S2` | `-` | `unclaimed` |
 | [M-001](pitches/M-001-adaptive-visual-canvas.md) | `S3` | [006-m001-canvas-zones-and-chart](006-m001-canvas-zones-and-chart/spec.md) | `verified` |
+| [M-002-A](pitches/M-002-A-vietnam-symbol-directory-and-attachment.md) | `A1` | `-` | `unclaimed` |
+| [M-002-A](pitches/M-002-A-vietnam-symbol-directory-and-attachment.md) | `A2` | `-` | `unclaimed` |
+| [M-002-A](pitches/M-002-A-vietnam-symbol-directory-and-attachment.md) | `A3` | `-` | `unclaimed` |
+| [M-002-B](pitches/M-002-B-user-evidence-and-provenance-desk.md) | `B1` | `-` | `unclaimed` |
+| [M-002-B](pitches/M-002-B-user-evidence-and-provenance-desk.md) | `B2` | `-` | `unclaimed` |
+| [M-002-B](pitches/M-002-B-user-evidence-and-provenance-desk.md) | `B3` | `-` | `unclaimed` |
 
 ## Revision History
 

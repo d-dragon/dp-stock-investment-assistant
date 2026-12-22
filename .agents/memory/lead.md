@@ -37,10 +37,10 @@
 
 | Doc | Version | Path |
 |---|---|---|
-| Product Definition and Specification ("Product") | v1.8.5 | `docs/system/PRODUCT_SPECIFICATION.md` |
-| Master System SRS | Draft 0.3.7 (2026-12-19) | `docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md` |
+| Product Definition and Specification ("Product") | v1.8.8 | `docs/system/PRODUCT_SPECIFICATION.md` |
+| Master System SRS | Draft 0.3.9 (2026-12-22) | `docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md` |
 | Conceptual IA Map | v1.0.4 | `docs/system/CONCEPTUAL_IA_MAP.md` |
-| User Journeys with Wireframes | v1.0.12 | `docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md` |
+| User Journeys with Wireframes | v1.0.14 | `docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md` |
 | Requirements Method and Governance | Draft 0.6 | `docs/system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md` |
 | Capabilities charter | reserved / complementary, not truth | `docs/system/PRODUCT_CAPABILITIES[Reserved].md` |
 
@@ -267,23 +267,46 @@ Decision, explicit rationale), learning signal (revisits, repeated error reducti
   B3 event/news interrupt -> reopen Thesis/monitoring (later); B4 post-Pass Journal stub.
 - Normative frame layout/text lives in `frames.json` -> Figma, not Markdown copies.
 
-## 9. Current delivery state (snapshot 2026-12-18, from pitch + repo)
+## 9. Current delivery state (snapshot 2026-12-22, from pitches + assessment + repo)
 
-- Current task branch: `features/m002-data-hub-ingestion`; HEAD `88d7621`. Phan explicitly
-  authorized edits in this local checkout for the M-002 documentation task only. Do not treat
-  this as a general exception to AGENTS.md's named-worktree rule.
-- M-002 scope is clarified in Product v1.8.5 and J-TFI-1.1 / Journeys v1.0.12: add a
-  Vietnam-listed symbol to Insights, enter/upload supporting information through the governed
-  ELT path, and inspect accepted data/provenance in Z3. The journey's flow and W2b wireframe
-  are provisional, not a Figma frame or design lock. Approach C is the selected shaping path.
-- Master SRS 0.3.7 refines SR-4.2.1 (symbol attachment), SR-4.4.1–4.4.4 (provider/user ingress,
-  provenance and outcomes), SR-9.1.1 (accepted evidence capture), and SNR-4.1.1 (ingress and
-  persistence validation). OI-6 is resolved: Phase 1 confidence means valid and machine-readable
-  ingress (JSON, Excel/spreadsheet formats or web links), not financial accuracy. ADR-SYS-004
-  uses a pre-defined provider list and requires explicit user approval outside that list;
-  licensing and redistribution are deferred. No pitch or implementation was created.
-- **M-001 in delivery** (P0). Pitch ranking: 1) M-000 identity & session (draft),
-  2) M-000 frontend foundation (shaped), 3) M-001 (in delivery), the rest examples.
+- Current task branch: `features/m002-data-hub-ingestion`; HEAD `c788e56`. Phan explicitly
+  authorized writing the M-002 pitch, roadmap/SRS/journey/report-header, and sync-gate files
+  in this primary checkout for this task only. Do not generalize against AGENTS.md's
+  named-worktree rule.
+- **Spec Kit Idea Assessments `vietnam-market-data-providers` & `vietnam-symbol-list` closed `go` (Option B, 2026-12-22)**
+  (`.specify/assessments/{vietnam-market-data-providers,vietnam-symbol-list}/{research,problem,concept,decision}.md`):
+  - **M-002 reconciled into two active vertical `Draft (shaped-draft)` pitches + one `Cut` pitch**
+    (`Product v1.8.8`, `SRS Draft 0.3.9`, `Journeys v1.0.14`, `specs/pitches/README.md` Ranks 3–4
+    ahead of `M-000-A` at Rank 5, `M-002-C` `cut` at Rank 10) with zero cross-pitch `partly`/`closes`
+    splits:
+    - **`M-002-A`** (`specs/pitches/M-002-A-vietnam-symbol-directory-and-attachment.md`, 2–3 wk provisional):
+      `SR-4.2.1`, `SR-4.1.1` (`A1`, `A2`, `A3`; UX row `A3-D1` -> `DDR-003`). Consolidates
+      EODHD-fetched & locally retained Vietnam exchange symbol directory (`VN`/`XSTC`, ~586 active
+      tickers accepted for initial personal MVP if `HOSE` + key targets resolve; 1 API call/refresh,
+      `delisted=0|1`; vs ~1,583–1,604 total VN companies; no native `HOSE`/`HNX`/`UPCoM` board tags)
+      + **benchmark indices (`asset_type='index'`, e.g., `VNI.VN`/`VNINDEX`, `VN30`)** + **persisted
+      symbol reference on an existing Backend Insights work item** (target record left open for Spec 1;
+      candidate: `sessions.focused_symbols`/`linked_symbol_ids`; reconcile `ADR-FRONTEND-003` interaction
+      & `M-002-B` `SNR-3.2.2` owner scoping without mutating Accepted ADR) + `SymbolsService`/`SymbolRepository`
+      hardening (escaped `$regex`, distinct `not-found` 404 vs `unavailable` 503) + on-demand up to 1-year
+      EOD OHLCV and latest daily close via Backend `GET /api/market/prices/{symbol}` ($0 EODHD Free personal
+      single-investor local MVP; absent Vietnam `tham chieu`/`tran`/`san` bands explicitly marked unavailable;
+      fail-closed without silent `yfinance`).
+    - **`M-002-B`** (`specs/pitches/M-002-B-user-evidence-and-provenance-desk.md`, 2 wk):
+      `SR-4.4.1`-`SR-4.4.4`, `SR-9.1.3`, `SNR-3.2.2`, `SNR-3.3.1`, `SNR-4.1.1` (`B1`, `B2`, `B3`;
+      UX row `B3-D1` -> `DDR-004`). Silent auto-issued Backend `HttpOnly` SameSite pre-auth cookie
+      (preserves `frontend/src/platform/api/client.ts` `headers.delete('X-User-ID')` + `same-origin`
+      cookie rule; coordinates owner scoping with `M-002-A`'s persisted work-item symbol reference),
+      per-submission Backend out-of-list source approval gate, one-shot structured
+      manual / `.json`/`.csv`/`.xlsx` (including manual Vietstock Finance `.xlsx` exports) /
+      `https://` link+metadata (no scraping, no PDFs), `Rejected` vs `Needs attention`, and `vi-VN`
+      Z3 provenance desk replacing mock `DataSourcesDialog`.
+    - **`M-002-C`** (`specs/pitches/M-002-C-admitted-provider-market-and-fundamentals.md`, `Cut`):
+      `C1` (`SR-4.1.1`) folded into `M-002-A`; `C2` (`SR-4.1.2`, P1 company fundamentals) moved to
+      Phase 2 Milestone `M-014`.
+- **M-001 in delivery** (P0). Pitch ranking: 1) M-000-B frontend foundation (shaped),
+  2) M-001 (in delivery), 3-4) M-002-A/B (draft shaped-draft), 5) M-000-A identity & session
+  (draft shaped-draft, sequenced after M-002), 6-9) examples, 10) M-002-C (cut).
 - **Spec 006** (`specs/006-m001-canvas-zones-and-chart`) = M-001 spec 1 covering slices S1 + S3:
   status Verified (gate 2026-12-17). **S2 (context on switch) is spec 2, not started.**
   Pitch says T001-T039 complete; docked workspace + ChartEngine + MSW mock prices exist in
@@ -359,3 +382,6 @@ Decision, explicit rationale), learning signal (revisits, repeated error reducti
 | 2026-12-18 | v6 | Resolved OI-6 in the SRS and ADR-SYS-004: confidence means valid and machine-readable ingress, providers use a pre-defined list with user approval outside it, and licensing/redistribution is deferred. |
 | 2026-12-19 | v7 | Refined M-002 SRS baseline to 0.3.7: SR-4.2.1 symbol attachment, SR-4.4.1–4.4.4 provider/user ingress and outcomes, SR-9.1.1 evidence capture, and SNR-4.1.1 ingress/persistence validation. Updated Journeys v1.0.11 and traceability baselines. |
 | 2026-12-19 | v8 | Reconciled the M-002 documentary baseline: Product v1.8.5, Journeys v1.0.12, IA v1.0.4 and SRS 0.3.7; removed the stale coverage-gap note and explicit M-002 boundaries. Restored the SRS 0.3.4 revision entry and aligned metadata. |
+| 2026-12-21 | v9 | Shaped M-002 into three vertical shaped-draft pitches (`M-002-A`, `M-002-B`, `M-002-C`) with PO approval, updated Product v1.8.6 and `specs/pitches/README.md` ranking (M-002-A/B/C ahead of M-000-A), and recorded `client.ts` pre-auth `HttpOnly` cookie and free Vietnam quote+EOD decisions. |
+| 2026-12-22 | v10 | Reconciled M-002 pitches, Product v1.8.7, SRS 0.3.8, Journeys v1.0.13, and `specs/pitches/README.md` with the `vietnam-market-data-providers` assessment `go` decision (Option B): consolidated EODHD Vietnam symbol directory (`SR-4.2.1`) + on-demand 1Y EOD/daily close (`SR-4.1.1`) into `M-002-A` (2 wk), kept manual Vietstock `.xlsx` uploads in `M-002-B` (2 wk), marked `M-002-C` `Cut`, and moved deferred `SR-4.1.2` (P1 fundamentals) to `M-014`. |
+| 2026-12-22 | v11 | Closed `vietnam-symbol-list` assessment `go` (Option B; refreshed `research.md` `medium`, `problem.md`, `concept.md`, `decision.md`) and reconciled `M-002-A` (provisional 2–3 wk), `M-002-B` cross-ref, `specs/pitches/README.md`, Product v1.8.8, SRS Draft 0.3.9, Journeys v1.0.14, and `specs/spec-traceability.yaml`: accepted ~586-ticker EODHD `VN` subset for initial personal MVP if `HOSE` + key targets resolve, added benchmark indices (`asset_type='index'`), added persisted symbol reference on an existing Backend work item (candidate `sessions.focused_symbols`/`linked_symbol_ids`; `ADR-FRONTEND-003` unchanged), and flagged `SymbolsService`/`SymbolRepository` regex/error hardening in `A1`. |

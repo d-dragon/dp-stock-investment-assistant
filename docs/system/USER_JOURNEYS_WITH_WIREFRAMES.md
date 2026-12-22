@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document | User Journeys with Wireframes · DP Stock-Investment Assistant |
-| Version | v1.0.12 |
-| Date | 2026-12-19 |
+| Version | v1.0.14 |
+| Date | 2026-12-22 |
 | Status | Review · W2b includes a proposed M-002 intake concept; frame snapshots remain journey-v1.0.0 |
 | Owner | Product Owner |
 | Maintainer | UX Designer |
-| Related | [Product v1.8.5](./PRODUCT_SPECIFICATION.md) · [IA map v1.0.4](./CONCEPTUAL_IA_MAP.md) · `frames.json` → Figma (Journeys v1.0.0) |
+| Related | [Product v1.8.8](./PRODUCT_SPECIFICATION.md) · [IA map v1.0.4](./CONCEPTUAL_IA_MAP.md) · `frames.json` → Figma (Journeys v1.0.0) |
 
 > **Purpose.** One PO-facing doc: the Phase 1 conceptual journeys for the Techno-Fundamental Investor (TFI) and the frames that make each step evaluable.  
 > **Not this doc:** pixel UI, components, routes, FE stack, Gen-UI widgets, Mentor, chart libraries.
@@ -100,7 +100,7 @@ flowchart LR
 
 This is a product workflow for the M-002 scope recorded in [Product §5.3](./PRODUCT_SPECIFICATION.md#m-002). It shows the investor's path and the outcome in Z3; it does not prescribe an API, file format, schema, provider, or ELT-layer UI. The data-processing mechanism follows the accepted boundary in [ADR-SYS-004](../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md). The diagram and wireframe are proposals pending pitch shaping and, if needed, the UX-UI design loop; they do not change the IA layout lock or the existing Figma frame.
 
-The flow below focuses on **one user-submitted evidence attempt** from Insights and ends when basic accepted evidence and its provenance are inspectable in Z3, or when ingestion stops with a visible non-accepted outcome (`Needs attention` or `Rejected`, including an unresolved symbol or a rejected out-of-list source). Each submission attempt in M-002 is strictly **one-shot** (no in-flow resubmission or backend retry loop). Separately from user submissions, attaching a resolved Vietnam-listed symbol also enables governed automatic retrieval from pre-defined approved providers ([SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) P0; [SR-4.1.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) P1 secondary enrichment) with provenance.
+The flow below focuses on **one user-submitted evidence attempt** from Insights and ends when basic accepted evidence and its provenance are inspectable in Z3, or when ingestion stops with a visible non-accepted outcome (`Needs attention` or `Rejected`, including an unresolved symbol or a rejected out-of-list source). Each submission attempt in M-002 is strictly **one-shot** (no in-flow resubmission or backend retry loop). Separately from user submissions, attaching a resolved Vietnam-listed symbol also enables governed on-demand EOD market-price retrieval from pre-defined approved providers ([SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) P0, showing explicit unavailable cues when exchange price bands are absent; P1 fundamental enrichment [SR-4.1.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) is deferred to Phase 2 `M-014`).
 
 ```mermaid
 ---
@@ -126,7 +126,7 @@ flowchart TD
 
 *Figure 2 — Proposed M-002 user workflow for J-TFI-1.1: Vietnam-listed symbol resolution, one-shot evidence submission (manual entry, machine-readable file, or link URL with structured metadata), conditional out-of-list source approval, and terminal Z3 outcomes (Accepted, Needs attention, or Rejected).*
 
-Purpose: show the proposed one-shot M-002 interaction between user actions, Z2/Z3 workspace surfaces, source approval, governed ingestion, and visible Z3 outcomes (automatic approved-provider retrieval runs alongside symbol attachment under SR-4.1.1/4.1.2 and is omitted from this user-submission sequence for clarity). It is a journey proposal, not an API sequence or implementation contract.
+Purpose: show the proposed one-shot M-002 interaction between user actions, Z2/Z3 workspace surfaces, source approval, governed ingestion, and visible Z3 outcomes (on-demand approved-provider EOD retrieval runs alongside symbol attachment under SR-4.1.1 and is omitted from this user-submission sequence for clarity). It is a journey proposal, not an API sequence or implementation contract.
 
 ```mermaid
 sequenceDiagram
@@ -178,9 +178,8 @@ The baselined SRS lines below govern M-002's J-TFI-1.1 scope (slice-level accept
 
 | SRS item | Contribution to J-TFI-1.1 | Coverage boundary |
 |---|---|---|
-| [SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) | Current market-data retrieval for a selected symbol (P0) | External-provider retrieval is admitted only through the Vietnam-first source policy |
-| [SR-4.1.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-2) | Fundamental data retrieval (P1 secondary enrichment in M-002) | Provider retrieval remains separate from direct user submission and must preserve attribution |
-| [SR-4.2.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-2-1) | Search, resolve and attach a symbol to the active Insights work item (P0) | Unambiguous resolution from the pre-defined symbol list and attachment to Insights |
+| [SR-4.1.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-1-1) | Market price and on-demand EOD retrieval for an attached symbol (P0) | Admitted through the Vietnam-first source policy with provenance; absent exchange price bands remain explicitly unavailable |
+| [SR-4.2.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-2-1) | Search, resolve and attach a symbol or benchmark index to the active Insights work item (P0) | Unambiguous resolution from the admitted Vietnam symbol directory (incl. `asset_type='index'` benchmarks and initial ~586-ticker EODHD `VN` subset) and persisted attachment to Insights |
 | [SR-4.4.1](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-1) | Vietnam-first, approved-provider ingestion (P0) | Separates pre-defined automatic sources from explicit out-of-list user approval |
 | [SR-4.4.2](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-2) | Provenance and confidence for provider or approved user-provided ingress (P0) | Records source, mandatory received/ingestion time, available source/observation time (never invented), and confidence (machine-readable payload/file or validated link + structured metadata, no scraping) |
 | [SR-4.4.3](./SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-4-4-3) | Provenance shown in the active Insights view (P0) | Displays source, received time, available source/observation time (vi-VN formatted), and confidence; non-accepted submissions show outcome only |
@@ -392,6 +391,8 @@ A PO can answer from this doc alone:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.0.14 | 2026-12-22 | Synced J-TFI-1.1 `SR-4.2.1` row with Product v1.8.8, SRS 0.3.9, and the `vietnam-symbol-list` assessment `go` decision (Option B): included benchmark indices (`asset_type='index'`), accepted ~586-ticker EODHD `VN` subset note, and persisted work-item attachment. |
+| v1.0.13 | 2026-12-22 | Synced J-TFI-1.1 M-002 coverage note and table with Product v1.8.7, SRS 0.3.8, and the `vietnam-market-data-providers` assessment decision: updated SR-4.1.1 to on-demand market price/EOD retrieval (with absent bands marked unavailable), updated SR-4.2.1 to the admitted Vietnam symbol directory, and noted SR-4.1.2 (P1 fundamentals) deferral to Phase 2 `M-014`. |
 | v1.0.12 | 2026-12-19 | Reconciled J-TFI-1.1 with M-002, IA v1.0.4 and SRS 0.3.7: aligned flowchart, sequence diagram, W2b provisional wireframe and 6-state table around one-shot user submission (no resubmit loop; provider fetch noted separately), Z2 compact symbol switcher + Z3 empty-state prompt, out-of-list source approval, `Accepted`/`Needs attention`/`Rejected` outcomes, mandatory received time + available source time (`vi-VN`), standalone **SR-9.1.3** / **SNR-3.2.2**, and web-link reference + structured metadata ingress (no scraping). Updated related-document versions. |
 | v1.0.11 | 2026-12-19 | Aligned the J-TFI-1.1 SRS coverage table with SRS 0.3.7, including SR-4.2.1 and SR-4.4.4; removed obsolete unresolved wording and the M-002 Continue-to-Thesis wireframe element. |
 | v1.0.10 | 2026-12-19 | Updated J-TFI-1.1 finishing states to accepted evidence visible in Z3 or stopped with an ingestion outcome, removing the Working Thesis and resubmission transition from M-002. |
@@ -565,4 +566,4 @@ Kept for one version for reference only; superseded by §3 and removed in the ne
 
 ---
 
-*End of User Journeys with Wireframes · v1.0.12 · 2026-12-19*
+*End of User Journeys with Wireframes · v1.0.13 · 2026-12-22*

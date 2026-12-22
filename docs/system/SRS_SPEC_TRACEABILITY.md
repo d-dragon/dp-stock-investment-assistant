@@ -1,14 +1,14 @@
 # SRS To Spec Traceability
 
 > **Document Version**: 3.6
-> **Generated**: 2026-12-19 04:29:42Z
+> **Generated**: 2026-12-22 05:21:04Z
 > **Status**: Active
 > **Traceability Manifest Version**: 1
 
 ## Baseline
 
 - SRS: [docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md](SYSTEM_REQUIREMENTS_SPECIFICATION.md)
-- SRS version: `0.3.7`
+- SRS version: `0.3.9`
 
 ## Summary
 

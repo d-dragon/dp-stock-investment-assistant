@@ -171,8 +171,8 @@ srs_documents:
     reverse_output: docs/domains/agent/SRS_SPEC_TRACEABILITY.md
   system:
     path: docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md
-    version: "0.3.7"
-    last_updated: 2026-12-19
+    version: "0.3.9"
+    last_updated: 2026-12-22
     reverse_output: docs/system/SRS_SPEC_TRACEABILITY.md
 
 status_rules:
@@ -1584,7 +1584,7 @@ features:
         - specs/004-m000-b-frontend-foundation-core/.verify-done
     srs_mapping:
       srs: system
-      baseline_version: "0.3.7"
+      baseline_version: "0.3.9"
       coverage_status: partial
       mapped_srs_items:
         - SR-5.1.2
@@ -1664,7 +1664,7 @@ features:
         - specs/005-m000-b-frontend-foundation-shell-qa/review.md
     srs_mapping:
       srs: system
-      baseline_version: "0.3.7"
+      baseline_version: "0.3.9"
       coverage_status: partial
       mapped_srs_items:
         - SR-1.4.1
@@ -1736,7 +1736,7 @@ features:
         - specs/006-m001-canvas-zones-and-chart/review.md
     srs_mapping:
       srs: system
-      baseline_version: "0.3.7"
+      baseline_version: "0.3.9"
       coverage_status: full
       mapped_srs_items:
         - SR-1.3.1
@@ -1848,4 +1848,43 @@ pitch_trace:
     deferred_rows: []
     orphans: []
     warnings: [S2-D1, S2-D2, S2-D3, S2-D4]
+  - pitch: M-002-A
+    path: specs/pitches/M-002-A-vietnam-symbol-directory-and-attachment.md
+    specs: []
+    slice_delivery:
+      - slice: A1
+        specs: []
+        status: unclaimed
+      - slice: A2
+        specs: []
+        status: unclaimed
+      - slice: A3
+        specs: []
+        status: unclaimed
+    deferred_rows: []
+    orphans: []
+    warnings: [A3-D1, A3-D2, A3-D3, A3-S1]
+  - pitch: M-002-B
+    path: specs/pitches/M-002-B-user-evidence-and-provenance-desk.md
+    specs: []
+    slice_delivery:
+      - slice: B1
+        specs: []
+        status: unclaimed
+      - slice: B2
+        specs: []
+        status: unclaimed
+      - slice: B3
+        specs: []
+        status: unclaimed
+    deferred_rows: []
+    orphans: []
+    warnings: [B3-D1, B3-D2, B3-D3, B3-D4, B3-S1]
+  - pitch: M-002-C
+    path: specs/pitches/M-002-C-admitted-provider-market-and-fundamentals.md
+    specs: []
+    slice_delivery: []
+    deferred_rows: []
+    orphans: []
+    warnings: []
 # END GENERATED: pitch-trace
