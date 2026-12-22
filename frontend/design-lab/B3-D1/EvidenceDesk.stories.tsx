@@ -6,7 +6,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { W2Shell } from '../M002-W2/W2Shell'
 
-const meta = {
+const meta: Meta<typeof W2Shell> = {
   title: 'EvidenceDesk/B3-D1',
   component: W2Shell,
   args: { state: 'W2e' },
@@ -26,7 +26,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof W2Shell>
+}
 
 export default meta
 type Story = StoryObj<typeof meta>
