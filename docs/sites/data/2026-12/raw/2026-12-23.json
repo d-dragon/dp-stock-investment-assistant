@@ -1,0 +1,20 @@
+{
+  "market": {
+    "vnindex": 1619.59,
+    "foreign": 360,
+    "proprietary": 114,
+    "hnx": 244.24
+  },
+  "news_events": [
+    "US chip bill",
+    "VN recovery from 1600",
+    "HSI mixed"
+  ],
+  "sentiment": {
+    "community": "thin"
+  },
+  "gaps": [
+    "Exact proprietary matched vs put-through",
+    "Nikkei exact"
+  ]
+}

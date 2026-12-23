@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-23",
+  "items": [
+    {
+      "id": "n-2026-12-23-001",
+      "impact": "high",
+      "impactScore": 92,
+      "rank": 1,
+      "kind": "market",
+      "board": "vn",
+      "title": "VN-Index thoát đáy 1.600, đóng 1.619,59 (+0,06%)",
+      "url": "https://vneconomy.vn/vn-index-dao-chieu-hoi-tu-day-1600-diem-co-phieu-chung-khoan-dan-nhip.htm",
+      "sourceId": "src-vneconomy",
+      "publishedAt": "2026-12-22T15:31:00+07:00",
+      "tickers": [
+        "VNINDEX"
+      ],
+      "excerpt": "Hồi ~25 điểm từ 1.593,94",
+      "whyImpact": "Kết thúc chuỗi 5 phiên giảm"
+    },
+    {
+      "id": "n-2026-12-23-002",
+      "impact": "high",
+      "impactScore": 88,
+      "rank": 2,
+      "kind": "market",
+      "board": "vn",
+      "title": "Khối ngoại mua ròng ~360-385 tỷ, FPT dẫn đầu",
+      "url": "https://cafef.vn/phien-22-12-khoi-ngoai-dao-chieu-mua-rong-gan-400-ty-dong-gom-manh-mot-co-phieu-hot-188261222151556006.chn",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-22T15:15:00+07:00",
+      "tickers": [
+        "FPT",
+        "VPB"
+      ],
+      "excerpt": "Đảo chiều sau bán ròng",
+      "whyImpact": "Dòng ngoại quan trọng"
+    },
+    {
+      "id": "n-2026-12-23-003",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 3,
+      "kind": "news",
+      "board": "us",
+      "title": "US chip selloff: SPX -0,42%, Nasdaq -1,08%",
+      "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-81b7338f9b46570a9ce82b7cd2427304",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-22T21:00:00+07:00",
+      "tickers": [
+        "NVDA"
+      ],
+      "excerpt": "Luật hạn chế chip AI sang Trung",
+      "whyImpact": "Overnight risk cho tech VN"
+    },
+    {
+      "id": "n-2026-12-23-004",
+      "impact": "medium",
+      "impactScore": 75,
+      "rank": 4,
+      "kind": "market",
+      "board": "vn",
+      "title": "Tự doanh mua ròng ~114 tỷ, tập trung HCM FRT MWG",
+      "url": "https://vneconomy.vn/khoi-ngoai-gay-an-tuong-khi-bat-ngo-mua-rong-gan-400-ty.htm",
+      "sourceId": "src-vneconomy",
+      "publishedAt": "2026-12-22T23:24:00+07:00",
+      "tickers": [
+        "HCM",
+        "FRT"
+      ],
+      "excerpt": "Khớp lệnh dương",
+      "whyImpact": "Hỗ trợ thanh khoản"
+    },
+    {
+      "id": "n-2026-12-23-005",
+      "impact": "medium",
+      "impactScore": 70,
+      "rank": 5,
+      "kind": "news",
+      "board": "asia",
+      "title": "HSI +0,07% lên 22.230, tech yếu",
+      "url": "https://english.news.cn/20261222/4c57f3d4196a4833b4a34a798f409266/c.html",
+      "sourceId": "src-bloomberg",
+      "publishedAt": "2026-12-22T17:11:00+07:00",
+      "tickers": [],
+      "excerpt": "Hang Seng Tech -2,66%",
+      "whyImpact": "Asia mixed"
+    },
+    {
+      "id": "n-2026-12-23-006",
+      "impact": "medium",
+      "impactScore": 65,
+      "rank": 6,
+      "kind": "news",
+      "board": "vn",
+      "title": "Nhóm chứng khoán tăng trần BSI FTS TVS",
+      "url": "https://tuoitre.vn/vn-index-dao-chieu-ngoan-muc-loat-co-phieu-chung-khoan-tang-tran-100261222152651737.htm",
+      "sourceId": "src-cafef",
+      "publishedAt": "2026-12-22T15:43:00+07:00",
+      "tickers": [
+        "SSI",
+        "VIX"
+      ],
+      "excerpt": "Dẫn nhịp hồi",
+      "whyImpact": "Sector play"
+    },
+    {
+      "id": "n-2026-12-23-007",
+      "impact": "low",
+      "impactScore": 50,
+      "rank": 7,
+      "kind": "macro",
+      "board": "global",
+      "title": "DXY ~106,17, vàng dưới 3600, dầu ~84",
+      "url": "https://www.fxstreet.com/news/gold-slips-below-3-600-as-rising-oil-prices-elevated-us-yields-weigh-202612221112",
+      "sourceId": "src-barrons",
+      "publishedAt": "2026-12-22T11:12:00+07:00",
+      "tickers": [],
+      "excerpt": "Lợi suất cao",
+      "whyImpact": "Macro backdrop"
+    },
+    {
+      "id": "n-2026-12-23-008",
+      "impact": "low",
+      "impactScore": 40,
+      "rank": 8,
+      "kind": "community",
+      "board": "vn",
+      "title": "Cộng đồng thin trên FireAnt/newF319",
+      "url": "https://newf319.com/",
+      "sourceId": "src-newf319",
+      "publishedAt": "2026-12-23T08:35:00+07:00",
+      "tickers": [],
+      "excerpt": "Sentiment color only",
+      "whyImpact": "Không phải print"
+    }
+  ]
+}
