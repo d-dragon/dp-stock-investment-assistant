@@ -38,9 +38,10 @@ W2d v2 evaluated in Storybook 2026-12-22.
    typing input; suggestions (ticker, Vietnamese name, exchange/index) drop
    down anchored directly under the picker. Picking attaches the symbol.
    The single Search ⌘K utility stays; no duplicate search field, no Z3
-   search UI. The Z3 empty-state intake prompt in the A3-D1 pitch row and
-   Journeys W2c wording is **deferred** (Product Owner, 2026-12-22); doc
-   follow-up to align Journeys/pitch wording is carried open.
+   search UI. The Z3 empty-state intake prompt is **deferred** (Product
+   Owner, 2026-12-22); Journeys v1.0.16 and pitch A3 wording aligned
+   2026-12-23. W2c capture shows the picker over the docked chart
+   (OptionDLayout) with empty evidence area — accepted.
 2. **Attached, no evidence yet (W2d):** compact symbol strip + docked chart,
    tabs [Evidence] left / [Insights] right, Add evidence action, empty
    evidence area with **no table header/title**. No "Active"/"Accepted"
@@ -59,7 +60,7 @@ search prompt (deferred, not rejected permanently), inline Z3 intake panel.
 - Open, carried to Spec 2 / D6: absent tham chiếu/trần/sàn bands readout
   (previousClose vs unavailable daily change), index presentation,
   ~586-ticker subset / absent-board honesty cue, not-found vs unavailable
-  states, Journeys W2c wording alignment.
+  states.
 - D6: A3 slice spec lists A3-D1 in `rows:`, cites `ddr: [DDR-003]`.
 - Decided values stay here until D9; no DESIGN_LOCK/token edits (DWF-036).
 
