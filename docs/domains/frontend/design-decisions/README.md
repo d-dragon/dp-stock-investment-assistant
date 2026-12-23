@@ -4,7 +4,7 @@ Design decision records for frontend UX/UI choices: one ADR-lite file per choice
 
 - Template: [DDR-TEMPLATE.md](./DDR-TEMPLATE.md). A DDR may be **full** (the template) or **lite** (Context, Decision, Evidence, Revisions) for tweaks and small rows (DWF-026).
 - UX-UI design workflow: [../UX_UI_DESIGN_WORKFLOW.md](../UX_UI_DESIGN_WORKFLOW.md) · workflow decisions: [UX_UI_WORKFLOW_DECISIONS.md](./UX_UI_WORKFLOW_DECISIONS.md) (DWF-nnn)
-- Evidence (Figma PNG exports, Storybook screenshots of every option, promoted-story screenshots at 1920 and 768): [assets/](./assets/). Names: `<ROW>-<option>-r<n>-<width>.png`, `<ROW>-locked-r<n>.png` (locked PNG, human reference only), `<ROW>-promoted-<width>.png` (DWF-027).
+- Evidence: [assets/](./assets/). The locked evidence is the Storybook capture of the decided story at each decided viewport (DWF-039); a finalized stage shared by adjacent rows keeps one capture set for both DDRs, and a row decided inside it needs no separate locked asset (DWF-040; A3-D1 has none). Option screenshots are kept only when a DDR needs them to show what was rejected. Names: `<ROW>-<option>-r<n>-<width>.png`, `<ROW>-locked-r<n>.png` (plus `-<width>` for further decided viewports; locked PNG is a human reference), `<ROW>-promoted-<width>.png` (DWF-027).
 - Presentation contract the DDRs may change: [../DESIGN_LOCK.md](../DESIGN_LOCK.md)
 - M-001 design workflow pilot log: [PILOT-LOG.md](./PILOT-LOG.md)
 

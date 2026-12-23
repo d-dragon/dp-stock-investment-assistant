@@ -4,8 +4,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **v1.0 (final), approved by the Product Owner on 2026-12-15 10:38.** In the repo since 2026-12-15 (uncommitted on the pilot branch). Includes the two reviews requested by the Product Owner, folded into DWF-036 and DWF-037. |
-| Date | 2026-12-15 (Asia/Saigon) |
+| Status | **v1.1, DWF-040 approved by the Product Owner on 2026-12-23.** v1.0 (final) was approved on 2026-12-15 10:38 and landed with the M-001 pilot; it includes the two reviews requested by the Product Owner, folded into DWF-036 and DWF-037. |
+| Date | 2026-12-23 (Asia/Saigon) |
 | Maintainer | UX Designer role |
 | Workflow | [../UX_UI_DESIGN_WORKFLOW.md](../UX_UI_DESIGN_WORKFLOW.md) |
 | Scope | Decisions about **how** UX-UI design is done. Per-screen design choices stay in DDR-nnn; architecture stays in [../DECISIONS/](../DECISIONS/) (ADR-FRONTEND-nnn). |
@@ -27,7 +27,7 @@ SDD fit: DWF entries are long-lived process decisions in `docs/` (Constitution, 
 | DWF-008 | D-d: Lightweight Charts behind ChartEngine | Accepted | 2026-12-14 |
 | DWF-009 | D-e: daily backup of the working tree | Accepted | 2026-12-14 |
 | DWF-010 | D-f: agent runs in the Product Owner's checkout with numstat snapshots (M-001 pilot only) | Accepted | 2026-12-14 |
-| DWF-011 | D-g: start Storybook with `npx storybook dev -p 6006` | Accepted | 2026-12-14 |
+| DWF-011 | D-g: start Storybook with `npx storybook dev -p 6006` | Accepted; run command superseded by DWF-040 (`npm run storybook`) | 2026-12-14 |
 | DWF-012 | D-h: setup run by the Coding Orchestrator role in a worktree | Accepted | 2026-12-14 |
 | DWF-013 | Story naming `<Pattern>/<ROW-ID>/Compare1920` | Accepted | 2026-12-14 |
 | DWF-014 | Figma writes only through the local dev plugin; MCP for rare read checks | Accepted | 2026-12-14 |
@@ -43,7 +43,7 @@ SDD fit: DWF entries are long-lived process decisions in `docs/` (Constitution, 
 | DWF-024 | Plugin read-back of Product Owner edits: clipboard with text-area fallback and base-stamp check in P1, download in P2 (target state) | Accepted (Product Owner, 2026-12-15); amended by DWF-039 | 2026-12-15 |
 | DWF-025 | Meaning of "locked" for engineers: locked spec JSON binding, PNG human reference | Accepted (Product Owner, 2026-12-15); amended by DWF-039 | 2026-12-15 |
 | DWF-026 | DDR lite vs full | Accepted (Product Owner, 2026-12-15) | 2026-12-15 |
-| DWF-027 | Screenshot evidence naming and keeping every option | Accepted (Product Owner, 2026-12-15); amended by DWF-039 | 2026-12-15 |
+| DWF-027 | Screenshot evidence naming and keeping every option | Accepted (Product Owner, 2026-12-15); amended by DWF-039 and DWF-040 | 2026-12-15 |
 | DWF-028 | Design gap backlog | Accepted (Product Owner, 2026-12-15) | 2026-12-15 |
 | DWF-029 | UI chrome in English, data in Vietnamese; amend ADR-FRONTEND-005 with DESIGN_LOCK §8 and DESIGN_SYSTEM §9 | Accepted (Product Owner, 2026-12-15); ADR-FRONTEND-005 supersede confirmed | 2026-12-15 |
 | DWF-030 | Storybook review checklist with axe, run before the Product Owner sees options | Accepted (Product Owner, 2026-12-15) | 2026-12-15 |
@@ -56,6 +56,7 @@ SDD fit: DWF entries are long-lived process decisions in `docs/` (Constitution, 
 | DWF-037 | Review refinements to D1, D6, D7, roles and edit location | Accepted (Product Owner, 2026-12-15) | 2026-12-15 |
 | DWF-038 | Short provenance and sample-data tags are English chrome | Accepted (Product Owner, 2026-12-15) | 2026-12-15 |
 | DWF-039 | Storybook capture as lock evidence when the Figma import is structural only | Accepted (Product Owner, 2026-12-15 14:11) | 2026-12-15 |
+| DWF-040 | Finalized stage: one final story per decided stage, shared locked evidence; `npm run storybook` | Accepted (Product Owner, 2026-12-23) | 2026-12-23 |
 
 ---
 
@@ -313,6 +314,13 @@ Status for all entries below: **Accepted (Product Owner, 2026-12-15)**.
 - **Decision:** When the Product Owner judges the Figma import structural only, the locked evidence is the Storybook capture of the decided story, taken at each decided viewport. The lock record sets `png_source: "storybook"` and lists `png_story_ids`. It may add `png_1440` with its hash. `readback` is "not applicable". `spec` names the hi-fi spec the snapshot was generated from, and that spec is structural, not binding for look. The binding look is the decided Storybook story plus the values in the DDR. Validate results from the mock Figma object are recorded as "mock only". Real plugin lock, stamp and read-back (DWF-023/024) stay target state for P1. DWF-024 read-back is not applicable for such locks.
 - **Amends:** DWF-023 (lock evidence may be a Storybook capture), DWF-025 ("locked spec JSON is binding" applies to structure; the story and DDR values bind the look when the spec is structural only), DWF-027 (allows `<ROW>-locked-r<n>-<width>.png`), workflow §4.1, §4.4, §4.6.
 - **Source:** Product Owner, 2026-12-15 13:52; accepted 2026-12-15 14:11.
+
+### DWF-040 · Finalized stage: one final story per decided stage, shared locked evidence
+- **Date / status:** 2026-12-23 · Accepted (Product Owner, 2026-12-23)
+- **Context:** A3-D1 and B3-D1 were decided on 2026-12-22 (DDR-003, DDR-004) as one finalized stage, `EvidenceDesk/B3-D1`, judged in Storybook with the studio skipped code-first. The Compare stories were removed, the journey states W2c–W2g plus corner states sit on one state switcher, and the B3-D1 locked captures serve both DDRs; the Product Owner decided on 2026-12-23 that A3-D1 needs no separate locked asset. Workflow v1.0 still required screenshots and evidence for every option at D2/D4, which no longer describes the decided practice. Separately, Storybook was started with `npx storybook dev -p 6006` per DWF-011, with no `package.json` script.
+- **Decision:** After D4, the Compare and losing-option stories are removed and one final story stays under `<Pattern>/<ROW-ID>` with `Final1920`/`Final1440` exports and a state-switcher arg over the governing journey's states, corner states included. Adjacent rows decided as one stage share that story. The locked evidence is the Storybook capture of the decided story at each decided viewport (DWF-039), shared across the stage's DDRs; option screenshots are kept only where a DDR needs them to show what was rejected, and a row decided inside a shared final story needs no separate locked asset. Storybook starts with `npm run storybook` from `frontend/` (port 6006).
+- **Amends:** DWF-011 (run command), DWF-013 (final title after decision), DWF-027 (option screenshots no longer kept for every option); workflow D2, D4, §5.5, §5.6, §6. Workflow version 1.1.
+- **Source:** Product Owner, 2026-12-22 (finalization) and 2026-12-23 (no A3-D1 asset; v1.1 approval).
 
 ### Finalization · 2026-12-15 10:38
 - **Decision:** The Product Owner finalized v1.0: "English chrome with Vietnamese data supersedes ADR-FRONTEND-005; approve the amendment and the DESIGN_LOCK and DESIGN_SYSTEM wording." · "Land the sort fix on the pilot branch uncommitted." · "Accept DWF-036 and DWF-037." · "Approve both: D-f pilot-only then worktrees, and the governance §2.3/§2.4 wording."

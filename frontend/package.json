@@ -49,6 +49,7 @@
     "build": "vite build",
     "test": "vitest run",
     "e2e": "playwright test",
+    "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "lint": "eslint src",
     "gen:api": "openapi-typescript ../docs/openapi.yaml -o src/platform/api/generated/schema.d.ts",

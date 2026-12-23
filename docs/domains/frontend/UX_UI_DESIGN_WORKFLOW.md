@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Status | **v1.0 (final), approved by the Product Owner on 2026-12-15 10:38.** In the repo since 2026-12-15 (uncommitted on the pilot branch). Revised after the two reviews requested by the Product Owner. Language split refined by DWF-038 (2026-12-15). |
-| Version / date | 1.0 · 2026-12-15 (Asia/Saigon) |
+| Status | **v1.1, approved by the Product Owner on 2026-12-23** (finalized-stage practice and evidence, DWF-040; `npm run storybook`). v1.0 (final) was approved on 2026-12-15 10:38 and landed with the M-001 pilot; language split refined by DWF-038 (2026-12-15), lock evidence by DWF-039 (2026-12-15). |
+| Version / date | 1.1 · 2026-12-23 (Asia/Saigon) |
 | Maintainer | UX Designer role |
-| Decided by | Product Owner (adoption 2026-12-15 09:47; recommendations accepted for drafting 10:21; finalized 10:38, including DWF-036, DWF-037, the ADR-FRONTEND-005 amendment, D-f pilot-only then worktrees, and the Governance §2.3/§2.4 wording) |
+| Decided by | Product Owner (v1.0: adoption 2026-12-15 09:47; recommendations accepted for drafting 10:21; finalized 10:38, including DWF-036, DWF-037, the ADR-FRONTEND-005 amendment, D-f pilot-only then worktrees, and the Governance §2.3/§2.4 wording. v1.1: DWF-040, 2026-12-23) |
 | Decision record | [design-decisions/UX_UI_WORKFLOW_DECISIONS.md](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) (DWF-nnn) |
 | Review resolution | Review findings are folded into DWF-036 and DWF-037 in the [decision record](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) |
 | Reference docs | [spec-kit HOW-TO](../../spec-driven%20development%20(SDD)/spec-kit%20HOW-TO.md) (§3 Workflow and SDLC Loop, §3.2 Artifact-by-Phase Map, §3.4.1 step placement, §3.4.2 gates); [AGENTS.md](../../../AGENTS.md) (safety rules, SDD rules); [REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §2.3 pitch template, §2.4 slice header, §3 change approval |
@@ -15,6 +15,14 @@
 | Does not govern | Architecture decisions (ADRs in [DECISIONS/](./DECISIONS/)); product requirements ([PRODUCT_SPECIFICATION.md](../../system/PRODUCT_SPECIFICATION.md), the design source of truth) |
 
 Role names only: **Product Owner**, **UX Designer role**, **Coding Orchestrator role**, **Traceability Manager role**, **Requirements and Delivery Lead role**.
+
+### What changed in v1.1
+
+| Change | Source |
+|---|---|
+| Finalized stage: after D4 the Compare and losing-option stories are removed and one final story stays (`<Pattern>/<ROW-ID>`, `Final1920`/`Final1440`, journey-state switcher with corner states). Adjacent rows decided as one stage share that story, as `EvidenceDesk/B3-D1` carries A3-D1 and B3-D1. D2/D4 exit criteria and §6 conventions updated. | DWF-040; DDR-003/DDR-004 practice, 2026-12-22 |
+| Evidence: the locked evidence is the Storybook capture of the decided story at each decided viewport, shared across the DDRs of a finalized stage; option screenshots only where a DDR needs them; a row decided inside a shared final story needs no separate locked asset. | DWF-039, DWF-040; Product Owner, 2026-12-23 |
+| Run command is `npm run storybook` from `frontend/` (port 6006), superseding the `npx` form. | DWF-040, superseding DWF-011 |
 
 ### What changed in v3
 
@@ -151,9 +159,9 @@ flowchart TB
 | | |
 |---|---|
 | Entry | D1 exit |
-| Does | The Coding Orchestrator role builds 2-3 options as design-lab stories plus `<Pattern>/<ROW-ID>/Compare1920` (and `Compare768` when the narrow layout matters), fed by props from fixtures in `src/mocks/market`. The UX Designer role reviews them against the checklist (§5, 5.5) and returns a numbered fix list. Rounds are `r1, r2, …`. Mixed options are allowed (for example D = A's structure + C's focus). Charts and other interactive behaviour start here, not in Figma (code first). |
-| Exit | Options are review-clean; every option is screenshotted at 1920 (and 768) into `design-decisions/assets/`; the Product Owner has compared them |
-| Artifacts | `frontend/design-lab/<ROW-ID>/`; review notes; screenshots `<ROW>-<option>-r<n>-1920.png` |
+| Does | The Coding Orchestrator role builds 2-3 options as design-lab stories plus `<Pattern>/<ROW-ID>/Compare1920` (and `Compare768` when the narrow layout matters), fed by props from fixtures in `src/mocks/market`. The UX Designer role reviews them against the checklist (§5, 5.5) and returns a numbered fix list. Rounds are `r1, r2, …`. Mixed options are allowed (for example D = A's structure + C's focus). Charts and other interactive behaviour start here, not in Figma (code first). Journey-state evaluation stories may stand in for options when the governing journey fixes the states: one story, one state-switcher arg, corner states included (DWF-040). |
+| Exit | Options are review-clean and the Product Owner has compared them. Option screenshots go into `design-decisions/assets/` only where the DDR will need them to show what was rejected (DWF-040). |
+| Artifacts | `frontend/design-lab/<ROW-ID>/`; review notes; screenshots `<ROW>-<option>-r<n>-<width>.png` where kept |
 | Owner | Coding Orchestrator role builds; UX Designer role reviews; Product Owner evaluates |
 | Time-box | Part of the 1-day design loop (D2–D4); Product Owner about 1 h hands-on |
 
@@ -175,8 +183,8 @@ flowchart TB
 | | |
 |---|---|
 | Entry | Options evaluated; locked evidence present (if the studio was used) |
-| Does | The Product Owner picks. The UX Designer role writes the DDR: options with evidence, decision, rationale, rejected options, consequences, and the lock stamp (`lock:` in front matter, §4.4) when a lock record exists. The index row in `design-decisions/README.md` is updated. Lite or full form per §5, 5.2. |
-| Exit | DDR `status: decided`, `decided_by: Product Owner`, evidence for every option |
+| Does | The Product Owner picks. The UX Designer role writes the DDR: options with evidence, decision, rationale, rejected options, consequences, and the lock stamp (`lock:` in front matter, §4.4) when a lock record exists. The index row in `design-decisions/README.md` is updated. Lite or full form per §5, 5.2. The Compare and losing-option stories are then removed and the finalized stage stays as one final story (DWF-040). |
+| Exit | DDR `status: decided`, `decided_by: Product Owner`; locked evidence is the Storybook capture of the decided story at each decided viewport (DWF-039), shared across the DDRs when adjacent rows form one finalized stage; a row decided inside a shared final story needs no separate locked asset (DWF-040) |
 | Artifacts | `design-decisions/DDR-nnn-<slug>.md`; assets |
 | Owner | UX Designer role drafts; Product Owner decides |
 | Time-box | End of the 1-day design loop; Product Owner 10 min hands-on |
@@ -260,7 +268,7 @@ sequenceDiagram
   UX->>REPO: D1 rows Sn-Dk Tier D proposed pre-spec, DDR opened
   CO->>REPO: D2 option stories in frontend/design-lab
   UX->>CO: review checklist, numbered fixes
-  CO->>REPO: screenshots of every option
+  CO->>REPO: option screenshots where the DDR needs them
   PO->>REPO: compare options in Storybook
   UX->>REPO: D3 hi-fi spec frontend/design-lab/figma/*.hifi.json
   PO->>PL: import spec, Generate, Validate
@@ -430,8 +438,8 @@ stateDiagram-v2
 | 5.2 | DDR lite vs full | **Lite** for tweaks and small rows: Context, Decision, Evidence, Revisions (at most 1 page). **Full** for new layout or pattern choices: the current template. Overhead reviewed at D9. | Keeps logging cheap without losing traceability | 0 | DWF-026 |
 | 5.3 | Gap backlog | One table, [design-decisions/DESIGN_GAP_BACKLOG.md](./design-decisions/DESIGN_GAP_BACKLOG.md): id, gap, source docs, found in, handling (fix now / note / later), owner, status. Seed: undefined `track.*` and `surface.z1–z4`; no Market Watch / watchlist zone in the IA; IA §2.2 "current stage marked" vs the pitch's empty Lifecycle frame; language rule vs ADR-FRONTEND-005 (resolved by the amendment approved 2026-12-15). | The pilot found doc gaps that were easy to lose | 1 h | DWF-028 |
 | 5.4 | Language rule | UI chrome defaults to **English**; data and information stay **Vietnamese**. All strings go through `t()`. Number and date formats stay vi-VN. See §5.1 below for the chrome/data split. Short provenance tags and sample-data tags are English chrome (DWF-038), as are the chart labels "Today" and "Candle HH:mm" (Product Owner, 2026-12-15 13:57). ADR-FRONTEND-005 amendment confirmed by the Product Owner on 2026-12-15 (applied to [ADR-FRONTEND-005](./DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md)); DESIGN_LOCK §8, DESIGN_SYSTEM §9 and the ADR change together. | Product Owner, 2026-12-14: globalisation, Vietnamese market first | Low in design-lab; production follows the ADR-FRONTEND-005 seam | DWF-029 |
-| 5.5 | Storybook review checklist | Before options go to the Product Owner: axe passes (serious/critical fail); tokens only; helper-text contrast; one sample-data tag per zone; values labelled; chart scale fits the data; fonts and Vietnamese diacritics; keyboard and focus order; 1920 and 768 (1440 when relevant); English chrome and Vietnamese data; zone states reachable | Pilot review rounds found these late | 15 min per round | DWF-030 |
-| 5.6 | Screenshot evidence naming | `<ROW>-<option>-r<n>-<width>.png`, `<ROW>-locked-r<n>.png`, `<ROW>-promoted-<width>.png` in `design-decisions/assets/` | Keeps every option after promote deletes the losing stories | 0 | DWF-027 |
+| 5.5 | Storybook review checklist | Before options go to the Product Owner: axe passes (serious/critical fail); tokens only; helper-text contrast; one sample-data tag per zone; values labelled; chart scale fits the data; fonts and Vietnamese diacritics; keyboard and focus order; the row's decided viewports (1920 and 1440 for the current finals; 768 when the narrow layout matters); English chrome and Vietnamese data; journey states, corner states included, reachable on the switcher | Pilot review rounds found these late | 15 min per round | DWF-030 |
+| 5.6 | Screenshot evidence naming | `<ROW>-<option>-r<n>-<width>.png` where an option screenshot is kept, `<ROW>-locked-r<n>.png` (plus `-<width>` for further decided viewports), `<ROW>-promoted-<width>.png` in `design-decisions/assets/` | The decided story's capture is the locked evidence; option shots only where a DDR needs them (DWF-040) | 0 | DWF-027, DWF-040 |
 | 5.7 | Visual regression at $0 | Playwright `toHaveScreenshot` compares a promoted story with **its own baseline**, never with a Figma PNG, at 1920 and 768. Baselines are generated and updated in a **pinned Playwright Docker image** (same version as `@playwright/test`), because Windows and Linux render differently. Wait for fonts (`document.fonts.ready`, including Be Vietnam Pro 500/600) and mask charts and anything animated. Non-blocking. Lost Pixel was archived on 2026-04-22. Chromatic and Argos (hosted, account needed) are later options for CI review only. | Catches drift from the accepted implementation without paid services | 3-4 h setup | DWF-031 |
 | 5.8 | Reviewer pass before the Product Owner | The UX Designer role reviews each agent round and returns a numbered fix list | Fewer rounds for the Product Owner | Included in D2 | DWF-030 |
 | 5.9 | Font weights | Add Be Vietnam Pro 500/600 to `frontend/public/fonts` | Browser-synthesised bold blurs Vietnamese diacritics | Small | DWF-034 |
@@ -452,8 +460,8 @@ Rule of thumb: if the text would change when the symbol, track content or AI ans
 
 | Item | Convention |
 |---|---|
-| Stories | `frontend/design-lab/<ROW-ID>/`; `<Pattern>/<ROW-ID>/Compare1920`; one `Compare.stories.tsx` per row; a separate story file only when a title clash forces it. After a decision, the losing options are archived and the winner keeps the row folder under a final title, for example `ZoneLayout/S1-D1/Final1920` |
-| Run | `npx storybook dev -p 6006` from `frontend/` |
+| Stories | Explore: `frontend/design-lab/<ROW-ID>/`, one `Compare.stories.tsx` per row, title `<Pattern>/<ROW-ID>/Compare`. Finalized stage (DWF-040): Compare and losing-option stories removed; one final story under `<Pattern>/<ROW-ID>` with `Final1920`/`Final1440` exports and a journey-state switcher (corner states included); adjacent rows decided as one stage share it, for example `EvidenceDesk/B3-D1` for A3-D1 + B3-D1. Convention and current catalogue: `frontend/design-lab/README.md` |
+| Run | `npm run storybook` from `frontend/` (port 6006); `npm run build-storybook` for the static build; axe runs in the `storybook` Vitest project |
 | Mocks | `frontend/src/mocks/market`; props, no MSW in stories |
 | Hi-fi specs | `frontend/design-lab/figma/*.hifi.json`; locked copies in `frontend/design-lab/figma/locked/` |
 | DDRs | `docs/domains/frontend/design-decisions/DDR-nnn-<slug>.md`, index in its README |
