@@ -34,7 +34,7 @@ Once a Vietnam-listed symbol is attached ([M-002-A](M-002-A-vietnam-symbol-direc
 |---|---|---|---|---|---|
 | B1 pre-auth-partitioning-and-source-policy | SR-4.4.1, SNR-3.2.2, SNR-3.3.1 | Spec 1 (Backend/Data/OpenAPI), not started | none (Backend/Data) | shares Spec 1: 1 week | unclaimed |
 | B2 one-shot-user-evidence-elt-and-store | SR-4.4.2, SR-4.4.4, SR-9.1.3, SNR-4.1.1 | Spec 1 (Backend/Data/OpenAPI), not started | none (Backend/Data) | shares Spec 1: 1 week | unclaimed |
-| B3 z3-evidence-intake-and-provenance-desk | SR-4.4.3, SR-9.1.3 | Spec 2 (Frontend Z3), not started | B3-D1 · DDR-004 (to open at D1) | Spec 2: 1 week | unclaimed |
+| B3 z3-evidence-intake-and-provenance-desk | SR-4.4.3, SR-9.1.3 | Spec 2 (Frontend Z3), not started | B3-D1 · DDR-004 (decided 2026-12-22; final story EvidenceDesk/B3-D1) | Spec 2: 1 week | unclaimed |
 
 The live register is the generated [Pitch delivery](../spec-sync-status.md#pitch-delivery) table.
 

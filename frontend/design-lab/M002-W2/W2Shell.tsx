@@ -5,18 +5,18 @@ import { CheckIcon, DocIcon } from '../S1-D1/optionD/icons'
 import { OptionDLayout } from '../S1-D1/optionD/OptionD'
 import './w2.css'
 
-export type W2State = 'W2c' | 'W2d' | 'W2e' | 'W2f' | 'W2g'
+export type W2State = 'W2c' | 'W2d' | 'W2e' | 'W2f' | 'W2g' | 'Processing' | 'NeedsAttention' | 'Rejected' | 'Unresolved' | 'Degraded'
 
 const rows = [
-  ['vietstock-vcb-export.xlsx', 'Vietstock', '09:42'],
-  ['HOSE daily VCB prices.csv', 'HOSE', '09:30'],
-  ['VCB foreign flow Q3.pdf', 'Vietstock', '09:30'],
-  ['VCB proprietary trading.csv', 'HOSE', '09:31'],
-  ['VCB quarterly report Q3-2025.pdf', 'VCB IR', '09:41'],
-  ['VCB price history (EODHD).csv', 'EODHD', '09:33'],
-  ['VCB foreign flow (Q3).pdf', 'EODHD', '09:30'],
-  ['HOSE market snapshot.csv', 'CafeF', '09:30'],
-  ['VCB price by treprof.csv', 'CafeF', '09:31'],
+  ['vietstock-vcb-export.xlsx', 'Vietstock', '22 Dec 09:30', '09:42', 'Pre-defined'],
+  ['HOSE daily VCB prices.csv', 'HOSE', '22 Dec 09:30', '09:30', 'Pre-defined'],
+  ['VCB foreign flow Q3.xlsx', 'Vietstock', '22 Dec 09:30', '09:30', 'Pre-defined'],
+  ['VCB proprietary trading.csv', 'HOSE', '22 Dec 09:30', '09:31', 'Pre-defined'],
+  ['VCB quarterly report Q3-2025.json', 'VCB IR', '22 Dec 09:30', '09:41', 'User-approved'],
+  ['VCB price history (EODHD).csv', 'EODHD', '22 Dec 09:30', '09:33', 'Pre-defined'],
+  ['VCB foreign flow (Q3).csv', 'EODHD', '22 Dec 09:30', '09:30', 'Pre-defined'],
+  ['HOSE market snapshot.csv', 'CafeF', '22 Dec 09:30', '09:30', 'Pre-defined'],
+  ['VCB price by treprof.csv', 'CafeF', '22 Dec 09:30', '09:31', 'User-approved'],
 ] as const
 const suggestions = [
   ['VCB', 'Vietcombank', 'HOSE'],
@@ -106,7 +106,7 @@ export function W2Shell({ state }: { state: W2State }) {
       <div role="tablist" aria-label="Evidence and insights" className="w2-tabs">
         <button type="button" role="tab" id={`${baseId}-tab-evidence`} aria-selected={!insights}
           aria-controls={`${baseId}-panel`} onClick={() => setTab('evidence')}>
-          <DocIcon /> Evidence {state !== 'W2d' && <span className="w2-count">14</span>}
+          <DocIcon /> Evidence {state !== 'W2d' && <span className="w2-count">{rows.length}</span>}
         </button>
         <button type="button" role="tab" id={`${baseId}-tab-insights`} aria-selected={insights}
           aria-controls={`${baseId}-panel`} onClick={() => setTab('insights')}>
@@ -117,18 +117,30 @@ export function W2Shell({ state }: { state: W2State }) {
     </>
   )
 
-  const evidenceBody = state === 'W2d' ? (
+  const corner: Partial<Record<W2State, [string, string]>> = {
+    Processing: ['Processing', 'Validating the one-shot submission. No evidence is stored yet.'],
+    NeedsAttention: ['Needs attention', 'Readable submission is missing required fields. Nothing was stored; start a new submission to correct it.'],
+    Rejected: ['Rejected', 'Source or format was not accepted. Nothing was stored.'],
+    Unresolved: ['Symbol not resolved', 'No matching Vietnam-listed symbol. Nothing was attached.'],
+    Degraded: ['Market data unavailable', 'Provider or quota unavailable — distinct from symbol not found. No stale numbers shown.'],
+  }
+  const evidenceBody = state === 'W2c' || corner[state] ? (
+    <div className="w2-empty">
+      <p className="od-empty"><b>{corner[state]?.[0] ?? 'Find a symbol to begin'}</b></p>
+      <p className="w2-hint">{corner[state]?.[1] ?? 'Use the Z2 symbol picker above. Coverage: initial Vietnam-listed subset.'}</p>
+    </div>
+  ) : state === 'W2d' ? (
     <div className="w2-empty">
       <p className="od-empty"><b>No evidence yet</b></p>
       <p className="w2-hint">Add evidence to support this insight.</p>
     </div>
   ) : (
     <table className="od-table w2-evidence">
-      <thead><tr><th scope="col">Evidence</th><th scope="col">Source</th><th scope="col">Added</th><th scope="col"><span className="od-sr">Stored</span>✓</th></tr></thead>
+      <thead><tr><th scope="col">Evidence</th><th scope="col">Source</th><th scope="col">Observed</th><th scope="col">Added</th><th scope="col">Posture</th><th scope="col">Confidence</th><th scope="col"><span className="od-sr">Stored</span>✓</th></tr></thead>
       <tbody>
-        {rows.map(([name, source, added]) => (
+        {rows.map(([name, source, observed, added, posture]) => (
           <tr key={name}>
-            <td><DocIcon /> {name}</td><td>{source}</td><td className="od-num">{added}</td>
+            <td><DocIcon /> {name}</td><td>{source}</td><td className="od-num">{observed}</td><td className="od-num">{added}</td><td>{posture}</td><td>Valid · machine-readable</td>
             <td><span className="w2-check" role="img" aria-label="stored"><CheckIcon /></span></td>
           </tr>
         ))}
@@ -250,7 +262,7 @@ export function W2Shell({ state }: { state: W2State }) {
           <div className="w2-dialog-foot">
             <span className="w2-hint">Draft autosaved · Source: Local file</span>
             <span className="od-dialog-actions">
-              <button type="button" className="od-ghost" onClick={dismiss}>Back</button>
+              <button type="button" className="od-ghost" onClick={dismiss}>Reject</button>
               <button type="button" className="od-primary w2-primary" onClick={dismiss}>Approve source →</button>
             </span>
           </div>

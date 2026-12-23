@@ -13,7 +13,7 @@ const meta: Meta<typeof W2Shell> = {
   argTypes: {
     state: {
       control: 'select',
-      options: ['W2c', 'W2d', 'W2e', 'W2f', 'W2g'],
+      options: ['W2c', 'W2d', 'W2e', 'W2f', 'W2g', 'Processing', 'NeedsAttention', 'Rejected', 'Unresolved', 'Degraded'],
       description: 'Journey state: W2c picker, W2d empty, W2e add evidence, W2f source approval, W2g insights.',
     },
   },
