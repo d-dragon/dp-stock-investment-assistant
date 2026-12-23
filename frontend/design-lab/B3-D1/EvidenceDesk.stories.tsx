@@ -32,7 +32,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Final1920: Story = {
-  globals: { viewport: { value: '1920', isRotated: false } },
+  args: {
+    state: "W2e"
+  },
+
+  globals: { viewport: { value: '1920', isRotated: false } }
 }
 
 export const Final1440: Story = {
