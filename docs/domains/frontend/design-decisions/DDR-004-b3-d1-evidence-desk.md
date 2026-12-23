@@ -71,8 +71,12 @@ evidence curation in M-002.
 ## Evidence
 
 - `B3-D1-locked-r1.png` (1920, W2e) and `B3-D1-locked-r1-1440.png` in
-  [assets/](./assets/): Storybook captures of the final story.
+  [assets/](./assets/): Storybook captures of the final story. This is
+  also the shared locked capture for A3-D1/DDR-003 (no separate A3 asset,
+  Product Owner 2026-12-23); A3 states are the story's W2c/W2d switcher
+  values.
 
 ## Revisions
 
 - 2026-12-22: decided by Product Owner after Storybook evaluation.
+- 2026-12-23: B3 locked capture is the shared evidence for A3-D1 too.

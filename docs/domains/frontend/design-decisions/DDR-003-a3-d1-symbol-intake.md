@@ -19,8 +19,10 @@ supersedes:
 
 # DDR-003 · A3-D1 symbol intake in Z2 (W2c–W2d)
 
-Studio skipped: code first. Judged in Storybook; captures are the locked
-evidence (DWF-039). Final story: `EvidenceDesk/B3-D1` Final1920/Final1440
+Studio skipped: code first. Judged in Storybook (DWF-039). No separate
+A3-D1 locked PNG asset, by Product Owner decision 2026-12-23; A3 evidence
+is the final EvidenceDesk story's W2c/W2d states plus the shared B3-D1
+locked capture (DDR-004). Final story: `EvidenceDesk/B3-D1` Final1920/Final1440
 (state switcher W2c–W2g), `frontend/design-lab/B3-D1/EvidenceDesk.stories.tsx`,
 composing the locked S1-D1 OptionD layout (DDR-001/DDR-002).
 
@@ -63,9 +65,15 @@ search prompt (deferred, not rejected permanently), inline Z3 intake panel.
 
 ## Evidence
 
-- `A3-D1-locked-r1.png` (1920, W2c) and `A3-D1-locked-r1-1440.png` in
-  [assets/](./assets/): Storybook captures of the final story.
+- Final story `EvidenceDesk/B3-D1` Final1920/Final1440, state switcher
+  W2c (picker) / W2d (attached, empty):
+  `frontend/design-lab/B3-D1/EvidenceDesk.stories.tsx`.
+- Shared locked capture `B3-D1-locked-r1.png` (1920) and
+  `B3-D1-locked-r1-1440.png` in [assets/](./assets/) (see DDR-004).
+  No A3-D1 PNG asset (Product Owner, 2026-12-23).
 
 ## Revisions
 
 - 2026-12-22: decided by Product Owner after Storybook evaluation.
+- 2026-12-23: no A3-D1 locked PNG asset; evidence points to the final
+  EvidenceDesk story W2c/W2d states and the shared B3-D1 capture.
