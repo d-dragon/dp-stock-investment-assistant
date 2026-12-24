@@ -23,6 +23,7 @@
 ## Changelog
 
 | Date | Version | Change |
+| 2026-12-24 | 2.6.1 | Run 2026-12-24: Thursday preopen; VN prior 1.605,59 locked StockBiz/multiple; foreign ~-230 HoSE (HDB ~-158); proprietary ~+597 StockBiz (put-through); US SPX +0.82% Nasdaq Comp +1.14% chip; Asia Nikkei ~+1.1% trade truce; DXY ~106.35; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-22 | 2.6.1 | Run 2026-12-22: Tuesday preopen; VN prior 1.618,66 locked StockBiz/multiple; foreign ~-765 HoSE (VJC ~-525); proprietary ~+30-41 24h/CafeF/nmquan (matched positive); US SPX +0.66% Nasdaq Comp +0.52% DJI +0.45%; Asia futures mixed; DXY ~106.17; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-21 | 2.6.1 | Run 2026-12-21: Monday preopen; VN prior 1.643,33 locked StockBiz/multiple; foreign ~+108 HoSE; proprietary ~+946 24h/nmquan (put-through); US SPX +1.46% Nasdaq +1.92%; Nikkei futures ~+1.5% HSI ~+0.61%; DXY ~106.3; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-17 | 2.6.1 | Run 2026-12-17: Thursday preopen; VN prior 1.657,60 locked StockBiz/multiple; foreign ~-589 HoSE; proprietary ~-156 24h/Fili (matched); US SPX +1.17% Nasdaq +1.48% chip rebound; Nikkei futures ~+1.2% HSI futures ~-0.44%; DXY ~106.55; community thin; day/n/raw/a/week/catalog pushed via gh. |

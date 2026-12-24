@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-23T08:35:00+07:00",
+  "updatedAt": "2026-12-24T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-24",
+      "date": "2026-12-24",
+      "title": "Nhật ký 24/12 — Prior 1.605,59 giữ 1.600, ngoại ~-230 tỷ HoSE, tự doanh ~+597 tỷ, US SPX +0,82% chip",
+      "status": "preopen",
+      "weekId": "2026-W52",
+      "weekPath": "2026-12/week-52.json",
+      "dayPath": "2026-12/d/2026-12-24.json",
+      "newsPath": "2026-12/n/2026-12-24.json",
+      "analysisPath": "2026-12/a/2026-12-24.md",
+      "path": "index.html#/2026-12-24"
+    },
     {
       "id": "daily-brief-2026-12-23",
       "date": "2026-12-23",

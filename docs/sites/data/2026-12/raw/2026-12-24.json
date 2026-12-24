@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-24",
+  "briefKind": "eod_prev+overnight+preopen",
+  "generatedAt": "2026-12-24T08:35:00+07:00",
+  "market": {
+    "vnindex_prior": {
+      "date": "2026-12-23",
+      "price": 1605.59,
+      "change": -14.00,
+      "changePct": -0.86,
+      "note": "Locked StockBiz/VnEconomy/multiple. Low session ~1597.58. Closed above 1600.",
+      "sourceId": "src-stockbiz"
+    },
+    "hnx_prior": {
+      "price": 245.72,
+      "change": 1.48,
+      "changePct": 0.61,
+      "sourceId": "src-stockbiz"
+    },
+    "liquidity_hose": {
+      "valueVndBn": 10846,
+      "matchedValueVndBn": 6681,
+      "note": "HoSE total ~10.846 tỷ, matched ~6.681 tỷ. Total market ~11.442 tỷ. Lowest matching in months.",
+      "sourceId": "src-cafef"
+    },
+    "foreign_hose": {
+      "netValueVndBn": -230,
+      "note": "HoSE ~-230 tỷ (three exchanges ~-245). HDB ~-158, VCB ~-38. Buy: MBB ~+41, SHB ~+37, VRE ~+33.",
+      "sourceId": "src-stockbiz"
+    },
+    "proprietary_hose": {
+      "netValueVndBn": 597,
+      "note": "HoSE ~+597 tỷ (put-through ~554, matched ~43). GMD ~+383, TCB ~+141, MWG ~+75.",
+      "sourceId": "src-stockbiz"
+    }
+  },
+  "news_events": [
+    "US-China trade truce extended 6 months (Bessent). Chip rebound NVDA +4.4%.",
+    "HNX stocks last session 23/12; transfer to HOSE from 28/12.",
+    "NHNN bơm ròng OMO ~5.755 tỷ."
+  ],
+  "sentiment": {
+    "fireant": "thin",
+    "f247": "thin",
+    "newf319": "thin",
+    "note": "Community quiet ahead of holiday week; no strong disagreement with tape."
+  },
+  "gaps": [
+    "USDVND not locked official",
+    "Retail net not quantified",
+    "Some volume prints differ slightly across sources"
+  ]
+}
