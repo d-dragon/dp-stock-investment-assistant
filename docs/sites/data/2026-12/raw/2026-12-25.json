@@ -1,0 +1,28 @@
+{
+  "market": {
+    "vnindex_prior": 1571.11,
+    "change": -34.48,
+    "changePct": -2.15,
+    "value_hose": 13077,
+    "foreign_net_hose": 168,
+    "proprietary_net": 334,
+    "hnx": 245.72,
+    "note": "HNX suspended"
+  },
+  "news_events": [
+    "VN-Index lowest in 16 months",
+    "Foreign net buy HoSE",
+    "Proprietary STB put-through",
+    "US SPX +0.71% Eve",
+    "Trade truce extended",
+    "HNX transfer to HOSE 28/12"
+  ],
+  "sentiment": {
+    "community": "thin, red tone on 1600 break"
+  },
+  "gaps": [
+    "Exact proprietary matched vs put-through split",
+    "Retail net",
+    "USDVND official"
+  ]
+}
