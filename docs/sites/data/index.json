@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-25T08:35:00+07:00",
+  "updatedAt": "2026-12-26T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-26",
+      "date": "2026-12-26",
+      "title": "Nhật ký 26/12 — Prior 1.573,14 hồi nhẹ, ngoại ~-490 tỷ HoSE (VIC ~-464), tự doanh ~-54 tỷ, US SPX +0,71% Eve",
+      "status": "preopen",
+      "weekId": "2026-W52",
+      "weekPath": "2026-12/week-52.json",
+      "dayPath": "2026-12/d/2026-12-26.json",
+      "newsPath": "2026-12/n/2026-12-26.json",
+      "analysisPath": "2026-12/a/2026-12-26.md",
+      "path": "index.html#/2026-12-26"
+    },
     {
       "id": "daily-brief-2026-12-25",
       "date": "2026-12-25",

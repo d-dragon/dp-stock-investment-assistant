@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-26",
+  "eodDate": "2026-12-25",
+  "briefKind": "eod_prev+overnight+preopen",
+  "market": {
+    "vnindex": {"last": 1573.14, "change": 2.03, "changePct": 0.13, "source": "src-stockbiz", "note": "Close 25/12, hồi nhẹ sau thủng 1.600"},
+    "hnx": {"last": 245.72, "note": "Tạm dừng chuyển sàn đến 28/12"},
+    "volumeValue": {"hoseValue": 13031, "note": "tỷ VND"},
+    "foreignNet": {"hose": -490, "note": "tỷ VND, VIC ~-464"},
+    "proprietaryNet": {"hose": -53.6, "matched": 146.6, "note": "tỷ VND, khớp lệnh mua ròng"}
+  },
+  "news_events": [
+    {"title": "VN-Index 1.573,14 (+0,13%) phiên 25/12, ngoại bán ròng ~490 tỷ tập trung VIC", "sourceId": "src-stockbiz"},
+    {"title": "US SPX 7.430,93 (+0,71%) Eve, DJI +0,86%, Nasdaq Comp +0,63%, nghỉ 25/12", "sourceId": "src-bloomberg"},
+    {"title": "HNX tạm dừng 24-25/12, chuyển niêm yết sang HOSE từ 28/12", "sourceId": "src-vietstock"}
+  ],
+  "sentiment": {"note": "Community thin over holiday; FireAnt/F247/newF319 limited activity"},
+  "gaps": ["No official proprietary PDF lock for exact matched vs put-through split beyond VnEconomy", "USDVND not locked", "NDX full print not locked (Comp used)"]
+}

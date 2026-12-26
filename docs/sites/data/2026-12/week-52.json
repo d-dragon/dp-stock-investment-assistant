@@ -8,9 +8,16 @@
     "start": "2026-12-21",
     "end": "2026-12-27"
   },
-  "updatedAt": "2026-12-25T08:35:00+07:00",
+  "updatedAt": "2026-12-26T08:35:00+07:00",
   "storage": "day-shards",
   "days": [
+    {
+      "date": "2026-12-26",
+      "dayPath": "2026-12/d/2026-12-26.json",
+      "newsPath": "2026-12/n/2026-12-26.json",
+      "analysisPath": "2026-12/a/2026-12-26.md",
+      "status": "preopen"
+    },
     {
       "date": "2026-12-25",
       "dayPath": "2026-12/d/2026-12-25.json",
