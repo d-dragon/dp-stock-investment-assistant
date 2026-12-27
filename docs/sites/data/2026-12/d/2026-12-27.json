@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-27",
+  "newsPath": "2026-12/n/2026-12-27.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-12-27",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-12-27T01:36:17+07:00",
+    "coverage": {
+      "briefDate": "2026-12-27",
+      "eodDate": "2026-12-25",
+      "briefKind": "eod_prev+overnight+preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Dữ liệu từ nguồn công khai, có thể trễ hoặc không đầy đủ.",
+    "ui": {
+      "title": "Nhật ký 27/12 — Prior 1.573,14 hồi nhẹ, ngoại ~-499 tỷ HoSE (VIC ~-464), tự doanh ~-60 tỷ, US SPX +0,71% Eve"
+    },
+    "snapshot": {
+      "quotes": [
+        {
+          "symbol": "VNINDEX",
+          "last": 1573.14,
+          "change": 2.03,
+          "changePercent": 0.13,
+          "note": "close 25/12 StockBiz"
+        },
+        {
+          "symbol": "SPX",
+          "last": 7430.93,
+          "changePercent": 0.71,
+          "note": "24/12 early close"
+        },
+        {
+          "symbol": "DJI",
+          "last": 50539.15,
+          "changePercent": 0.86,
+          "note": "24/12"
+        },
+        {
+          "symbol": "NDX",
+          "last": null,
+          "note": "Nasdaq Comp +0.63% 24/12"
+        },
+        {
+          "symbol": "DXY",
+          "last": 106.06,
+          "note": "24/12"
+        },
+        {
+          "symbol": "NKY",
+          "last": 60245,
+          "note": "approx 24/12"
+        },
+        {
+          "symbol": "HSI",
+          "last": 22697.41,
+          "changePercent": 0.46,
+          "note": "24/12"
+        },
+        {
+          "symbol": "BTCUSD",
+          "last": 49300,
+          "note": "approx weekend"
+        },
+        {
+          "symbol": "VNINDEX_VOL",
+          "last": 700359504,
+          "note": "shares 25/12"
+        },
+        {
+          "symbol": "FOREIGN_NET",
+          "last": -499,
+          "note": "tỷ VND HoSE 25/12"
+        }
+      ]
+    },
+    "globalNews": [],
+    "vietnamNews": [],
+    "vietnamMacro": [],
+    "equityMarket": {
+      "vnindex": {
+        "last": 1573.14,
+        "change": 2.03,
+        "changePercent": 0.13,
+        "volume": 700359504,
+        "value": 13030.51,
+        "note": "25/12 StockBiz"
+      }
+    },
+    "worldMarkets": [],
+    "cryptoMarkets": [],
+    "companies": [],
+    "outlook": {
+      "watchpoints": [
+        "1.550 support",
+        "1.600 resistance",
+        "HNX transfer 28/12"
+      ],
+      "levels": {
+        "support": 1550,
+        "resistance": 1600
+      },
+      "events": [
+        "HNX to HOSE transfer starts 28/12"
+      ]
+    },
+    "series": [
+      {
+        "id": "vnindex",
+        "points": []
+      },
+      {
+        "id": "dji",
+        "points": []
+      },
+      {
+        "id": "ndx",
+        "points": []
+      },
+      {
+        "id": "spx",
+        "points": []
+      },
+      {
+        "id": "dxy",
+        "points": []
+      },
+      {
+        "id": "nky",
+        "points": []
+      },
+      {
+        "id": "hsi",
+        "points": []
+      },
+      {
+        "id": "btcUsd",
+        "points": []
+      },
+      {
+        "id": "vnindexVolume5d",
+        "points": []
+      },
+      {
+        "id": "foreignNet5dVndBn",
+        "points": []
+      }
+    ]
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {
+        "id": "src-stockbiz",
+        "name": "StockBiz",
+        "url": "http://en.stockbiz.vn/",
+        "accessedAt": "2026-12-27T01:36:17+07:00"
+      },
+      {
+        "id": "src-vietstock",
+        "name": "Vietstock",
+        "url": "https://finance.vietstock.vn/",
+        "accessedAt": "2026-12-27T01:36:17+07:00"
+      },
+      {
+        "id": "src-cafef",
+        "name": "CafeF",
+        "url": "https://cafef.vn/",
+        "accessedAt": "2026-12-27T01:36:17+07:00"
+      },
+      {
+        "id": "src-yahoo-vn",
+        "name": "Yahoo VN",
+        "url": "https://finance.yahoo.com/",
+        "accessedAt": "2026-12-27T01:36:17+07:00"
+      }
+    ]
+  }
+}
