@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-27",
+  "items": [
+    {
+      "id": "n-2026-12-27-001",
+      "impact": "high",
+      "impactScore": 85,
+      "rank": 1,
+      "kind": "news",
+      "board": "vn",
+      "title": "VN-Index đóng cửa 25/12 tại 1.573,14 (+0,13%), ngoại bán ròng ~499 tỷ HoSE (VIC ~464 tỷ)",
+      "url": "https://stockbiz.vn/",
+      "sourceId": "src-stockbiz",
+      "publishedAt": "2026-12-25T16:00:00+07:00",
+      "tickers": [
+        "VIC"
+      ],
+      "excerpt": "Hồi nhẹ sau thủng 1.600, thanh khoản thấp.",
+      "whyImpact": "In số chính thức phiên gần nhất."
+    },
+    {
+      "id": "n-2026-12-27-002",
+      "impact": "high",
+      "impactScore": 80,
+      "rank": 2,
+      "kind": "news",
+      "board": "vn",
+      "title": "~299 mã HNX chuyển sang HOSE từ 28/12, biên độ ±7%",
+      "url": "https://www.vietnam.vn/",
+      "sourceId": "src-vietnambiz",
+      "publishedAt": "2026-12-23T00:00:00+07:00",
+      "tickers": [],
+      "excerpt": "Phiên đầu chỉ khớp lô chẵn, tham chiếu giá 23/12.",
+      "whyImpact": "Sự kiện cấu trúc thị trường lớn ảnh hưởng mở cửa."
+    }
+  ]
+}
