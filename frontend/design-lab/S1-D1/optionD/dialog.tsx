@@ -85,6 +85,7 @@ export function DialogShell({
   title,
   description,
   sheet = false,
+  className,
   onDismiss,
   children,
 }: {
@@ -92,6 +93,7 @@ export function DialogShell({
   title: string
   description?: string
   sheet?: boolean
+  className?: string
   onDismiss: () => void
   children: (api: DialogApi) => ReactNode
 }) {
@@ -114,7 +116,7 @@ export function DialogShell({
         aria-labelledby={titleId}
         aria-describedby={description !== undefined ? descriptionId : undefined}
         tabIndex={-1}
-        className={sheet ? 'od-dialog od-dialog-sheet' : 'od-dialog'}
+        className={(sheet ? 'od-dialog od-dialog-sheet' : 'od-dialog') + (className ? ' ' + className : '')}
       >
         <header className="od-dialog-head">
           <h2 id={titleId} className="od-title">

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document | User Journeys with Wireframes · DP Stock-Investment Assistant |
-| Version | v1.0.15 |
-| Date | 2026-12-22 |
+| Version | v1.0.16 |
+| Date | 2026-12-23 |
 | Status | Review · W2b–W2g include the proposed M-002 intake wireframes (§2.1.1, §3); W1–W6 snapshots remain journey-v1.0.0, W2c–W2g snapshots exported alongside journey-v1.0.0, pending Figma frames |
 | Owner | Product Owner |
 | Maintainer | UX Designer |
@@ -107,7 +107,7 @@ The flow below focuses on **one user-submitted evidence attempt** from Insights 
 title: "J-TFI-1.1 — M-002 One-Shot Symbol & Evidence Intake Flow (Proposed)"
 ---
 flowchart TD
-  A["Open Insights in Workspace"] --> B["Search & select Vietnam-listed symbol<br/>(Z2 compact picker or Z3 empty-state prompt)"]
+  A["Open Insights in Workspace"] --> B["Search & select Vietnam-listed symbol<br/>(Z2 symbol picker typeahead; Z3 prompt deferred, DDR-003)"]
   B --> R{"Symbol unambiguously<br/>resolved?"}
   R -->|"No"| U["Show unresolved-symbol feedback;<br/>stop without attaching symbol"]
   R -->|"Yes"| C["Attach symbol & open Insights context in Z3<br/>(symbol header + docked chart)"]
@@ -138,7 +138,7 @@ sequenceDiagram
   participant Data as ELT Ingestion Pipeline
   participant Store as Basic Accepted Evidence Store
 
-  User->>Z2: Search/select symbol (or via Z3 empty-state prompt)
+  User->>Z2: Search/select symbol via Z2 picker
   Z2->>Data: Resolve symbol against Vietnam-listed symbol list
   alt Symbol unresolved or ambiguous
     Data-->>Z3: Unresolved-symbol outcome
@@ -333,7 +333,7 @@ Wireframes (PO-reviewed 2026-12-22) with PNG snapshots in `docs/figma/snapshots/
 - **Intent:** attach one Vietnam-listed symbol or benchmark index to Insights; no Position yet.
 - **Z2:** `[Search symbol] [Insights]` plus header utilities.
 - **Z1:** Track A, > Insights.
-- **Z3:** search by ticker or company name (Z3 empty-state prompt; Z2 picker mirrors it); results show ticker, Vietnamese name, exchange/index; chart area is a neutral placeholder; Insights area starts after attach.
+- **Z3:** no search UI in Z3 (Z2 picker only; Z3 prompt deferred per DDR-003); results show ticker, Vietnamese name, exchange/index; chart area is a neutral placeholder; Insights area starts after attach.
 - **Z4:** asks which symbol evidence is being gathered on; writes nothing.
 - **Serves:** J-TFI-1.1 entry. Trace: SR-4.2.1. Open: symbol universe/duplicates `[NEEDS CLARIFICATION]`.
 
@@ -458,6 +458,7 @@ A PO can answer from this doc alone:
 
 | Version | Date | Change |
 |---|---|---|
+| v1.0.16 | 2026-12-23 | Aligned J-TFI-1.1/W2c with DDR-003: Z2 symbol-picker typeahead only, Z3 empty-state prompt deferred. |
 | v1.0.15 | 2026-12-22 | Added PO-reviewed J-TFI-1.1 M-002 intake wireframes W2c–W2g to §3 (find/attach, attached-empty, Adding-evidence pop-up, source approval, listed evidence + Insights content; corner cases as notes) and updated §2.1.1/Figure 4: downsized symbol strip and compact docked chart on top, [Evidence] [Insights] tabs (Evidence left), listed evidence dense rows, Insights charts/cards/text/infographics from evidences, no Active/Accepted labels. PNG snapshots `W2c.png`–`W2g.png` exported to the journey-v1.0.0 Wireframe snapshot folder and linked per §3 convention; Figma frames pending. |
 | v1.0.14 | 2026-12-22 | Synced J-TFI-1.1 `SR-4.2.1` row with Product v1.8.8, SRS 0.3.9, and the `vietnam-symbol-list` assessment `go` decision (Option B): included benchmark indices (`asset_type='index'`), accepted ~586-ticker EODHD `VN` subset note, and persisted work-item attachment. |
 | v1.0.13 | 2026-12-22 | Synced J-TFI-1.1 M-002 coverage note and table with Product v1.8.7, SRS 0.3.8, and the `vietnam-market-data-providers` assessment decision: updated SR-4.1.1 to on-demand market price/EOD retrieval (with absent bands marked unavailable), updated SR-4.2.1 to the admitted Vietnam symbol directory, and noted SR-4.1.2 (P1 fundamentals) deferral to Phase 2 `M-014`. |

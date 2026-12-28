@@ -25,7 +25,7 @@ Problem; cite the sources above. Constraints: tokens, patterns, DESIGN_LOCK sect
 
 ## Options
 
-A / B / C, each with a PNG (Figma export) or a Storybook screenshot of the variant in [assets/](./assets/). Name files `<ROW>-<option>-r<n>-<width>.png`, for example `S1-D1-A-r1-1920.png`. A locked design's PNG is `<ROW>-locked-r<n>.png` and is for human side-by-side review only; the locked spec JSON is binding. Save a screenshot of **every** variant before promote, because promote deletes the losing variant stories.
+A / B / C, each described with its evidence. Keep a PNG (Figma export) or Storybook screenshot of a variant in [assets/](./assets/) when this DDR needs it to show what was rejected; name files `<ROW>-<option>-r<n>-<width>.png`, for example `S1-D1-A-r1-1920.png`. The locked evidence is the Storybook capture of the decided story at each decided viewport (DWF-039, DWF-040): `<ROW>-locked-r<n>.png`, plus `-<width>` for further decided viewports. A locked PNG is for human side-by-side review; when a hi-fi spec exists and is structural only, the decided story plus this DDR bind the look.
 
 ## Decision
 
@@ -45,12 +45,13 @@ Dated notes for tweaks that do not reverse the decision.
 
 ---
 
-## Story convention (pilot)
+## Story convention
 
-- Variant stories live in `frontend/design-lab/**/*.stories.tsx`, outside `src`, so the Storybook bound test (`b5-story-bound.test.ts`, 11 to 15 story exports) and the production bundle stay untouched.
-- Names: `<Pattern>/<Row>/Variant A|B|C` plus `<Pattern>/<Row>/Compare1920` and `Compare768`. Stories are fed by props from fixtures; no MSW in stories.
-- Promote moves only the winner into `src`, deletes the losing variant stories from design-lab, and adds a test named with the row ID. The traceability manifest is not regenerated until after promote.
-- Start Storybook with `npx storybook dev -p 6006` from `frontend/` (no `storybook` script in `package.json`).
+- Variant stories live in `frontend/design-lab/**/*.stories.tsx`, outside `src`, so the Storybook bound test (`b5-story-bound.test.ts`, 11 to 15 story exports in `src`) and the production bundle stay untouched. Full convention and current catalogue: [frontend/design-lab/README.md](../../../../frontend/design-lab/README.md).
+- Explore (D2): one `Compare.stories.tsx` per row, title `<Pattern>/<ROW-ID>/Compare`, exports `OptionA|B|C` plus `Compare1920` (and `Compare768` when the narrow layout matters). Stories are fed by props from fixtures; no MSW in stories.
+- Finalized stage (D4–D5, DWF-040): after the decision, remove the Compare and losing-option stories; one final story stays under `<Pattern>/<ROW-ID>` with `Final1920` and `Final1440` exports and a state-switcher arg over the journey states, corner states included. Adjacent rows decided as one stage share that story and its locked captures.
+- Promote (D7) rebuilds the decided arrangement in `src` as the real story and adds a test named with the row ID; product code never imports `design-lab/`. The final story stays as the design reference. The traceability manifest is not regenerated until after promote.
+- Start Storybook with `npm run storybook` from `frontend/` (port 6006).
 
 ---
 
@@ -73,6 +74,6 @@ lock:                   # optional, see full template
 ## Context
 ## Decision
 ## Evidence
-Screenshots in [assets/](./assets/), named `<ROW>-<option>-r<n>-<width>.png`.
+Locked capture of the decided story in [assets/](./assets/), named `<ROW>-locked-r<n>.png` (DWF-039/DWF-040); option screenshots only where they show what was rejected.
 ## Revisions
 ```

@@ -29,9 +29,11 @@ test('ArrowRight on a resize handle widens Z1 at 1920 px', async ({ page }) => {
   const before = await page.locator('[data-zone="z1"]').boundingBox()
   await page.getByRole('separator').first().focus()
   await page.keyboard.press('ArrowRight')
-  const after = await page.locator('[data-zone="z1"]').boundingBox()
 
   expect(before).toBeTruthy()
-  expect(after).toBeTruthy()
-  expect(after?.width ?? 0).toBeGreaterThan((before?.width ?? 0) + 8)
+  // The row animates grid-template-columns over 180 ms, so poll until the
+  // widened width lands instead of measuring mid-transition.
+  await expect
+    .poll(async () => (await page.locator('[data-zone="z1"]').boundingBox())?.width ?? 0)
+    .toBeGreaterThan((before?.width ?? 0) + 8)
 })

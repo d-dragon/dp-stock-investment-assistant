@@ -16,11 +16,15 @@ npm ci
 npm run dev
 npm run lint
 npx tsc --noEmit
-npx vitest run
+npm test
 npm run build
+npm run storybook
+npm run build-storybook
 ```
 
 `npm run dev` starts the Vite dev server. The browser stays on that origin. Vite proxies `/api` to `http://127.0.0.1:5000`.
+
+`npm test` runs both Vitest projects: `unit` (jsdom) and `storybook` (headless Chromium, with the axe check in `.storybook/preview.tsx`). For the unit project only, run `npx vitest run --project unit`.
 
 `npm run build` writes static files to `dist/`.
 
@@ -52,7 +56,21 @@ Leave `VITE_API_BASE_URL` empty so calls stay on the same origin. `VITE_STREAM_I
 
 Module folders are `features/` and `platform/`. The shell is `app/` (the current chat shell still lives in `src/App.tsx` until the shell slice). Shared UI is `design-system/`.
 
-Design exploration: `design-lab/` holds pre-spec layout variants as Storybook stories. See [design-lab/README.md](design-lab/README.md) and the [UX-UI Design Workflow](../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md).
+## Storybook
+
+Storybook is the component catalogue and the pre-spec design surface. It never ships in the production bundle, and product code does not import `design-lab/`.
+
+```powershell
+npm run storybook        # dev server on port 6006
+npm run build-storybook  # static build; CI also runs the storybook Vitest project (axe)
+```
+
+Configuration is in `.storybook/`: `main.ts` indexes `src/**/*.stories.tsx` and `design-lab/**/*.stories.tsx`; `preview.tsx` forces the dark theme and compact density and fails the run on serious or critical axe violations.
+
+The catalogue has two parts:
+
+- `src/design-system/patterns/` — the shipped patterns (`PriceCell`, `Delta`, `StatusBadge`, `MessageBody`, `ZoneFrame`), kept to 11–15 story exports by `src/test/b5-story-bound.test.ts`.
+- `design-lab/` — pre-spec design rows explored and decided through the [UX-UI Design Workflow](../docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md) (steps D1–D9). The decided finals are `ZoneLayout/S1-D1` and `EvidenceDesk/B3-D1`; decisions are recorded as DDRs in [docs/domains/frontend/design-decisions/](../docs/domains/frontend/design-decisions/README.md). The convention and the current catalogue are in [design-lab/README.md](design-lab/README.md).
 
 ## Layout
 
@@ -62,6 +80,8 @@ frontend/
 ├── vite.config.ts
 ├── vitest.config.ts
 ├── eslint.config.js
+├── .storybook/                # Storybook config: story globs, preview, axe gate
+├── design-lab/                # pre-spec design stories; product code does not import it
 ├── public/fonts/
 └── src/
     ├── platform/api/          # typed client and generated OpenAPI types

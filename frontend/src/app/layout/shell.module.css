@@ -10,6 +10,8 @@
 
 .focus {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   min-height: 100%;
 }
@@ -96,9 +98,11 @@
 
 .row {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: row;
   align-items: stretch;
   min-width: 0;
+  min-height: 0;
 }
 
 .railCol {
@@ -113,6 +117,14 @@
 }
 
 .mainCol {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Z3 fills the row height even when the route slot is empty (below 1440 px
+   the chart slot renders no content), so the zone stays visible. */
+.mainCol > :global([data-zone='z3']) {
   flex: 1 1 auto;
   min-width: 0;
 }

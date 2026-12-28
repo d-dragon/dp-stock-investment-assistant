@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useId, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { Delta } from '../../../src/design-system/patterns/Delta/Delta'
 import { PriceCell } from '../../../src/design-system/patterns/PriceCell/PriceCell'
 import { fmt } from '../../../src/platform/format/format'
@@ -57,6 +57,8 @@ export function Z3Studio({
   maximizeRef,
   chartRef,
   chartSplitRef,
+  insightHead,
+  insightBody,
 }: {
   stage: StageId
   chartPx: number
@@ -75,6 +77,8 @@ export function Z3Studio({
   maximizeRef: RefObject<HTMLButtonElement>
   chartRef: RefObject<HTMLElement>
   chartSplitRef: RefObject<HTMLDivElement>
+  insightHead?: ReactNode
+  insightBody?: ReactNode
 }) {
   const chartId = useId()
   const showChart = stage === 'insights'
@@ -116,6 +120,8 @@ export function Z3Studio({
         onToggle={onInsightToggle}
         onToggleMaximize={onToggleMaximize}
         onOpenSources={onOpenSources}
+        insightHead={insightHead}
+        insightBody={insightBody}
       />
     </>
   )
@@ -266,6 +272,8 @@ function InsightPane({
   onToggle,
   onToggleMaximize,
   onOpenSources,
+  insightHead,
+  insightBody,
 }: {
   stage: StageId
   collapsed: boolean
@@ -275,6 +283,8 @@ function InsightPane({
   onToggle: () => void
   onToggleMaximize: () => void
   onOpenSources: () => void
+  insightHead?: ReactNode
+  insightBody?: ReactNode
 }) {
   const headingId = useId()
   const title = stage === 'insights' ? t('insightName') : stageName(stage)
@@ -313,11 +323,15 @@ function InsightPane({
   return (
     <section aria-labelledby={headingId} className={className}>
       <div className="od-insight-head">
-        <h2 id={headingId} className="od-title">
-          {title}
-        </h2>
-        <SampleTag />
-        {stage === 'insights' ? (
+        {insightHead ?? (
+          <>
+            <h2 id={headingId} className="od-title">
+              {title}
+            </h2>
+            <SampleTag />
+          </>
+        )}
+        {stage === 'insights' && insightHead === undefined ? (
           <button type="button" className="od-ghost" onClick={onOpenSources}>
             {t('dataSources')}
           </button>
@@ -348,9 +362,13 @@ function InsightPane({
       </div>
       {stage === 'insights' ? (
         <div className="od-insight-scroll od-scrollable" tabIndex={0} aria-label={t('insightContent')}>
-          <KpiStrip />
+          {insightBody ?? (
+            <>
+              <KpiStrip />
           <p className="od-lead">{insightLead}</p>
-          <EvidenceGrid maximized={maximized} />
+              <EvidenceGrid maximized={maximized} />
+            </>
+          )}
         </div>
       ) : (
         <div className="od-insight-scroll">
