@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-26T08:35:00+07:00",
+  "updatedAt": "2026-12-28T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-28",
+      "date": "2026-12-28",
+      "title": "Nhật ký 28/12 — Prior 1.573,14 hồi nhẹ, ngoại ~-499 tỷ HoSE (VIC ~-464), tự doanh ~-54 tỷ, HNX chuyển sàn, US SPX +0,71% Eve",
+      "status": "preopen",
+      "weekId": "2026-W53",
+      "weekPath": "2026-12/week-53.json",
+      "dayPath": "2026-12/d/2026-12-28.json",
+      "newsPath": "2026-12/n/2026-12-28.json",
+      "analysisPath": "2026-12/a/2026-12-28.md",
+      "path": "index.html#/2026-12-28"
+    },
     {
       "id": "daily-brief-2026-12-26",
       "date": "2026-12-26",

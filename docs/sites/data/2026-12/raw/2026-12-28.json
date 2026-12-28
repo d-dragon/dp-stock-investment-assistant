@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-28",
+  "market": {
+    "briefDate": "2026-12-28",
+    "eodDate": "2026-12-25",
+    "vnindexPrior": 1573.14,
+    "change": 2.03,
+    "changePct": 0.13,
+    "volumeShares": 700359504,
+    "valueVndBn": 13030.51,
+    "foreignNetHoSE": -499,
+    "proprietaryNet": -53.6,
+    "hnxLast": 245.72,
+    "note": "Prior EOD 25/12 StockBiz/VnEconomy. HNX transfer starts today. No official close for 28/12 yet."
+  },
+  "news_events": [
+    "HNX ~299 stocks first session on HOSE 28/12, ±7% band, match-only lots of 100",
+    "US SPX +0.71% 24/12 early close, markets closed 25, reopen 28",
+    "Asia mixed-to-soft open on chip export concerns (Nikkei ~ -0.3%)",
+    "Foreign net ~ -499 tỷ HoSE on 25/12 (VIC dominant)",
+    "Proprietary ~ -54 tỷ"
+  ],
+  "sentiment": {
+    "fireant": "Focus on HNX transfer mechanics and first-session rules; thin on tape direction",
+    "f247": "Thin",
+    "newf319": "Thin / community color only"
+  },
+  "gaps": [
+    "No official HOSE close for 28/12 (preopen)",
+    "Proprietary exact print varies slightly across sources",
+    "Community threads thin",
+    "USDVND not locked this run",
+    "Asia futures vs cash open mixed"
+  ]
+}
