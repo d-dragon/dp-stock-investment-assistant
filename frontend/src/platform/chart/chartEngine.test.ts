@@ -38,4 +38,19 @@ describe('chart engine seam', () => {
       expect(text).not.toContain(otherLib)
     }
   })
+
+  it('mounts without the tokens stylesheet loaded', async () => {
+    // Regression: under jsdom the market colour tokens are undefined and
+    // there is no canvas context; mounting threw unhandled errors ("Cannot
+    // parse color", then a null canvas context) that failed the unit project
+    // even though every test passed.
+    const engine = await chart.loadChartEngine()
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    engine.mount(host, { up: '', down: '' })
+    engine.setSeries([{ t: 1, o: 10, h: 12, l: 9, c: 11, v: 100 }])
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    engine.destroy()
+    host.remove()
+  })
 })

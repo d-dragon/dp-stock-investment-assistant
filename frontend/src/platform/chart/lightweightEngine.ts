@@ -22,7 +22,13 @@ interface ChartLib {
 function resolveColor(value: string): string {
   if (!value.startsWith('var(') || typeof document === 'undefined') return value
   const name = value.slice(4, -1).trim()
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || value
+  const resolved = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  if (resolved) return resolved
+  // Tokens stylesheet not loaded (unit tests under jsdom): lightweight-charts
+  // cannot parse var() and throws from its attribution widget, so fall back to
+  // a parseable colour instead of handing it the unresolved token.
+  const inherited = getComputedStyle(document.documentElement).color.trim()
+  return /^(#|rgb)/.test(inherited) ? inherited : 'transparent'
 }
 
 /** Pieced together so no single literal is a market colour token. Those literals stay in PriceCell and Delta. */
@@ -124,6 +130,10 @@ export async function createLightweightEngine(): Promise<ChartEngine> {
       host = el
       up = resolveColor(theme.up || marketColor('up'))
       down = resolveColor(theme.down || marketColor('down'))
+      // No canvas 2d context (unit tests under jsdom): the chart library
+      // throws asynchronously while drawing, so degrade to no chart instead
+      // of crashing the shell. Real browsers always provide a context.
+      if (!document.createElement('canvas').getContext('2d')) return
       chart = lib.createChart(el, {
         autoSize: true,
         layout: {
