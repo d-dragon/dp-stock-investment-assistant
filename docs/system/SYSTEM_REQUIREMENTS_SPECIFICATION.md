@@ -7,7 +7,7 @@
 | Project | DP Stock Investment Assistant |
 | Document Type | Master System SRS |
 | Standards Stance | Aligned to ISO/IEC/IEEE 29148 |
-| Governance | Subject to the SRS versioning and change-control mechanism defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.3 |
+| Governance | Subject to the SRS versioning and change-control mechanism defined in [documentation methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) Section 7.2 |
 | Date | 2026-12-29 |
 | Status | Draft 0.4.1 — 2026-12-29 D1/C5 alignment (Product Owner): accepted upload files land in bronze GridFS per the ELT research, ELT validation is machine-readable-format validation, silver evidence is extracted from bronze + EODHD, non-accepted payloads are discarded with no heavy audit trail short-term, and only accepted evidence persists or is exposed (SR-4.4.4, SR-9.1.3, SNR-4.1.1). Prior 0.4.0 — 2026-12-29 alignment (Product Owner decisions C1–C4): `investment_stages` stored `current_stage`/`track` authoritative (SR-4.2.1, SR-9.1.3); EODHD live-access gate closed, PO-verified 2026-12-28 (SR-4.4 note); stale directory labelled-only and EOD numbers fail-closed with no stale price (SR-4.1.1, SR-4.2.1); pre-auth exception scoped to Insights/evidence/`investment_stages` only with claim migration to Auth0 (SNR-3.2.2, SR-10.1.1, OI-4). Prior baseline 0.3.9: requirement families seeded; SR-1.3.5 docked chart proof of concept for M-001; SR-1.3.1 verified by spec 006; SR-1.3 and SR-9.1 Phase 1 pilot retained; SR-4.1.1 aligned to market price and EOD historical retrieval (with explicit unavailability when exchange price bands are absent from an admitted EOD provider) and SR-4.2.1 aligned to the admitted Vietnam symbol directory including benchmark indices (`asset_type='index'`) and work-item attachment; SR-4.4.1–4.4.4, SR-9.1.3 (basic symbol-linked accepted evidence), SNR-3.2.2 (pre-auth owner-ID partitioning), SNR-3.3.1 and SNR-4.1.1 (promoted to P0) baselined for Vietnam-first symbol intake, provider/user ingress, source approval, and ingestion outcomes; OI-6 resolved for Phase 1 confidence (machine-readable payloads/files or validated link reference + structured metadata, without remote page scraping); SR-9.1.1 (matured Insights capture) and SNR-3.2.1 (authenticated isolation) remain cleanly scoped to their respective Milestones; M-000 Platform foundation adds draft SR-10 (auth/session from OI-1), SR-1.4 (modular shell; SR-1.4.2 `sessionRef` clarified), SNR-6.1.4 (FE testability from OI-3); SR-5.2.1 and SR-5.2.2 Superseded by SSE-only transport; SNR-8.1.2 already amended to HTTPS+SSE; SNR-7.1.1 viewport 768–1920 px (1920 px primary; below 768 px Future); launch UI `vi-VN` with Vietnamese price-board price display (dot decimal; comma thousands for volume and ₫ totals; dates standard vi-VN); OpenAPI path `docs/openapi.yaml`; other entries populated incrementally through SDD delivery |
 | Audience | Engineering, architecture, product, and technical documentation maintainers |
@@ -48,7 +48,7 @@ The SRS covers the full system boundary:
 |----------|-------------|
 | [Product Definition and Specification (Product)](PRODUCT_SPECIFICATION.md) | Authoritative master charter establishing business goals, retail investor obstacles, Techno-Fundamental Investor (TFI) persona, 360° company lenses, and dual-track lifecycle capabilities |
 | [System Architecture Overview and Boundaries](../architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md) | Authoritative system architecture baseline (C4 Level 1–2): owns container topology, technical interfaces, transport protocols, ELT ingestion boundaries, and current-vs-target system structure |
-| [Documentation Methodology](../study-hub/project-documentation-and-specification-methodology.md) | Defines the documentation architecture, SDD lifecycle integration, and governance model that this SRS operates within |
+| [Documentation Methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) | Defines the documentation architecture, SDD lifecycle integration, and governance model that this SRS operates within |
 | [Requirements Method and Governance](REQUIREMENTS_METHOD_AND_GOVERNANCE.md) | Defines authoring standards, change-control processes, and approval paths for this SRS |
 | [Project Constitution](../../.specify/memory/constitution.md) | Non-negotiable governance layer; all requirements must be consistent with constitution principles and golden rules |
 | [Agent Domain SRS](../domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md) | Subordinate domain SRS for agent-specific requirements |
@@ -61,7 +61,7 @@ The SRS covers the full system boundary:
 1. This master system SRS prevails for system outcomes and cross-domain qualities.
 2. A subordinate domain SRS prevails for domain-local specialization, provided it does not weaken or contradict this document.
 3. Executable contracts prevail for schema shape; prose must be reconciled when they disagree.
-4. Conflicts trigger reconciliation, not silent override — see [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 11.3.
+4. Conflicts trigger reconciliation, not silent override — see [documentation methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) Section 8.3.
 
 ## 4. System Context and Domain Model
 
@@ -94,7 +94,7 @@ At the requirement boundary, the system interacts with four external categories 
 
 > **Namespace**: `SR-` prefix for system-level functional requirements. Subordinate domain SRS documents use `FR-` prefix.
 >
-> **Entry format**: Each requirement follows the lightweight template defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.6. Rich detail (rationale, acceptance scenarios, verification evidence) lives in the feature spec that delivers the requirement.
+> **Entry format**: Each requirement follows the lightweight template defined in [documentation methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) Section 7.3. Rich detail (rationale, acceptance scenarios, verification evidence) lives in the feature spec that delivers the requirement.
 
 ### SR-1: User Interaction and Experience Continuity
 
@@ -326,7 +326,7 @@ The table below summarizes requirement family ownership. Each requirement entry 
 |-----------------|----------|--------|--------|
 | Agent Domain SRS | `docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md` | Agent | Existing (v2.2, 302 items); pending migration from `docs/langchain-agent/` |
 
-> Additional subordinate SRS documents should only be created when a domain has sustained change pressure that the master SRS plus domain technical design cannot cleanly manage. See [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 7.4, Rule 6.
+> Additional subordinate SRS documents should only be created when a domain has sustained change pressure that the master SRS plus domain technical design cannot cleanly manage. See [documentation methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) Section 7.4.
 
 ## 9. Verification, Traceability, and Change Control
 
@@ -346,7 +346,7 @@ The table below summarizes requirement family ownership. Each requirement entry 
 
 ### 9.3 Change Control
 
-This document follows the SRS versioning and change-control mechanism defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.3:
+This document follows the SRS versioning and change-control mechanism defined in [documentation methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) Section 7.2:
 
 - **Major** — breaking changes, retired requirements, or structural baseline changes
 - **Minor** — additive requirements, behavioral clarifications, new domain allocations
