@@ -463,12 +463,12 @@ The platform enforces a closed-loop engineering discipline connecting high-level
    - Architectural Decisions ➔ [`docs/architecture/DECISIONS/`](docs/architecture/DECISIONS/) (arc42 §9 / ADRs)
    - API Contracts ➔ [`docs/openapi.yaml`](docs/openapi.yaml) (Golden Rule 9)
 
-📖 *For the complete 18-step SDD lifecycle, CLI commands, persistence rules, and troubleshooting, see the authoritative guide: **[`docs/spec-driven development (SDD)/spec-kit HOW-TO.md`](docs/spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md)**.*
+📖 *For the complete 18-step SDD lifecycle, CLI commands, persistence rules, and troubleshooting, see the authoritative guide: **[`docs/system/SDD_SPECKIT_HOW_TO.md`](docs/system/SDD_SPECKIT_HOW_TO.md)**.*
 
 ### 4.4 Master Navigation & Document Directory
 
-- 📘 **[Project Documentation & Specification Methodology](docs/study-hub/project-documentation-and-specification-methodology.md)** — Tripartite architecture framework (ISO 42010, arc42, C4, ISO 25010) and document boundary rules.
-- 🛠️ **[Spec Kit SDD HOW-TO Guide](docs/spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md)** — Comprehensive 18-step SDD execution manual, CLI flags, and troubleshooting.
+- 📘 **[Project Documentation & Specification Methodology](docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md)** — Tripartite architecture framework (ISO 42010, arc42, C4, ISO 25010) and document boundary rules.
+- 🛠️ **[Spec Kit SDD HOW-TO Guide](docs/system/SDD_SPECKIT_HOW_TO.md)** — Comprehensive 18-step SDD execution manual, CLI flags, and troubleshooting.
 - 📋 **[Public API OpenAPI 3.0 Contract](docs/openapi.yaml)** — Authoritative machine-readable REST API contract.
 - 🛡️ **[Project Constitution & Quality Rules](.specify/memory/constitution.md)** — Non-negotiable architectural principles, memory boundaries, and golden rules.
 - 🤖 **[AI Coding Agent Instructions](.github/copilot-instructions.md)** — Repository conventions, import rules, and domain guides in [`.github/instructions/`](.github/instructions/).
