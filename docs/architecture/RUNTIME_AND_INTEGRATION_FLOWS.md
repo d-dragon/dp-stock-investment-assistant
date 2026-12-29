@@ -10,7 +10,7 @@
 | Date | 2026-12-29 |
 | Status | Authoritative for the current as-built runtime and the M-002 target flows in this document. Full-application flows beyond M-002 are marked target/roadmap and are not claimed as built (Product Owner decision D8, 2026-12-28: M-002 targeted/scoped fill). |
 | Baseline | Repository `features/m002-data-hub-ingestion` at `c916b2b` for all `[Current]` statements |
-| Viewpoint | ISO/IEC/IEEE 42010 dynamic view; arc42 §6 Runtime View; C4 dynamic diagrams expressed as UML sequence, activity, and state views in Mermaid, per the [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) §5.5, §9.2–§9.3, §11.2 |
+| Viewpoint | ISO/IEC/IEEE 42010 dynamic view; arc42 §6 Runtime View; C4 dynamic diagrams expressed as UML sequence, activity, and state views in Mermaid, per the [documentation methodology](../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) §2.4, §5.2–§5.3, §8.2 |
 | Standards stance | Aligned to ISO/IEC/IEEE 42010 and arc42 §6. Not a certification claim. |
 | Owns | Dynamic workflows: request lifecycle, chat streaming, agent invocation, identity runtime, market-data runtime, evidence ingestion runtime, investment lifecycle runtime, data access and caching at runtime, health and failure behaviour |
 | Must not own | Static structure (owned by [System Overview and Boundaries](./SYSTEM_OVERVIEW_AND_BOUNDARIES.md) and the domain architecture documents), requirements prose (owned by the [Master System SRS](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)), schema shape (owned by the executable contract, [OpenAPI](../openapi.yaml), which prevails), deployment manifests, runbook steps |
@@ -40,8 +40,8 @@ inherits the label of its section heading.
 | `[Future]` | Beyond Phase 2; named only so no flow is silently assumed |
 | `[PO-DECIDED: Dn]` | Decided by the Product Owner on 2026-12-28 (decisions D1–D9, §12.1); applied in this document. `[PO-DECIDED: D1/C5]` is D1 as clarified by C5 (Emily, 2026-12-29): accepted upload files land in bronze GridFS, silver evidence is extracted from bronze, non-accepted submissions are discarded with only short-term lightweight outcome metadata retained (§7, §12.1) |
 
-Reading rules, per methodology §9.3: every diagram is labelled current, M-002, target, or
-transition; actors and stores use Canonical Glossary names (methodology §6.2); error and
+Reading rules, per methodology §5.3: every diagram is labelled current, M-002, target, or
+transition; actors and stores use Canonical Glossary names (methodology §3.2); error and
 timeout branches are part of the flow, not footnotes. Where current behaviour diverges from
 the M-002 or target contract, both are stated and the divergence is named — the target is
 never written as if it were the present.
@@ -61,8 +61,7 @@ sequence is §6.3. Section numbering is frozen: refinements normalize content in
 Product, IA, and Journeys govern ontology and flow; the SRS owns requirements; ADRs own
 decisions; the OpenAPI contract owns schema shape and prevails over prose. If this document
 and the contract disagree on payload shape, the contract wins and this document is
-reconciled. Research and study-hub material (including the methodology itself, which is a
-target-state proposal by its own §9.2) is non-authoritative input; the constitution is the
+reconciled. Research and study-hub material is non-authoritative input (methodology §5.2); the methodology itself is Core at `docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md`; the constitution is the
 non-negotiable layer. Known stale sources that this document does **not** follow: the README
 topology showing a separate `agent:7000` service (the agent runs in-process, §1), and the
 System Overview baseline figures and identity figure that predate `c916b2b` and contradict

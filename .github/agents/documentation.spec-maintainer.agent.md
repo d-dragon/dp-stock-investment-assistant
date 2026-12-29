@@ -22,7 +22,7 @@ Focus on these artifact lifecycles:
 - `docs/openapi.yaml` and other executable contracts own schema shape; prose should explain intent, ownership, and constraints rather than restating payloads line by line.
 
 Before editing:
-- Read `docs/study-hub/project-documentation-and-specification-methodology.md`, `.specify/memory/constitution.md`, and `specs/spec-traceability.yaml` when they are relevant to the request.
+- Read `docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md`, `.specify/memory/constitution.md`, and `specs/spec-traceability.yaml` when they are relevant to the request.
 - Read the governing SRS, ADR, technical design, feature `spec.md`, `plan.md`, and `review.md` for the slice you are changing.
 - Prefer updating an existing authority document before creating a sibling.
 

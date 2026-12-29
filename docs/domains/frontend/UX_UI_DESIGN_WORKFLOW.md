@@ -10,7 +10,7 @@
 | Decided by | Product Owner (v1.0: adoption 2026-12-15 09:47; recommendations accepted for drafting 10:21; finalized 10:38, including DWF-036, DWF-037, the ADR-FRONTEND-005 amendment, D-f pilot-only then worktrees, and the Governance §2.3/§2.4 wording. v1.1: DWF-040, 2026-12-23) |
 | Decision record | [design-decisions/UX_UI_WORKFLOW_DECISIONS.md](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) (DWF-nnn) |
 | Review resolution | Review findings are folded into DWF-036 and DWF-037 in the [decision record](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) |
-| Reference docs | [spec-kit HOW-TO](../../spec-driven%20development%20(SDD)/spec-kit%20HOW-TO.md) (§3 Workflow and SDLC Loop, §3.2 Artifact-by-Phase Map, §3.4.1 step placement, §3.4.2 gates); [AGENTS.md](../../../AGENTS.md) (safety rules, SDD rules); [REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §2.3 pitch template, §2.4 slice header, §3 change approval |
+| Reference docs | [SDD Spec Kit HOW-TO](../../system/SDD_SPECKIT_HOW_TO.md) (§2 Phase cards, §5 Workflows, §7 Extensions and hooks); [AGENTS.md](../../../AGENTS.md) (safety rules, SDD rules); [REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §2.3 pitch template, §2.4 slice header, §3 change approval |
 | Governs | How UX-UI design choices are explored, decided, locked, traced and accepted inside the project's SDD (Spec Kit) lifecycle |
 | Does not govern | Architecture decisions (ADRs in [DECISIONS/](./DECISIONS/)); product requirements ([PRODUCT_SPECIFICATION.md](../../system/PRODUCT_SPECIFICATION.md), the design source of truth) |
 
@@ -38,7 +38,7 @@ Role names only: **Product Owner**, **UX Designer role**, **Coding Orchestrator 
 | Lock record adds a token snapshot hash and the PNG's SHA-256; canonical form is RFC 8785 JCS; Figma `node.locked` is set; only the Product Owner locks or unlocks. | Review MUST 4, COULD 11, 12; process review SHOULD 13 |
 | The 1-day design loop is defined as D2–D4. | Review SHOULD 7 |
 | After-pilot edit location rule stated in §6. | Review SHOULD 9, 11 |
-| Diagram A uses HOW-TO §3.2 numbering (steps 15–17). | Review COULD 17 |
+| Diagram A uses HOW-TO §2 phase-card numbering (steps 15–17). | Review COULD 17 |
 | Language rule defines chrome vs data strings; the ADR-FRONTEND-005 amendment was confirmed by the Product Owner on 2026-12-15 10:38. | Review MUST 4 |
 
 ## 1. Principles
@@ -62,7 +62,7 @@ The UX-UI loop runs as **pre-spec exploration** between pitch shaping ([Governan
 
 ### 2.1 Diagram A: SDD lifecycle with the UX-UI loop
 
-Purpose: shows where the UX-UI loop sits relative to the pitch, the Spec Kit steps and the SDD gates, and that long-lived design docs are promoted in D9 after verification. Step numbering follows HOW-TO §3.2; step 15 (`speckit.converge`) is upgrade-gated and left out.
+Purpose: shows where the UX-UI loop sits relative to the pitch, the Spec Kit steps and the SDD gates, and that long-lived design docs are promoted in D9 after verification. Step numbering follows HOW-TO §2; step 15 (`speckit.converge`) is upgrade-gated and left out.
 
 ```mermaid
 flowchart TB
@@ -93,7 +93,7 @@ flowchart TB
   VR -.->|"design change request"| UX
 ```
 
-| UX-UI step | SDD phase (HOW-TO §3.2, §3.4.1) | SDD gate touched | Output that SDD consumes |
+| UX-UI step | SDD phase (HOW-TO §2, §5) | SDD gate touched | Output that SDD consumes |
 |---|---|---|---|
 | D1 Intake | Requirements and Architecture (0-1), pitch shaping | Pitch shaped / bet | Design rows `Sn-Dk`, Tier `D`, **proposed (pre-spec)** |
 | D2 Explore | Requirements and Architecture (0-1), pre-spec | none (warnings only) | Variant stories, review notes, screenshots |

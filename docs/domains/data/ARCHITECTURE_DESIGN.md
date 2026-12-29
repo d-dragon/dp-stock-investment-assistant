@@ -19,7 +19,7 @@
 
 | Aspect | Declaration |
 |--------|-------------|
-| Viewpoint | arc42 §5 (building-block view, domain level) + §8 (cross-cutting concepts: lineage/provenance); C4 Level 3 (components) with entity/data-model views. `/docs/study-hub/project-documentation-and-specification-methodology.md` §5.5, §9.3, §11.4.4. |
+| Viewpoint | arc42 §5 (building-block view, domain level) + §8 (cross-cutting concepts: lineage/provenance); C4 Level 3 (components) with entity/data-model views. `/docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md` §2.4, §5.3, §8.4.4. |
 | Stakeholders | Product Owner (scope, source policy), backend engineers (mutation ownership), frontend engineers (provenance display contract), future M-003/M-014 implementers (schema stability) |
 | Concerns addressed | Project-wide data-platform purpose and milestone staging; medallion layer boundaries and mutation ownership; ingestion/ELT design; provenance, lineage, and confidence realization; quality-gate placement; domain-model-to-data-model mapping; evolution path from M-002 to the target |
 | Owns | Layer definitions, layer-to-collection allocation, ingestion pathways, bronze reconciliation, domain-to-data mapping (architecture level), evolution staging |

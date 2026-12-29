@@ -301,7 +301,7 @@ The backend uses Gunicorn with an eventlet worker for SSE support (and the legac
 
 ### 9.3 Contract Governance
 
-Per the constitution's same-change rule, the OpenAPI contract must be updated in the same change set as any API surface change. The contract lives at `docs/openapi.yaml` (v1.4.0, 28 operations @ c916b2b) and prevails for schema shape; `docs/domains/backend/api/` is currently an empty placeholder, and any move there happens only via a governed migration (methodology §11.4.3).
+Per the constitution's same-change rule, the OpenAPI contract must be updated in the same change set as any API surface change. The contract lives at `docs/openapi.yaml` (v1.4.0, 28 operations @ c916b2b) and prevails for schema shape; `docs/domains/backend/api/` is currently an empty placeholder, and any move there happens only via a governed migration (methodology §8.4.3).
 
 ## 10. M-002 Delta — Symbol Intake and Evidence Desk (targeted, not yet implemented)
 

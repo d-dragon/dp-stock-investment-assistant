@@ -19,7 +19,7 @@
 
 | Aspect | Declaration |
 |--------|-------------|
-| Viewpoint | arc42 §5 (building blocks, domain level) + §8 (cross-cutting: provenance, validation); C4 Level 3 (components) with entity/data-model views. `/docs/study-hub/project-documentation-and-specification-methodology.md` §5.5, §9.3, §11.4.4. |
+| Viewpoint | arc42 §5 (building blocks, domain level) + §8 (cross-cutting: provenance, validation); C4 Level 3 (components) with entity/data-model views. `/docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md` §2.4, §5.3, §8.4.4. |
 | Stakeholders | Backend engineers (repositories, services), frontend engineers (provenance display), M-003/M-014 implementers (schema stability), Product Owner (scope) |
 | Concerns addressed | Domain-to-data mapping, collection/schema/index design, schema validation, repository data-access realization, idempotency/dedup, caching and TTL, quality gates and observability, retention realization, migration and schema evolution, integrity constraints |
 | Owns | Field-level data model, domain-to-data mapping table, indexes, validation realization, data-access patterns |

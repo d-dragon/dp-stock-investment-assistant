@@ -42,8 +42,8 @@ $baselineGovernance = @(
 
 $longLivedDocs = @(
     'README.md',
-    'docs\study-hub\project-documentation-and-specification-methodology.md',
-    'docs\spec-driven development (SDD)\spec-kit HOW-TO.md'
+    'docs\system\DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md',
+    'docs\system\\SDD_SPECKIT_HOW_TO.md'
 )
 
 $instructionAnchors = @(
