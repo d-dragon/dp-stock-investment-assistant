@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-28T08:35:00+07:00",
+  "updatedAt": "2026-12-29T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2026-12-29",
+      "date": "2026-12-29",
+      "title": "Nhật ký 29/12 — Prior 1.556,94 mất 16 điểm, ngoại +177 tỷ HoSE (VIC +89), tự doanh ~+283 tỷ, US SPX -0,16%, Asia yếu chip",
+      "status": "preopen",
+      "weekId": "2026-W53",
+      "weekPath": "2026-12/week-53.json",
+      "dayPath": "2026-12/d/2026-12-29.json",
+      "newsPath": "2026-12/n/2026-12-29.json",
+      "analysisPath": "2026-12/a/2026-12-29.md",
+      "path": "index.html#/2026-12-29"
+    },
     {
       "id": "daily-brief-2026-12-28",
       "date": "2026-12-28",
