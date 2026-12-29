@@ -18,7 +18,10 @@
 **Status labels:** `[Current]` implemented at the baseline below · `[M-002]` targeted by the
 M-002-A/B pitches, not yet implemented · `[Target: M-nnn]` committed direction for a named
 milestone · `[Future]` beyond that, seam only · `[PO-DECIDED: Dn]` Product Owner decision
-D1–D9, decided 2026-12-28.
+D1–D9, decided 2026-12-28 · `[PO-DECIDED: D1/C5]` D1 as clarified by C5 (Emily,
+2026-12-29): accepted upload files land in bronze GridFS, silver evidence is extracted
+from bronze, non-accepted submissions are discarded with only short-term lightweight
+outcome metadata retained.
 
 ---
 
@@ -28,11 +31,11 @@ D1–D9, decided 2026-12-28.
 |---|---|
 | Document | Backend domain architecture (container and component boundaries, layering and dependency rules, cross-cutting realization, M-002 backend realization) |
 | Canonical path | `docs/domains/backend/ARCHITECTURE.md` |
-| Version | 0.1 |
-| Date | 2026-12-28 |
+| Version | 0.3 |
+| Date | 2026-12-29 |
 | Status | M-002 targeted/scoped fill `[PO-DECIDED: D8]` — current-state boundaries plus the M-002 targeted design; full-application target material beyond M-002 stays in draft until its milestone promotes it (methodology §7.3, §12.5) |
 | Baseline | `features/m002-data-hub-ingestion @ c916b2b`; as-built statements extraction-verified against that commit (Appendix A) |
-| Owners | Backend domain maintainer; Product Owner approves scope and decisions D1–D9 |
+| Owners | Backend domain maintainer; Product Owner approves scope and decisions D1–D9 (D1 clarified by C5, Emily, 2026-12-29) |
 | Relationship to TECHNICAL_DESIGN.md | This document = boundaries, components, rules (slow-changing). TECHNICAL_DESIGN = realization detail per component (faster-changing), including the M-002 delta in its §10. Same split as the frontend ARCHITECTURE/TECHNICAL_DESIGN pair. Creation passes the methodology §9.5 promotion test: applies across features, referenced by multiple areas, cannot be absorbed into the technical design without bloating it |
 
 ### 1.1 Owns / must not own
@@ -116,8 +119,11 @@ flowchart LR
 
 Container responsibilities: HTTP contract and edge validation; identity context (visitor
 cookie `[M-002]`, BFF session `[Target: M-000-A]`); domain services; ELT ingestion runtime
-(data domain owns the pipeline design); provider adapters with quota discipline; agent
-hosting and tool gateway; health and observability surface.
+— machine-readable validation before acceptance, accepted upload files to bronze GridFS
+in MongoDB, silver evidence extracted from bronze, EODHD data conformed to provider
+silver, non-accepted submissions discarded with only short-term lightweight outcome
+metadata `[PO-DECIDED: D1/C5]` (data domain owns the pipeline design); provider adapters
+with quota discipline; agent hosting and tool gateway; health and observability surface.
 
 Non-responsibilities: rendering and UX state (frontend), reasoning policy and prompts
 (agent domain), schema and retention policy (data domain), deployment topology
@@ -130,7 +136,7 @@ routes (blueprints, one per domain)        HTTP, edge validation, outcome/error 
   middleware                               request context, identity, CSRF, correlation id.
 services (BaseService)                     orchestration, invariants, classification, policy.
   adapters (providers, parsers)            external I/O isolated, with fixture doubles.
-repositories (src/data/repositories/)      Mongo/Redis access only. Owner-filtered.
+repositories (src/data/repositories/)      Mongo/Redis access only, GridFS included. Owner-filtered.
 factories                                  wiring: service/repository factories, ModelClientFactory.
 config (src/utils/config_loader.py)        cascade in §3; governed config files (source policy).
 ```
@@ -139,8 +145,9 @@ Dependency rules (reviewable; today enforced by convention only — Appendix A):
 
 1. routes → services → repositories → DB. No upward or skipping imports: routes never
    import repositories; services never import routes or Flask request objects.
-2. All data access through `src/data/repositories/`; collection existence via
-   `db.command("listCollections")`, not `list_collection_names()`.
+2. All data access through `src/data/repositories/` — GridFS access only through
+   `BronzeGridFsRepository`, never the GridFS driver from a service; collection
+   existence via `db.command("listCollections")`, not `list_collection_names()`.
 3. Agent tools call services through the thin gateway; tools and agent never touch Mongo,
    providers, or the filesystem directly.
 4. Adapters are the only modules performing external network I/O; each has a timeout,
@@ -164,7 +171,7 @@ Dependency rules (reviewable; today enforced by convention only — Appendix A):
 | Symbol directory | `symbols_routes`, `SymbolDirectoryService`, EODHD adapter, `SymbolRepository`, sync CLI, `ProviderQuotaService` | `[M-002 A1]` |
 | Market EOD | `market_routes`, `MarketDataService`, `EodBarRepository`; `previousClose` labelled, price bands null `[PO-DECIDED: D6]`; index bars `[PO-DECIDED: D7]` | `[M-002 A2]` |
 | Investment lifecycle | `investment_stage_routes`, `InvestmentStageService` (guarded `transition()` seam), `InvestmentStageRepository`; aggregate = current stage + history + track + Core refs per owner+symbol `[PO-DECIDED: D2]`; M-002 creates the Insights stage and current focus only | `[M-002 A1]`; transitions `[Target: M-005+]` |
-| Evidence ELT | `evidence_routes`, `EvidenceIngestionService`, `SourcePolicyService`, parsers (manual/json/csv/xlsx/link), `EvidenceRepository` | `[M-002 B2]` |
+| Evidence ELT | `evidence_routes`, `EvidenceIngestionService` (validation/classification), `EvidenceExtractionService` (silver extraction from bronze), `SourcePolicyService`, validation/extraction parsers (manual/json/csv/xlsx/link), `BronzeGridFsRepository` (bronze GridFS, accepted upload files only), `EvidenceRepository` (silver evidence), lightweight outcome-metadata store `[PO-DECIDED: D1/C5]` | `[M-002 B2]` |
 | Insights | curation of accepted evidence, AI attribution | `[Target: M-003]` |
 | Thesis/Decision/Portfolio | multi-stance thesis, Decision gate command, Position creation on Pass only | `[Target: M-005–M-007]` |
 | Monitoring/Journal | drift signals, journal records | `[Target: M-010–M-012]` |
@@ -224,21 +231,41 @@ Backend-specific commitments:
   Approval transport is a stateless HMAC token with re-POST of the same payload
   `[PO-DECIDED: D3]`; content validation runs strictly after approval, except the
   enumerated edge checks Spec 1 must list explicitly.
-- **Classification:** policy/security/format failure → rejected; readable but
-  incomplete/mismatched → needs_attention; valid → accepted and persisted. Outcomes are
-  domain results (200/201), not HTTP errors. Only accepted evidence persists or is
-  listable; non-accepted payloads are discarded with a metadata-only audit record
-  `[PO-DECIDED: D1]`.
+- **Validation, classification, bronze → silver:** machine-readable validation
+  (accepted format, parseability, required fields, ingress safety) runs **before**
+  acceptance and before extraction, after the approval gate. Policy/security/format
+  failure → rejected; readable but incomplete/mismatched → needs_attention; valid →
+  accepted. Outcomes are domain results (200/201), not HTTP errors. On acceptance an
+  upload file is landed as the original file in **bronze GridFS** through
+  `BronzeGridFsRepository` and `EvidenceExtractionService` **extracts the silver
+  evidence from that bronze object**, persisting it via `EvidenceRepository` with
+  provenance linking back to the bronze GridFS id; an accepted manual entry or link
+  reference persists directly as silver evidence. EODHD symbols/EOD are **provider
+  silver** alongside extracted user evidence, never a user evidence row. Only
+  accepted evidence persists or is exposed/listable as evidence — the bronze file is
+  an owner-scoped source artifact, not an evidence read surface. A non-accepted
+  payload is discarded (never landed in bronze, never extracted) with the outcome
+  and reason codes returned and only **short-term lightweight outcome metadata**
+  retained; no heavy audit trail is built for this in the short term
+  `[PO-DECIDED: D1/C5]`. Landing plus extraction is one ingestion outcome owned by
+  `EvidenceIngestionService`: a failure in either leaves no silver evidence and no
+  orphan bronze object (compensating GridFS delete).
 - **Ingress safety:** 5 MB size cap and drafted manual/link field sets
-  `[PO-DECIDED: D5]`; magic sniffing; xlsx zip-bomb guards; in-memory parse; no disk
-  writes; no macro/formula execution; link mode never fetches the URL.
-- **Idempotency:** optional `Idempotency-Key`, 24 h outcome replay, no retry semantics.
+  `[PO-DECIDED: D5]`; magic sniffing; xlsx zip-bomb guards; in-memory validation
+  parse; no local-disk writes (the only durable file write is the accepted upload
+  landing in bronze GridFS, read back as a stream for extraction); no
+  macro/formula execution; link mode never fetches the URL.
+- **Idempotency:** optional `Idempotency-Key`, 24 h outcome replay, no retry
+  semantics; a replayed accepted upload lands no second bronze file and duplicates
+  no silver evidence.
 - **Identity partition:** silent `dp_visitor` cookie (HttpOnly, SameSite=Lax) resolves to
   `owner_id = "visitor:<id>"` in `visitor_context`; routes never read the cookie directly.
   This is partitioning, not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1). It is a
   scoped exception to ADR-SYS-001's pre-auth Core-write block, covering only
   Insights-stage intake (aggregate creation/focus at `insights`/Track A, accepted
-  evidence, metadata audit) — no transitions or Thesis/Decision/Position writes —
+  silver evidence with its bronze GridFS source file, and short-term lightweight
+  outcome metadata `[PO-DECIDED: D1/C5]`) — no transitions or
+  Thesis/Decision/Position writes —
   and ends at the M-000-A claim migration. Double-submit
   CSRF (`dp_csrf` cookie echoed as `X-CSRF-Token`, constant-time compare) guards all
   cookie-authenticated mutations and carries into the M-000-A BFF session
@@ -291,7 +318,7 @@ evidence upload (frontend technical-design delta).
 | Logging/observability | structured logs, correlation id, honest health; metrics/tracing (OI-5) deferred | `[Current, partial]` / deferred |
 | Caching | Redis TTL caches + labelled stale on the legacy live path; governed EOD fails closed past freshness (§7); cache is never the system of record | `[Current]` / `[M-002]` |
 | Rate limiting | OI-2 deferred; the provider quota ledger is outbound discipline, not inbound limiting | deferred |
-| Testing | pytest, mocked network/LLM/DB, coverage gate 56; M-002 adds isolation, quota, classification, and parser-safety suites; requirement row IDs in test names | `[Current]` / `[M-002]` |
+| Testing | pytest, mocked network/LLM/DB, coverage gate 56; M-002 adds isolation, quota, classification, parser-safety, and D1/C5 bronze-GridFS/silver-extraction suites (accepted file in bronze with provenance-linked silver; non-accepted payload nowhere, lightweight outcome metadata only); requirement row IDs in test names | `[Current]` / `[M-002]` |
 | Deployment | Docker/Compose (Mongo 5.0, Redis 6.2), Helm/Terraform exist; production/canary/Key Vault injection not proven — operations owns | `[Current, gaps]` |
 
 ## 10. Architecture decisions, risks, and open decisions
@@ -316,8 +343,9 @@ Risks and debt:
 
 Open items carried into the pitch Spec 1s (not D1–D9): exact D9 allowlist hostnames;
 manual/file declared-source posture assignment (typed name never confers
-`predefined`); D1 audit-metadata
-retention period and its statement against SR-4.4.4; the enumerated pre-approval edge-check
+`predefined`); the short retention period for D1/C5 lightweight outcome metadata
+and its statement against SR-4.4.4, and the exact bronze GridFS file-metadata
+fields (data domain owns the schema); the enumerated pre-approval edge-check
 list; recorded EODHD coverage/index-code evidence (gate closed 2026-12-28); stream-abort
 semantics; role mapping OI-1; gate atomicity; README topology correction.
 
@@ -328,7 +356,7 @@ semantics; role mapping OI-1; gate atomicity; README topology correction.
 | Visitor partition + CSRF (§6, §7) | SNR-3.2.2 | B1 | ADR-SYS-001 (pattern) | D4 |
 | Symbol directory, search, attach (§6, §8) | SR-4.2.1 | A1/A3 | DDR-003 | D2 (lifecycle aggregate) |
 | On-demand EOD, bands null (§6, §7) | SR-4.1.1 | A2 | ADR-SYS-004 | D6, D7 (gate closed) |
-| Evidence ingestion, approval, outcomes (§7, §8) | SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.3.1, SNR-4.1.1 | B1/B2/B3 | ADR-SYS-004, DDR-004 | D1, D3, D5, D9 |
+| Evidence ingestion, approval, outcomes, bronze GridFS → silver extraction (§6, §7, §8) | SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.3.1, SNR-4.1.1 | B1/B2/B3 | ADR-SYS-004 (D1/C5 amendment), DDR-004 | D1/C5, D3, D5, D9 |
 | Investment lifecycle aggregate (§6.1) | SR-9.1.1/9.1.2 (M-003 consumption) | A1 (create/focus only) | ADR-SYS-002 (Proposed, transitions) | D2 |
 | Chat/agent hosting (§4, §6) | agent SRS | — | ADR-AGENT-001 (+002–005 Proposed) | — |
 | This document's promotion scope (§1) | — | Spec 1 | methodology §7.3/§9.5/§12.5 | D8 |
@@ -363,3 +391,4 @@ is not implemented at the baseline.
 |---|---|---|---|
 | 0.1 | 2026-12-28 | Muse (research/assistant), Product Owner decisions D1–D9 applied | Initial M-002 targeted/scoped fill (D8): C2→C3 boundaries, layering rules, module map, `investment_stages` lifecycle realization (D2), M-002 realization and API governance sketch, cross-cutting table, traceability, as-built appendix @ c916b2b. Companion Runtime Flows and data-domain M-002 fills land in the same promotion change set |
 | 0.2 | 2026-12-29 | Muse (researcher/assistant) | Consistency pass with the refinement: stored stage/track authoritative (§6.1), directory stale-labelled vs EOD fail-closed (§7, §8 sketch, §9), scoped pre-auth exception (§7), per-pitch Spec 1/Spec 2 sequencing (§6), EODHD gate-closed wording (§7). |
+| 0.3 | 2026-12-29 | Muse (researcher/assistant) | D1/C5 reconciliation (Emily, 2026-12-29): Evidence ELT module map gains `EvidenceExtractionService` and `BronzeGridFsRepository`; §7 now runs machine-readable validation before acceptance/extraction, lands accepted upload files in bronze GridFS, extracts silver evidence from bronze alongside EODHD provider silver, discards non-accepted payloads with outcome/reason codes and only short-term lightweight outcome metadata (no heavy audit trail in the short term), and exposes only accepted evidence; identity exception, testing, open items, and traceability aligned. |
