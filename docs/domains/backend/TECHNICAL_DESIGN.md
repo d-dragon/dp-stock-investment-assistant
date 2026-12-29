@@ -329,8 +329,11 @@ Per the constitution's same-change rule, the OpenAPI contract must be updated in
 | repositories | `SymbolRepository` (extend), `EodBarRepository`, `EvidenceRepository`, `InvestmentStageRepository`, `QuotaRepository` | Mongo only, owner-filtered where owner-keyed |
 | config | `config/source_policy.yaml` allowlist `[PO-DECIDED: D9 seed: EODHD, Vietstock, HOSE/HNX/SSC; exact hostnames verified in Spec 1]`; provider and cap settings in the §7.1 cascade; EODHD key via env/Key Vault only, never in docs or fixtures | governed, reviewable |
 
-Sequencing: B1 identity foundation first (attachment needs an owner), then A1+A2 and B2 in
-parallel on disjoint collections; frontend Spec 2 work only after Spec 1 contracts land.
+Sequencing: B1 identity foundation first (attachment needs an owner), then Pitch A
+Spec 1 (A1+A2) and the remainder of Pitch B Spec 1 (B2) in parallel on disjoint
+collections; each pitch's Spec 2 frontend (A3, B3) only after its own Spec 1 contracts
+land, B3 additionally after A3. Unqualified "Spec 1"/"Spec 2" means the owning
+pitch's spec.
 
 ### 10.2 Identity, CSRF, and owner scoping (B1)
 
@@ -347,15 +350,25 @@ parallel on disjoint collections; frontend Spec 2 work only after Spec 1 contrac
   pattern carries into the M-000-A BFF session (ADR-SYS-001 already requires CSRF there).
 - Owner scoping is enforced in the service layer: every owner-keyed repository call
   carries `owner_id`; cross-owner read on M-002 paths returns 404. This is partitioning,
-  not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1); the M-000-A claim migration
-  (re-key `visitor:<id>` → `sub:<sub>`, append-only merge, `owner_migrations` audit) is
-  designed in that milestone, not here. Isolation test: two cookies, zero cross-read.
+  not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1). It is a scoped exception to
+  ADR-SYS-001's pre-auth Core-write block: Insights-stage intake only (aggregate
+  create/focus at `insights`/Track A, accepted evidence, metadata audit), no
+  transitions or Thesis/Decision/Position writes, ending at the M-000-A claim
+  migration (re-key `visitor:<id>` → `sub:<sub>`, append-only merge,
+  `owner_migrations` audit; merge-conflict and audit-owner rules designed there).
+  In the BFF target the browser never sends `Authorization: Bearer`; the JWT stays
+  server-side and the session cookie + CSRF proof is the browser credential.
+  Isolation test: two cookies, zero cross-read.
 
 ### 10.3 Symbol directory, EOD, and provider quota (A1/A2)
 
 - Search/resolve read the local Mongo directory only — zero external quota on interactive
-  paths. Resolve distinguishes 404 `symbol_not_found` (unresolved, no attach) from 503
-  `directory_unavailable` (never synced / DB down); degraded is never reported as not-found.
+  paths — and carry directory freshness (`as_of` of last successful sync + stale
+  flag), so a stale directory is served labelled; attach from a stale-labelled
+  directory is permitted for a resolved entry, and fails closed (no aggregate) on
+  404/503. Resolve distinguishes 404 `symbol_not_found` (unresolved, no attach) from
+  503 `directory_unavailable` (never synced / DB down); degraded is never reported
+  as not-found.
 - Directory sync is operator/CLI-triggered (no cron): EODHD `exchange-symbol-list/VN`
   (+`INDX` for indices) = 1–2 calls. Upsert keyed by provider code; delisted symbols are
   marked, never hard-deleted, so evidence links survive. Each run records a
@@ -365,13 +378,15 @@ parallel on disjoint collections; frontend Spec 2 work only after Spec 1 contrac
   skip sync / serve stale labelled with `as_of`; never silently exceed the Free quota.
 - On-demand EOD is cache-first (`eod_bars`, fresh to the next VN trading day 15:30 ICT +
   jitter); a miss spends one quota-checked EODHD call (≤1Y OHLCV) and stores bars with
-  provenance. Quota/provider failure with stale cache → serve stale labelled
-  (`stale:true`, `retrieved_at`); without cache → 503 `market_data_unavailable`. Never a
+  provenance. EOD fails closed: quota/provider failure on a miss or past-freshness
+  cache → 503 `market_data_unavailable`, and past-freshness bars are never served
+  (Pitch M-002-A row A3-D3). Never a
   yfinance fallback. Price bands `reference/ceiling/floor` stay `null` (explicit
   unavailable) and `previousClose` is labelled separately `[PO-DECIDED: D6]`. Index bars
   are in scope `[PO-DECIDED: D7]`; the live EODHD gate is **closed** (2026-12-28,
   Product-Owner-verified REST API-key call) — exact HOSE/HNX/UPCoM coverage and index
-  codes are recorded as Spec 1 evidence, and an unknown index code degrades to
+  codes remain to be recorded as Pitch A Spec 1 evidence (not reopening the closed
+  gate), and an unknown index code degrades to
   directory-only with a cue, never fabricated bars. Exchange/board labels are never
   fabricated (`exchange: null` when the provider does not supply one).
 
@@ -386,6 +401,8 @@ shape, glossary, indexes, and transition table in the data domain). Backend real
   Re-attach returns the existing aggregate unchanged (stage/history preserved) and only
   moves focus. The URL `/sandbox/:ticker` remains the navigation writer (ADR-FRONTEND-003);
   focus is a restore-on-load hint, never a redirect over an explicit URL.
+- Stored `current_stage`/`track` are authoritative, never derived at read time from
+  `refs`, evidence, history replay, the URL, or UI state.
 - `InvestmentStageService` is the only writer of `current_stage`, `track`, and `history`.
   Its guarded `transition()` seam validates from→to against the data-domain table, appends
   history, and bumps `version` (optimistic concurrency; stale write → 409
@@ -402,7 +419,10 @@ One-shot submission, approval before validation (SR-4.4.1–4.4.4):
 1. Edge validation only: size cap, content type, symbol attached and resolvable, declared
    source present. Spec 1 must enumerate this pre-approval list explicitly.
 2. `SourcePolicyService` checks the declared source/host against
-   `config/source_policy.yaml` `[PO-DECIDED: D9]`. Off-list without approval → 200
+   `config/source_policy.yaml` `[PO-DECIDED: D9]`. A typed declared-source name on
+   manual/file submissions never by itself confers `predefined` posture or provider
+   attribution; the exact manual/file posture assignment is a Pitch B Spec 1
+   decision. Off-list without approval → 200
    `awaiting_approval` plus a stateless HMAC submission token (payload hash + owner +
    10 min expiry) `[PO-DECIDED: D3]`; nothing is validated or persisted. The client
    re-POSTs the same payload with approve/reject — the same submission, not a retry loop;
@@ -419,9 +439,14 @@ One-shot submission, approval before validation (SR-4.4.1–4.4.4):
 Ingress safety: extension + magic sniffing, xlsx zip-bomb guards (entry count and
 uncompressed-size caps), in-memory parse, values only (no macros/formulas), uploads never
 written to disk, link mode `https://` only and never fetched or scraped. Raw landing is
-discard-plus-metadata-audit `[PO-DECIDED: D1]`: non-accepted payloads are never persisted;
-the audit record keeps owner, mode, source, outcome, reason codes, payload hash, and
-timestamp — no payload (retention period and the SR-4.4.4 statement are set in Spec 1).
+discard-plus-metadata-audit `[PO-DECIDED: D1]`: non-accepted payloads are never persisted
+(including source-rejected); the audit record keeps owner, mode, source, outcome,
+reason codes, payload hash, and timestamp — no payload. The audit is operational
+logging, not evidence, and is never listable (retention period, covering the 24 h
+idempotency replay window where replay is audit-served, and the SR-4.4.4 statement
+are set in Pitch B Spec 1). W2g KPI cards are presentation derivations over accepted
+evidence in M-002, not a backend KPI endpoint or persisted gold; curated KPI is
+M-003-owned, exact definitions in Pitch B Spec 2.
 Optional `Idempotency-Key` replays the original outcome for 24 h on double-submit without
 creating retry semantics. Provenance read is cookie-scoped, newest first, cursor
 paginated; non-accepted outcomes are never listable.
@@ -440,11 +465,14 @@ paginated; non-accepted outcomes are never listable.
 - Tests mock network/LLM/DB and use the EODHD fixture adapter; M-002 adds owner-isolation,
   quota-ledger, classification, approval-transport, and parser-safety suites, with
   requirement row IDs in test names. Coverage gate §3 of ARCHITECTURE.md applies.
-- Open items carried into Spec 1: exact D9 hostnames, D1 audit retention, pre-approval
-  edge-check enumeration, recorded EODHD coverage/index-code evidence (gate closed
+- Open items carried into the pitch Spec 1s: exact D9 hostnames, manual/file
+  declared-source posture assignment, D1 audit retention, pre-approval edge-check
+  enumeration, recorded EODHD coverage/index-code evidence (gate closed
   2026-12-28). M-003 consumes the stable evidence `_id` and provenance without schema
   break; M-014 reuses the adapter/quota/provenance pattern; agent tools read evidence via
-  the service layer only, never direct DB access, and M-002 adds no agent write path.
+  the service layer only, owner-scoped, never direct DB access, and M-002 adds no
+  agent write path — no agent tool may attach, submit/approve evidence, or transition
+  a stage.
 
 ## 11. Revision History
 
@@ -452,3 +480,4 @@ paginated; non-accepted outcomes are never listable.
 |---------|------|--------|-------|
 | 0.1 | 2026-04-03 | GitHub Copilot | Initial draft: documented current layered architecture, blueprint organization, service/repository patterns, DI model, configuration, health checks, and domain constraints based on implemented codebase |
 | 0.2 | 2026-12-28 | Muse (research/assistant), PO decisions D1–D9 applied | Minimal stale-stack corrections verified @ c916b2b (Python/Flask/Flask-SocketIO versions, Socket.IO legacy server-side only, repository count/dormancy, health stub, OpenAPI location) and §10 M-002 technical-design delta (D8 targeted/scoped). No other sections rewritten |
+| 0.3 | 2026-12-29 | Muse (researcher/assistant) | Consistency pass with the refinement (§10 only): stored stage/track authoritative, directory stale-labelled vs EOD fail-closed, scoped pre-auth exception and BFF no-Bearer clarification, manual/file posture guardrail, audit-not-evidence, W2g KPI boundary, agent write boundary, per-pitch Spec sequencing. |
