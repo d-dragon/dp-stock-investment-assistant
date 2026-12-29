@@ -68,9 +68,9 @@ search prompt (deferred, not rejected permanently), inline Z3 intake panel.
   coverage/index codes are Spec 1 evidence, not a blocker or a D6 gate.
 - Degraded cues: the retained symbol directory may serve **stale-labelled**
   with `as_of`; EOD is **fail-closed** (explicit unavailable, no stale
-  numbers). Provider raw directory/EOD responses are retained in bronze;
-  user evidence follows M-002-B discard + metadata-only audit (audit ≠
-  evidence), never bronze.
+  numbers). Provider data is conformed to silver; accepted user upload files
+  land in bronze GridFS and silver evidence is extracted from bronze
+  (D1/C5 reconciled 2026-12-29); non-accepted payloads are discarded.
 - Attachment writes sit inside the scoped pre-auth exception (M-002
   `investment_stages` + evidence only, visitor-partitioned), with the
   M-000-A claim migration re-keying `visitor:<id>` → `sub:<sub>`
@@ -96,5 +96,6 @@ search prompt (deferred, not rejected permanently), inline Z3 intake panel.
   stage/track authoritative; EODHD gate closed PO-verified 2026-12-28
   (coverage/index codes = Spec 1 evidence, non-blocker); directory
   stale-labelled, EOD fail-closed; scoped pre-auth exception + claim
-  migration; provider bronze vs user-evidence discard/audit. No layout,
+  migration; provider bronze vs user-evidence discard/audit (superseded
+  same day by D1/C5 GridFS-bronze reconciliation). No layout,
   component, or story change.
