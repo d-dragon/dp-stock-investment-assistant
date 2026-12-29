@@ -52,7 +52,7 @@ structure (frontend domain); deployment topology (operations/IaC).
 
 | Artifact | Role |
 |---|---|
-| [SYSTEM_REQUIREMENTS_SPECIFICATION.md](../../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md) (SRS 0.3.9) | Requirements; M-002 allocates SR-4.1.1, SR-4.2.1, SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.2.2, SNR-3.3.1, SNR-4.1.1 (§11 traceability) |
+| [SYSTEM_REQUIREMENTS_SPECIFICATION.md](../../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md) (SRS 0.4.0) | Requirements; M-002 allocates SR-4.1.1, SR-4.2.1, SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.2.2, SNR-3.3.1, SNR-4.1.1 (§11 traceability) |
 | [ADR-SYS-001](../../architecture/DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) | Identity and per-user isolation — Accepted in part (Auth0 + BFF session; role mapping open). M-002 visitor partition follows its owner-scoping pattern |
 | [ADR-SYS-002](../../architecture/DECISIONS/ADR-SYS-002-DECISION-GATE.md) | Decision gate — Proposed; gate atomicity open. Backend must not pre-build gate transactions |
 | [ADR-SYS-003](../../architecture/DECISIONS/ADR-SYS-003-BACKEND-MODULAR-MONOLITH.md) | Backend modular monolith — Proposed; assumed by the M-002 pitches and by this document. Ratification is an open decision (§10) |
@@ -75,7 +75,8 @@ enforcement point for product invariants — Dual-Track separation, only-accepte
 provenance, owner isolation. Prompts and UI copy never enforce these; the service layer does.
 
 Ranked quality goals (arc42 §1/§10): (1) correctness of investment records and provenance;
-(2) owner isolation and security of ingress; (3) honest degradation — labelled stale data,
+(2) owner isolation and security of ingress; (3) honest degradation — stale-labelled
+ directory/legacy-cache data, fail-closed governed EOD,
 distinct not-found vs unavailable, no fabricated data; (4) quota and cost discipline on
 external providers; (5) evolvability by milestone without rewrites, via modular-monolith seams.
 
@@ -170,8 +171,11 @@ Dependency rules (reviewable; today enforced by convention only — Appendix A):
 | Company 360° | fundamentals adapter reuse (quota/provenance pattern from M-002) | `[Target: M-014]` |
 
 Sequencing rule: B1 identity foundation first (symbol attachment needs an owner), then
-A1+A2 and B2 in parallel on disjoint collections; frontend Spec 2 work only after Spec 1
-contracts land in `docs/openapi.yaml`. Runtime sequences: Runtime Flows M-002 sections.
+Pitch A Spec 1 (A1+A2) and the remainder of Pitch B Spec 1 (B2) in parallel on disjoint
+collections; each pitch's Spec 2 frontend (A3, B3) starts only after its own Spec 1
+contracts land in `docs/openapi.yaml`, and B3 additionally follows A3 (Pitch B depends
+on Pitch A intake). Unqualified "Spec 1"/"Spec 2" below means the owning pitch's spec.
+Runtime sequences: Runtime Flows M-002 sections.
 Entities and indexes: data domain M-002 fill.
 
 ### 6.1 Investment lifecycle realization `[PO-DECIDED: D2]`
@@ -187,6 +191,8 @@ remains a capability, not a stage value. Investment Case remains an optional bin
 required. The normative glossary, aggregate shape, indexes, and transition table live in the
 data domain M-002 fill; the backend commitments are:
 
+- The stored `current_stage` and `track` are authoritative, never derived at read
+  time from `refs`, evidence presence, history replay, the URL, or UI state.
 - `InvestmentStageService` is the only writer of `current_stage`, `track`, and `history`.
   Transitions validate from→to against the data-domain transition table, append history,
   and bump `version` (optimistic concurrency; stale write → 409 `stage_conflict`).
@@ -209,7 +215,8 @@ Backend-specific commitments:
   incremented before the call, budget 18/20 by default (reserve 2 of the EODHD Free
   20 calls/day). Interactive search/read paths burn zero external quota. The live EODHD
   gate is **closed** (2026-12-28, Product-Owner-verified REST API-key call); exact
-  HOSE/HNX/UPCoM coverage and index codes are recorded as Spec 1 evidence, and the key is
+  HOSE/HNX/UPCoM coverage and index codes remain to be recorded as Pitch A Spec 1
+  evidence (recording them does not reopen the closed gate), and the key is
   never stored in docs or fixtures `[PO-DECIDED: D7]`.
 - **Approval gate:** `SourcePolicyService` evaluates the declared source/host against the
   config-governed allowlist `config/source_policy.yaml`
@@ -228,13 +235,20 @@ Backend-specific commitments:
 - **Idempotency:** optional `Idempotency-Key`, 24 h outcome replay, no retry semantics.
 - **Identity partition:** silent `dp_visitor` cookie (HttpOnly, SameSite=Lax) resolves to
   `owner_id = "visitor:<id>"` in `visitor_context`; routes never read the cookie directly.
-  This is partitioning, not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1). Double-submit
+  This is partitioning, not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1). It is a
+  scoped exception to ADR-SYS-001's pre-auth Core-write block, covering only
+  Insights-stage intake (aggregate creation/focus at `insights`/Track A, accepted
+  evidence, metadata audit) — no transitions or Thesis/Decision/Position writes —
+  and ends at the M-000-A claim migration. Double-submit
   CSRF (`dp_csrf` cookie echoed as `X-CSRF-Token`, constant-time compare) guards all
   cookie-authenticated mutations and carries into the M-000-A BFF session
   `[PO-DECIDED: D4]`.
 - **No silent fallback:** EODHD failure never falls back to yfinance; absent price bands
-  stay null with `previousClose` labelled separately `[PO-DECIDED: D6]`; stale data is
-  always labelled; degraded (503) is distinct from not-found (404).
+  stay null with `previousClose` labelled separately `[PO-DECIDED: D6]`. Degradation
+  is flow-specific: the symbol directory is served stale-labelled (`as_of` + stale
+  flag on search/resolve), while governed EOD fails closed — past-freshness bars are
+  not served and quota/provider failure returns 503 (Pitch M-002-A row A3-D3);
+  degraded (503) is distinct from not-found (404).
 
 ## 8. API contract governance
 
@@ -244,14 +258,14 @@ API surface change. The M-002 surface below is a sketch to land in OpenAPI with 
 implementation — until then it is design intent, not contract:
 
 ```
-GET  /api/symbols?q&limit                   200 [SymbolSummary] | 503
-GET  /api/symbols/{ticker}                  200 Symbol | 404 symbol_not_found | 503 directory_unavailable
+GET  /api/symbols?q&limit                   200 {items:[SymbolSummary], as_of, stale} | 503
+GET  /api/symbols/{ticker}                  200 Symbol{..., as_of, stale} | 404 symbol_not_found | 503 directory_unavailable
 PUT  /api/investment-stages/current/symbol  200 InvestmentStage | 404 | 403 csrf
 GET  /api/investment-stages/current         200 InvestmentStage|null
 GET  /api/investment-stages                 200 [InvestmentStage]
 GET  /api/investment-stages/{symbol}        200 InvestmentStage | 404
 // POST /api/investment-stages/{symbol}/transitions  [Target: M-005+, not exposed in M-002]
-GET  /api/market/prices/{ticker}            200 PriceSeries{source,retrieved_at,trading_date,stale,bands:null} | 404 | 503
+GET  /api/market/prices/{ticker}            200 PriceSeries{source,retrieved_at,trading_date,bands:null} | 404 | 503 (fail-closed: no stale bars served)
 POST /api/evidence                          201 accepted | 200 awaiting_approval/needs_attention/rejected | 400/413/415 | 403
 GET  /api/evidence?symbol&cursor            200 [EvidenceItem+provenance]
 security: cookieAuth (dp_visitor) on investment-stage/evidence; symbols/prices public-read (personal deployment)
@@ -275,7 +289,7 @@ evidence upload (frontend technical-design delta).
 | Config/secrets | cascade §3; provider keys env/Key Vault only | `[Current]` |
 | Errors | typed `DomainError`, single mapping point, taxonomy §8 | `[Current]` → `[M-002]` (dual error shapes today — Appendix A) |
 | Logging/observability | structured logs, correlation id, honest health; metrics/tracing (OI-5) deferred | `[Current, partial]` / deferred |
-| Caching | Redis TTL caches + labelled stale; cache is never the system of record | `[Current]` |
+| Caching | Redis TTL caches + labelled stale on the legacy live path; governed EOD fails closed past freshness (§7); cache is never the system of record | `[Current]` / `[M-002]` |
 | Rate limiting | OI-2 deferred; the provider quota ledger is outbound discipline, not inbound limiting | deferred |
 | Testing | pytest, mocked network/LLM/DB, coverage gate 56; M-002 adds isolation, quota, classification, and parser-safety suites; requirement row IDs in test names | `[Current]` / `[M-002]` |
 | Deployment | Docker/Compose (Mongo 5.0, Redis 6.2), Helm/Terraform exist; production/canary/Key Vault injection not proven — operations owns | `[Current, gaps]` |
@@ -300,7 +314,9 @@ Risks and debt:
 - The backend has no `DECISIONS/` folder. Whether backend decisions get an ADR-BACKEND-*
   home or route via ADR-SYS remains open; D8 scoped this fill to M-002 and did not settle it.
 
-Open items carried into Spec 1 (not D1–D9): exact D9 allowlist hostnames; D1 audit-metadata
+Open items carried into the pitch Spec 1s (not D1–D9): exact D9 allowlist hostnames;
+manual/file declared-source posture assignment (typed name never confers
+`predefined`); D1 audit-metadata
 retention period and its statement against SR-4.4.4; the enumerated pre-approval edge-check
 list; recorded EODHD coverage/index-code evidence (gate closed 2026-12-28); stream-abort
 semantics; role mapping OI-1; gate atomicity; README topology correction.
@@ -346,3 +362,4 @@ is not implemented at the baseline.
 | Version | Date | Author | Notes |
 |---|---|---|---|
 | 0.1 | 2026-12-28 | Muse (research/assistant), Product Owner decisions D1–D9 applied | Initial M-002 targeted/scoped fill (D8): C2→C3 boundaries, layering rules, module map, `investment_stages` lifecycle realization (D2), M-002 realization and API governance sketch, cross-cutting table, traceability, as-built appendix @ c916b2b. Companion Runtime Flows and data-domain M-002 fills land in the same promotion change set |
+| 0.2 | 2026-12-29 | Muse (researcher/assistant) | Consistency pass with the refinement: stored stage/track authoritative (§6.1), directory stale-labelled vs EOD fail-closed (§7, §8 sketch, §9), scoped pre-auth exception (§7), per-pitch Spec 1/Spec 2 sequencing (§6), EODHD gate-closed wording (§7). |
