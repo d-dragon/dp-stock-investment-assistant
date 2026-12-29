@@ -6,7 +6,7 @@
 |---|---|
 | Document | Runtime and integration flows — dynamic architecture view |
 | Path | `docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-29 |
 | Status | Authoritative for the current as-built runtime and the M-002 target flows in this document. Full-application flows beyond M-002 are marked target/roadmap and are not claimed as built (Product Owner decision D8, 2026-12-28: M-002 targeted/scoped fill). |
 | Baseline | Repository `features/m002-data-hub-ingestion` at `c916b2b` for all `[Current]` statements |
@@ -38,7 +38,7 @@ inherits the label of its section heading.
 | `[M-002]` | Target flow that Milestone M-002 (Pitches A and B) delivers; authoritative as the M-002 runtime contract, not yet built |
 | `[Target: M-nnn]` | Phase 1/2 target owned by the named later milestone; roadmap, not built |
 | `[Future]` | Beyond Phase 2; named only so no flow is silently assumed |
-| `[PO-DECIDED: Dn]` | Decided by the Product Owner on 2026-12-28 (decisions D1–D9, §12.1); applied in this document |
+| `[PO-DECIDED: Dn]` | Decided by the Product Owner on 2026-12-28 (decisions D1–D9, §12.1); applied in this document. `[PO-DECIDED: D1/C5]` is D1 as clarified by C5 (Emily, 2026-12-29): accepted upload files land in bronze GridFS, silver evidence is extracted from bronze, non-accepted submissions are discarded with only short-term lightweight outcome metadata retained (§7, §12.1) |
 
 Reading rules, per methodology §9.3: every diagram is labelled current, M-002, target, or
 transition; actors and stores use Canonical Glossary names (methodology §6.2); error and
@@ -80,7 +80,7 @@ and [Data Architecture Design](../domains/data/ARCHITECTURE_DESIGN.md).
 | SPA (React/Vite, Z1–Z4 shell) | `fetch` only inside `platform/api` and `platform/stream`; SSE-over-fetch streaming; no `socket.io-client`, WebSocket, or `EventSource` | `[Current]` |
 | Backend API (Flask modular monolith) | Routes → services → repositories; the agent runs **in-process** in the same deployable | `[Current]` |
 | Agent (LangChain/LangGraph) | ReAct loop; tools reached only through a thin gateway; MongoDB checkpointer for short-term memory | `[Current]` |
-| MongoDB | Application data, sessions and checkpoints, symbols; M-002 adds the symbol directory, EOD bars, evidence, `investment_stages`, and the provider quota ledger | `[Current]` / `[M-002]` |
+| MongoDB | Application data, sessions and checkpoints, symbols; M-002 adds the symbol directory and EOD bars (EODHD provider silver), bronze GridFS holding accepted user upload files, silver evidence extracted from bronze, `investment_stages`, the provider quota ledger, and short-term lightweight outcome metadata for non-accepted submissions `[PO-DECIDED: D1/C5]` | `[Current]` / `[M-002]` |
 | Redis | Cache for quotes and tool results; short-lived locks | `[Current]` |
 | LLM providers | OpenAI primary, Grok fallback, selected through `ModelClientFactory`; only these two are supported | `[Current]` |
 | Market providers | Yahoo Finance on-demand today; EODHD becomes the governed directory and EOD source in M-002-A, with **no silent Yahoo fallback** on governed paths after that | `[Current]` → `[M-002]` |
@@ -388,7 +388,7 @@ exists. `[M-002]` Pitch B slice B1; lands first because every owner-keyed M-002 
 depends on it (§11).
 
 **Participants:** SPA; `visitor_context` middleware; Backend routes; domain services;
-repositories; MongoDB owner-keyed collections (`investment_stages`, `evidence`).
+repositories; MongoDB owner-keyed collections (`investment_stages`, silver `evidence`, bronze GridFS file metadata for accepted uploads).
 
 **Sequence diagram:** M-002 visitor-cookie issue, owner resolution, and cross-owner
 isolation.
@@ -443,8 +443,10 @@ sequenceDiagram
 - **Scoped pre-auth exception:** ADR-SYS-001 blocks Phase 1 Core writes before
   verified identity; the M-002 visitor partition is a deliberate, narrow exception
   covering only Insights-stage intake — creating/focusing the `investment_stages`
-  aggregate at `insights`/Track A, accepted evidence linked to it, and its metadata
-  audit. It authorizes no stage transition, Thesis/Decision/Position write, or agent
+  aggregate at `insights`/Track A, accepted evidence linked to it (including the
+  bronze GridFS source file of an accepted upload, §7), and the short-term
+  lightweight outcome metadata of a non-accepted submission `[PO-DECIDED: D1/C5]`.
+  It authorizes no stage transition, Thesis/Decision/Position write, or agent
   write, and it ends at the M-000-A claim migration (§5.4), after which owner-scoped
   writes require the authenticated `sub`.
 
@@ -530,8 +532,8 @@ login. `[Target: M-000-A]`, after M-002; the claim shape is fixed now so M-002 d
 can be claimed later, but the migration itself is designed in M-000-A, not here.
 
 **Participants:** User; SPA; Backend as Backend-for-Frontend (BFF) and resource server;
-Auth0 (OIDC provider); server-side session store; MongoDB (`evidence`,
-`investment_stages`, `owner_migrations`).
+Auth0 (OIDC provider); server-side session store; MongoDB (silver `evidence`,
+bronze GridFS file metadata, `investment_stages`, `owner_migrations`).
 
 **Sequence diagram:** Target Auth0 authorization-code login with PKCE, BFF session, and
 first-login visitor claim.
@@ -553,7 +555,7 @@ sequenceDiagram
   BFF->>BFF: Keep access and refresh tokens in server-side session
   BFF-->>SPA: Opaque session cookie, __Host- prefix, Secure, HttpOnly, SameSite=Strict, browser never sees a token
   alt First login with dp_visitor cookie present
-    BFF->>DB: Re-key evidence and investment_stages from visitor owner_id to sub owner_id, merge append-only on conflict
+    BFF->>DB: Re-key evidence, bronze GridFS file metadata, and investment_stages from visitor owner_id to sub owner_id, merge append-only on conflict
     BFF->>DB: Write owner_migrations audit record
     BFF-->>SPA: Expire the visitor cookie
   end
@@ -570,7 +572,9 @@ sequenceDiagram
    (ADR-SYS-001 Decision). The short-lived login-transaction cookie is `SameSite=Lax`
    so the Auth0 redirect reaches the callback; the session cookie stays `Strict`, so
    the callback finishes with a same-site navigation before the app loads.
-2. On first login with `dp_visitor` present, re-key `evidence` and
+2. On first login with `dp_visitor` present, re-key silver `evidence`, the bronze
+   GridFS file metadata of accepted uploads (§7, so the source file stays in the
+   same owner partition as the evidence extracted from it), and
    `investment_stages` from `owner_id visitor:<id>` to `sub:<sub>`, merge append-only
    on conflict, expire the visitor cookie, and write an `owner_migrations` audit
    record. The browser never sends an `Authorization: Bearer` token: the JWT exists
@@ -587,8 +591,9 @@ sequenceDiagram
   only until M-000-A decides it. Claim-migration conflict rules are likewise designed
   in M-000-A, within fixed invariants: no evidence or stage history is lost or
   rewritten, at most one active aggregate per (`sub`, symbol) survives the merge,
-  current focus resolves to exactly one aggregate, and whether ingestion-audit
-  `owner_id` values are re-keyed or expire under the D1 retention period is decided
+  current focus resolves to exactly one aggregate, and whether the short-term
+  lightweight outcome metadata `owner_id` values are re-keyed or simply expire
+  under the D1/C5 retention period is decided
   there (§12.2).
 - Until M-000-A lands, visitor-cookie expiry does not delete evidence; that is a
   documented risk carried openly, not silent data loss.
@@ -657,7 +662,7 @@ burn zero external quota. `[M-002]` Pitch A slice A1.
 
 **Participants:** Operator (CLI); sync entry point; `SymbolDirectoryService`;
 `ProviderQuotaService` with the `provider_quota` ledger; EODHD adapter; EODHD;
-`SymbolRepository`; MongoDB (`symbols`, `directory_sync`).
+`SymbolRepository`; MongoDB (`symbols` — EODHD provider silver, `directory_sync`).
 
 **Sequence diagram:** M-002 operator-triggered directory sync with quota ledger,
 upsert, and last-good retention on failure.
@@ -707,8 +712,10 @@ sequenceDiagram
    documents or fixtures.
 2. The `provider_quota` ledger is incremented **before** the call, with a default
    budget of 18 of 20 (reserve 2).
-3. Entries upsert into `symbols` keyed by provider code. Delisted symbols are marked,
-   never hard-deleted, so evidence links survive.
+3. Entries upsert into `symbols` keyed by provider code: the directory is EODHD
+   **provider silver**, conformed provider data sitting alongside the silver
+   evidence extracted from bronze in §7 `[PO-DECIDED: D1/C5]`. Delisted symbols are
+   marked, never hard-deleted, so evidence links survive.
 4. Each run is recorded (`directory_sync`).
 
 **Outcomes / errors:**
@@ -839,8 +846,8 @@ fabricated values. `[M-002]` Pitch A slice A2; index bars in scope
 `[PO-DECIDED: D7]`, `previousClose` shown labelled `[PO-DECIDED: D6]`.
 
 **Participants:** User; SPA Z3 docked chart; `market_routes`; `MarketDataService`;
-`ProviderQuotaService`; EODHD adapter; EODHD; `EodBarRepository`; MongoDB (`eod_bars`,
-`symbols`).
+`ProviderQuotaService`; EODHD adapter; EODHD; `EodBarRepository`; MongoDB (`eod_bars`
+and `symbols` — EODHD provider silver).
 
 **Sequence diagram:** M-002 cache-first on-demand EOD with quota check, fail-closed
 degradation, and no silent fallback.
@@ -889,8 +896,11 @@ sequenceDiagram
 1. Cache-first against `eod_bars`, fresh until the next Vietnam trading day 15:30 ICT
    plus jitter.
 2. On a miss: quota check, then EODHD OHLCV for at most one year, then store bars with
-   provenance and respond with `source`, `retrieved_at`, `trading_date`, and the VND
-   thousands unit stated.
+   provenance in `eod_bars` — EODHD **provider silver**, like the `symbols` directory
+   (§6.2), conformed provider data alongside the silver evidence extracted from
+   bronze in §7 `[PO-DECIDED: D1/C5]`; provider silver is governed reference data
+   and never becomes a user evidence row by being read — and respond with `source`,
+   `retrieved_at`, `trading_date`, and the VND thousands unit stated.
 3. Index bars are in scope `[PO-DECIDED: D7]`, with the EODHD gate closed 2026-12-28
    as recorded in §6.2.
 
@@ -930,18 +940,28 @@ and [§5.3, Live EODHD gate](../domains/data/ARCHITECTURE_DESIGN.md#53-live-eodh
 
 **Purpose / Status:** The one-shot, approval-gated submission of user evidence
 (manual, file, or link + metadata) for the attached symbol, ending in exactly one
-terminal outcome, with only accepted evidence persisted and listable with provenance.
+terminal outcome `[PO-DECIDED: D1/C5]`: machine-readable validation runs before
+acceptance and before extraction; an **accepted upload file lands in bronze GridFS**
+and **silver evidence is extracted from that bronze object** (EODHD provider silver,
+§6.2/§6.4, sits alongside it); a **non-accepted submission is discarded** with the
+outcome and reason codes returned and only short-term lightweight outcome metadata
+retained — no heavy audit trail in the short term. Only accepted evidence persists
+or is exposed as evidence, listable with provenance.
 `[M-002]` Pitch B slice B2. The pipeline design, entity model, and policy are owned by
 the data domain documents and backend component rules by the Backend Architecture (see
 Cross-references); this section is the runtime contract only.
 
 **Participants:** User in the Z3 EvidenceDesk; `evidence_routes`; `csrf_guard` and
-`visitor_context` (§5.2–§5.3); `SourcePolicyService`; `EvidenceIngestionService` with
-the manual/json/csv/xlsx/link parsers; `EvidenceRepository`; MongoDB (`evidence`,
-ingestion audit).
+`visitor_context` (§5.2–§5.3); `SourcePolicyService`; `EvidenceIngestionService`
+(orchestration and classification) with the manual/json/csv/xlsx/link validation
+parsers; `EvidenceExtractionService` (silver extraction from bronze);
+`BronzeGridFsRepository` (the only GridFS access path) and `EvidenceRepository`;
+MongoDB (bronze GridFS, silver `evidence`, short-term lightweight outcome metadata).
 
 **Sequence diagram:** M-002 target-state evidence submission — edge checks, source
-approval before validation, one-shot classification, accepted-only persistence.
+approval before content validation, machine-readable validation before acceptance
+and extraction, accepted upload file to bronze GridFS, silver evidence extracted
+from bronze, non-accepted payload discarded with lightweight outcome metadata only.
 
 ```mermaid
 sequenceDiagram
@@ -950,28 +970,38 @@ sequenceDiagram
   participant API as evidence_routes
   participant POL as SourcePolicyService
   participant ING as EvidenceIngestionService
-  participant DB as MongoDB (evidence, audit)
+  participant EXT as EvidenceExtractionService
+  participant BRONZE as BronzeGridFsRepository (bronze GridFS)
+  participant DB as MongoDB (silver evidence, lightweight outcome metadata)
   U->>API: POST /api/evidence, manual or file json/csv/xlsx or link plus metadata, with CSRF token
   API->>API: Edge validation only, size, type, symbol attached, declared source present
   API->>POL: Declared source or host on the pre-defined list?
   alt Off-list, no approval yet
     POL-->>U: 200 awaiting_approval plus submission_token, nothing validated or persisted
     U->>API: Re-POST same payload with approve or reject plus token
-    Note over API,U: Reject returns 200 rejected with source_rejected, terminal, payload discarded, metadata audit only
+    Note over API,U: Reject returns 200 rejected with source_rejected, terminal, payload discarded, lightweight outcome metadata only
   end
-  API->>ING: Mode validation, only after approval
+  API->>ING: Machine-readable mode validation, only after approval, before acceptance and extraction
   ING->>ING: Classify accepted, needs_attention, or rejected
-  alt Accepted
-    ING->>DB: Persist evidence plus provenance with owner_id, symbol, investment_stage_id
+  alt Accepted file upload
+    ING->>BRONZE: Land original file in bronze GridFS, owner-scoped file metadata
+    BRONZE-->>ING: Bronze GridFS id
+    ING->>EXT: Extract silver evidence from bronze object
+    EXT->>BRONZE: Read bronze object stream
+    EXT->>EXT: Extract silver evidence from bronze, values only
+    EXT->>DB: Persist silver evidence plus provenance with owner_id, symbol, investment_stage_id, bronze GridFS id
+    ING-->>U: 201 accepted plus evidence_id plus provenance
+  else Accepted manual entry or link plus metadata
+    ING->>DB: Persist silver evidence plus provenance, no file to land in bronze
     ING-->>U: 201 accepted plus evidence_id plus provenance
   else Needs attention or rejected
-    ING->>DB: Metadata-only audit record, payload discarded (D1)
-    ING-->>U: 200 outcome plus reason codes only, nothing persisted as evidence
+    ING->>DB: Short-term lightweight outcome metadata only, payload discarded, nothing landed in bronze (D1/C5)
+    ING-->>U: 200 outcome plus reason codes only, nothing persisted or exposed as evidence
   end
   opt Provenance read
     U->>API: GET /api/evidence with symbol, cookie-scoped
     API->>DB: Accepted evidence newest first, cursor paginated
-    DB-->>U: Evidence rows with source, posture, received_at, observed_at or null
+    DB-->>U: Accepted silver evidence rows with source, posture, received_at, observed_at or null, bronze file itself never exposed
   end
 ```
 
@@ -990,13 +1020,27 @@ sequenceDiagram
 3. Approval transport is a stateless HMAC token binding payload hash, owner, and a
    10-minute expiry `[PO-DECIDED: D3]`. Re-POSTing the same payload with the token is
    the same submission, not a retry loop; no pending submission is stored server-side.
-4. After approval, mode validation runs: manual schema, file parse (json/csv/xlsx), or
+4. After approval, **machine-readable validation runs before acceptance and before
+   extraction** `[PO-DECIDED: D1/C5]`: manual schema, file format/parseability and
+   required fields (json/csv/xlsx, validated in memory — nothing is landed yet), or
    link URL + structured metadata, then classification into the terminal outcome.
+   Only on `accepted` does anything persist: an accepted **upload file is landed as
+   the original file in bronze GridFS** through `BronzeGridFsRepository`, and
+   `EvidenceExtractionService` then **extracts the silver evidence from that bronze
+   object**, persisting it with provenance that links back to the bronze GridFS id.
+   An accepted manual entry or link reference has no file to land and persists
+   directly as silver evidence. Landing and extraction are one ingestion outcome:
+   if either fails, no silver evidence is persisted and no orphan bronze object is
+   left behind (compensating GridFS delete), and the submission returns its outcome
+   and reason codes like any other non-accepted submission.
 5. Provenance read `GET /api/evidence?symbol=` is cookie-scoped, newest first, cursor
    paginated. Source and posture (`predefined` | `user_approved`) are always shown,
    `received_at` is mandatory, `observed_at` is `null` when unknown and never
    invented, and confidence is positive-only in Phase 1 (ADR-SYS-004). Non-accepted
-   outcomes are never listable: only accepted evidence exists as evidence.
+   outcomes are never listable and the bronze GridFS source file is never exposed
+   through this read: only accepted silver evidence exists as evidence. EODHD
+   provider silver (`symbols`, `eod_bars`, §6.2/§6.4) is read as governed reference
+   data with its own provenance; reading it never creates a user evidence row.
 
 **Outcomes / errors:**
 
@@ -1004,18 +1048,24 @@ sequenceDiagram
   `awaiting_approval`, `needs_attention`, and `rejected` → 200 domain outcomes, not
   HTTP errors (§10). No in-flow resubmit or retry queue, no polling job, no
   column-mapping wizard (Pitch B no-gos). An optional `Idempotency-Key` (24 h) returns
-  the original outcome on double-submit without creating retry semantics.
+  the original outcome on double-submit without creating retry semantics and without
+  landing a second bronze file or duplicating the silver evidence.
 - File safety: extension plus magic-byte sniffing, a 5 MB cap `[PO-DECIDED: D5]`, xlsx
-  zip-bomb guards, in-memory parsing, values only (no macros or formulas), never
-  written to disk. Oversize is `413 payload_too_large`.
+  zip-bomb guards, in-memory validation parsing, values only (no macros or formulas),
+  never written to local disk — the only durable file write is the accepted upload
+  landing in bronze GridFS (step 4), and extraction reads it back as a stream.
+  Oversize is `413 payload_too_large`.
 - Link mode accepts `https://` only, parses the host for policy, and **never fetches
   or scrapes** the target; structured metadata is required
   `[PO-DECIDED: D5 field set]`.
-- Raw landing: non-accepted payloads are discarded; only metadata audit is retained
-  `[PO-DECIDED: D1]`, including for a source-rejected submission. The audit record
-  is operational logging, **not evidence**: it is never listable, never shown as an
-  evidence row, and carries no payload. The retention period for that audit metadata
-  is set in Spec 1 (§12.2).
+- Raw landing `[PO-DECIDED: D1/C5]`: an accepted upload file lands in bronze GridFS
+  and silver evidence is extracted from it (step 4); a non-accepted payload —
+  including a source-rejected submission — is discarded, never landed in bronze,
+  never extracted, and never persisted or exposed as evidence. The outcome and
+  reason codes are returned and only **short-term lightweight outcome metadata** is
+  retained; no heavy audit trail is built for this in the short term. That metadata
+  is **not evidence**: it is never listable, never shown as an evidence row, and
+  carries no payload. Its short retention period is set in Spec 1 (§12.2).
 - W2g Insights KPI cards (DDR-004 item 5) are presentation-layer derivations over
   accepted evidence in M-002, each carrying provenance back to the evidence it was
   derived from. They are not persisted gold records, not curated Insights, and not
@@ -1049,15 +1099,15 @@ and [Pitch M-002-B, No-gos](../../specs/pitches/M-002-B-user-evidence-and-proven
 [Backend Technical Design §10.5, Evidence ingestion (B2), steps 1–4](../domains/backend/TECHNICAL_DESIGN.md#105-evidence-ingestion-b2);
 [Backend Architecture §7, Approval gate, Classification, and Ingress safety items](../domains/backend/ARCHITECTURE.md#7-m-002-backend-realization-spec-1-scope);
 [Data Architecture Design §5.1, manual/file/link pathway rows](../domains/data/ARCHITECTURE_DESIGN.md#51-sources-and-pathways),
-[§6, Bronze reconciliation (D1 discard + metadata audit)](../domains/data/ARCHITECTURE_DESIGN.md#6-bronze-reconciliation-only-accepted-vs-raw-landing),
+[§6, Bronze reconciliation (D1/C5: accepted uploads to bronze GridFS, silver extracted from bronze, non-accepted discarded)](../domains/data/ARCHITECTURE_DESIGN.md#6-bronze-reconciliation-only-accepted-vs-raw-landing),
 and [§7, Provenance, lineage, and confidence](../domains/data/ARCHITECTURE_DESIGN.md#7-provenance-lineage-and-confidence-architecture-level);
 [Data Technical Design §3.3, `evidence` accepted-only](../domains/data/TECHNICAL_DESIGN.md#33-evidence--silver-accepted-only-sr-913-sr-444),
-[§3.5, Ingestion audit (D1)](../domains/data/TECHNICAL_DESIGN.md#35-ingestion-audit-po-decided-d1),
+[§3.5, Lightweight outcome metadata (D1/C5)](../domains/data/TECHNICAL_DESIGN.md#35-lightweight-ingestion-metadata-po-decided-d1-revised-2026-12-29-c5),
 and [§6, Quality Gates](../domains/data/TECHNICAL_DESIGN.md#6-quality-gates-m-002-instantiation);
 [Data Policy §4, Source Policy](../domains/data/POLICY_AND_CONSTRAINTS.md#4-source-policy)
-and [§5, Data Lineage and Audit Trail](../domains/data/POLICY_AND_CONSTRAINTS.md#5-data-lineage-and-audit-trail);
+and [§5, Data Lineage and Audit Trail](../domains/data/POLICY_AND_CONSTRAINTS.md#5-data-lineage-and-lightweight-ingestion-metadata);
 [ADR-SYS-004, Decision](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md#decision)
-(provider rule and confidence rule).
+(provider rule, confidence rule, and the D1/C5 bronze-GridFS/silver-extraction amendment).
 
 ## 8. Investment lifecycle runtime
 
@@ -1160,8 +1210,10 @@ caching, and external integration, stated once instead of per flow. `[Current]`
 layering and Redis cache; `[M-002]` EODHD adapter and governed-path rules;
 `[Target: M-000-A]` Auth0 integration.
 
-**Participants:** Domain services; repositories in `src/data/repositories/`; MongoDB;
-Redis (quote/tool caches, short-lived locks); provider adapters in
+**Participants:** Domain services; repositories in `src/data/repositories/`
+(including `BronzeGridFsRepository`, the only GridFS access path, §7); MongoDB
+(bronze GridFS, silver collections); Redis (quote/tool caches, short-lived locks);
+provider adapters in
 `src/data/providers/`; external providers (EODHD `[M-002]`, Yahoo `[Current, retiring
 for governed paths]`, LLM providers `[Current]`, Auth0 `[Target: M-000-A]`).
 
@@ -1202,9 +1254,12 @@ sequenceDiagram
 
 **Steps:**
 
-1. All persistence goes through `src/data/repositories/`; services own transaction and
-   consistency boundaries; factories wire dependencies. Component detail is owned by
-   the Backend Architecture and Backend Technical Design (see Cross-references).
+1. All persistence goes through `src/data/repositories/` — GridFS included, through
+   `BronzeGridFsRepository`; no service touches the GridFS driver directly. Services
+   own transaction and consistency boundaries (for §7 that includes the
+   bronze-landing-plus-extraction outcome and its compensating delete); factories
+   wire dependencies. Component detail is owned by the Backend Architecture and
+   Backend Technical Design (see Cross-references).
 2. Redis holds quote and tool caches with explicit TTLs and short ingest locks. The
    cache is never the system of record. Stale serving is flow-specific: the symbol
    directory is served stale-labelled (§6.2–§6.3), governed EOD fails closed (§6.4),
@@ -1228,7 +1283,10 @@ sequenceDiagram
   which applies its stale-serving rule (§6.2, §6.4, §10); there is no silent
   fallback between providers on governed paths.
 - Silver writes are upserts on natural keys, so re-sync and re-submission are
-  idempotent; owner-scoped reads always filter by `owner_id` (§5.2).
+  idempotent; owner-scoped reads always filter by `owner_id` (§5.2). Bronze GridFS
+  holds only accepted upload files, owner-scoped by file metadata, and is read back
+  only by `EvidenceExtractionService` for extraction and provenance linkage — it is
+  never a read surface for evidence (§7) `[PO-DECIDED: D1/C5]`.
 
 **Journey reference:** No journey — platform runtime. Caching and adapter isolation
 are invisible in every W frame; only their stale-labelled (directory) and unavailable (EOD) cues
@@ -1292,8 +1350,8 @@ sequenceDiagram
    freshness and `last_sync_at`, provider quota state, and model availability.
    Degraded is a first-class status, distinct from both healthy and down.
 3. Structured logging only (never `print`), a correlation id per request, and
-   outcome/reason codes logged for ingestion — metadata only, per D1. Secrets are
-   never logged.
+   outcome/reason codes logged for ingestion — lightweight metadata only, per
+   D1/C5, with no heavy audit trail in the short term. Secrets are never logged.
 
 **Outcomes / errors:**
 
@@ -1319,8 +1377,8 @@ and [§10.6, Errors, health, and testing](../domains/backend/TECHNICAL_DESIGN.md
 [Backend Architecture §8, error taxonomy paragraph](../domains/backend/ARCHITECTURE.md#8-api-contract-governance)
 and [§9, Logging/observability and Rate limiting rows](../domains/backend/ARCHITECTURE.md#9-cross-cutting-realization);
 [OpenAPI contract](../openapi.yaml) (schema shape and error codes prevail over prose);
-[Data Policy §5, Ingestion audit item (metadata-only logging, D1)](../domains/data/POLICY_AND_CONSTRAINTS.md#5-data-lineage-and-audit-trail);
-this document §12.1 decision D1 and §12.2 (OI-2/OI-5 deferral).
+[Data Policy §5, lightweight outcome-metadata item (metadata-only logging, D1/C5)](../domains/data/POLICY_AND_CONSTRAINTS.md#5-data-lineage-and-lightweight-ingestion-metadata);
+this document §12.1 decision D1/C5 and §12.2 (OI-2/OI-5 deferral).
 
 ## 11. Traceability
 
@@ -1345,11 +1403,11 @@ companion documents means the owning pitch's spec.
 
 ## 12. Decisions and open items
 
-### 12.1 Product Owner decisions D1–D9 (decided 2026-12-28)
+### 12.1 Product Owner decisions D1–D9 (decided 2026-12-28; D1 clarified by C5, Emily, 2026-12-29)
 
 | # | Decision | Applied in |
 |---|---|---|
-| D1 | Raw landing: discard non-accepted payloads; retain metadata-only audit | §7, §10 |
+| D1/C5 | Raw landing (D1, clarified by C5 on 2026-12-29): machine-readable validation before acceptance and extraction; an accepted upload file lands in bronze GridFS and silver evidence is extracted from bronze, alongside EODHD provider silver; a non-accepted submission is discarded with outcome and reason codes returned and only short-term lightweight outcome metadata retained (no heavy audit trail in the short term); only accepted evidence persists or is exposed as evidence | §1, §5.2, §5.4, §6.2, §6.4, §7, §9, §10 |
 | D2 | `investment_stages` realizes the investment lifecycle — current stage, append-only history, track, and Core references per owner and symbol; M-002 creates the Insights stage only | §6.3, §8 |
 | D3 | Approval transport: stateless HMAC token | §7 |
 | D4 | CSRF: double-submit, starting in M-002 | §5.3 |
@@ -1368,7 +1426,7 @@ the M-002 runtime contract above, and none may be silently assumed by an impleme
 |---|---|
 | Exact HOSE/HNX/UPCoM coverage and index codes recorded as fixtures/evidence (EODHD gate itself is closed, D7) | Spec 1 |
 | Exact allowlist hostnames for the D9 seed list | Spec 1 |
-| Pre-approval edge-check enumeration (§7) and audit-metadata retention period (D1), including the SR-4.4.4 audit statement | Spec 1 |
+| Pre-approval edge-check enumeration (§7) and the short retention period for lightweight outcome metadata (D1/C5), including the SR-4.4.4 statement; exact bronze GridFS file-metadata fields are owned by the data domain | Spec 1 |
 | Stream-abort and cancellation semantics; SSE heartbeat/resume; Socket.IO server-side retirement (§3) | Backend spec / ops review |
 | ADR-AGENT-002–005 ratification (§4) | Agent domain |
 | Role mapping OI-1 and visitor-claim migration design incl. merge-conflict and audit-owner rules (§5.4) | M-000-A |
@@ -1383,6 +1441,7 @@ the M-002 runtime contract above, and none may be silently assumed by an impleme
 | Version | Date | Author | Notes |
 |---|---|---|---|
 | 0.0 | 2026-04-03 | GitHub Copilot | Skeleton created |
+| 1.2 | 2026-12-29 | Muse, for Product Owner review | D1/C5 reconciliation (Emily, 2026-12-29): §7 sequence, steps, and outcomes now run machine-readable validation before acceptance and extraction, land an accepted upload file in bronze GridFS via `BronzeGridFsRepository`, extract silver evidence from bronze via `EvidenceExtractionService`, discard non-accepted payloads with outcome and reason codes and only short-term lightweight outcome metadata retained (no heavy audit trail in the short term), and expose only accepted silver evidence; §1, §5.2, §5.4 (claim migration re-keys bronze file metadata), §6.2/§6.4 (EODHD provider silver), §9, §10, and §12 aligned. |
 | 1.1 | 2026-12-29 | Muse, for Product Owner review | Refinement step 2: uniform flow template for §2–§10 (Purpose/Status, Participants, Mermaid sequence diagram, Steps, Outcomes/errors, Journey reference, exact-section Cross-references); added sequence diagrams for §3, §5.2, §5.3, §5.4, §6.2, §6.3, §6.4, §9, §10 and normalized the existing §2, §4, §7 sequence and §8 state diagrams; per-flow J-TFI/W-frame mapping or explicit no-journey statement; section numbering frozen, no flow semantics changed. Consistency pass same date:
 stored stage/track authoritative (§8), EODHD gate closed with coverage recording not
 reopening it (§6.2), directory stale-labelled vs EOD fail-closed (§6.2–§6.4), scoped
