@@ -10,7 +10,7 @@
 | Standards Stance | Aligned design practice — ISO/IEC/IEEE 42010 viewpoints, arc42 structure, C4 model |
 | Technology Stack | MongoDB 5.0+, Redis 6.2+ |
 | Date | 2026-12-29 |
-| Status | v1.1 — generic project scope/purpose added as target-labelled direction (§2.1); M-002 coverage remains the authoritative, normative slice (§2.2, §5; PO decision D8, 2026-12-28). ELT research extracted and reconciled (§4, §9.1). Nothing labelled `[Target]`/`[Future]` is normative for current delivery. |
+| Status | v1.2 — D1/C5 reconciliation (Emily, 2026-12-29): an **accepted** user file lands in bronze GridFS (`fs.files`/`fs.chunks` + `raw_file_metadata`) and silver `evidence` is extracted/conformed from it (§4.2, §5, §6); non-accepted payloads are discarded with outcome + reason only in lightweight ingestion metadata (no heavy data audit short-term). Generic scope (§2.1) stays target-labelled; M-002 coverage remains authoritative (§2.2, §5; D8, 2026-12-28). Nothing labelled `[Target]`/`[Future]` is normative for current delivery. |
 | Audience | Engineering, architecture, Product Owner, technical documentation maintainers |
 | Baseline | `features/m002-data-hub-ingestion @ c916b2b` |
 | Reference format | Absolute repo-root paths with section/item, e.g. `/docs/domains/data/TECHNICAL_DESIGN.md` §3.3. Internal references use this document's absolute path the same way. |
@@ -29,7 +29,7 @@
 
 `[Current]` implemented today · `[M-002]` normative initial pipeline · `[Target: M-nnn]`
 planned at that milestone · `[Future]` directional, unscheduled · `[PO-DECIDED: Dn]`
-Product Owner decision D1–D9 of 2026-12-28. A generic-scope statement without an
+Product Owner decisions D1–D9 of 2026-12-28, with D1 revised 2026-12-29 (C5, §6). A generic-scope statement without an
 `[M-002]` label is target direction only and creates no delivery obligation; where a
 generic statement and the M-002 slice differ, the M-002 slice governs current delivery
 and the difference is named as a reconciliation (§6, §9.1).
@@ -44,8 +44,9 @@ non-authoritative** despite its "Approved Proposal" self-label; its ADR-DATA-001
 live path, with the gold-naming exclusion, the Phase-1 source-approval rule, and the
 positive-confidence rule (§3 of this document). Extracted research content (§4, §9.1)
 is adopted only as reconciled there; where this document and ADR-SYS-004 disagree, the
-ADR wins and this document is corrected. PO decisions D1–D9 (2026-12-28) bind the M-002
-instantiation over both the research proposal and the generic target.
+ADR wins and this document is corrected. PO decisions D1–D9 (2026-12-28), with D1
+revised 2026-12-29 (C5, §6), bind the M-002 instantiation over both the research
+proposal and the generic target.
 
 ## 2. Purpose and scope
 
@@ -69,9 +70,9 @@ decides what actually ships, and no row authorizes building ahead of its milesto
 
 | Milestone | Data-platform concern `[Target]` unless noted |
 |-----------|------------------------------------------------|
-| M-002 | `[M-002]` Authoritative slice, §2.2/§5: symbol directory, on-demand EOD, one-shot sourced evidence with provenance, lifecycle aggregate creation |
+| M-002 | `[M-002]` Authoritative slice, §2.2/§5: symbol directory + on-demand EOD (provider silver), one-shot sourced evidence with provenance (accepted files in bronze GridFS, silver extracted/conformed from bronze), lifecycle aggregate creation |
 | M-000-A | Owner re-key visitor→authenticated subject; authenticated isolation of owner-scoped records (SNR-3.2.1) |
-| M-003 | Accepted evidence matured into curated Insights with AI attribution (SR-9.1.1, SR-9.1.2); possible accepted-raw bronze (option C, §6) |
+| M-003 | Accepted evidence matured into curated Insights with AI attribution (SR-9.1.1, SR-9.1.2); re-extraction from retained accepted-file bronze (§6) as curation needs it |
 | M-005–M-007 | Thesis/Decision/Position records referenced by `investment_stages.refs`; Decision-gate atomicity decided before M-006 |
 | M-010–M-012 | Monitoring drift inputs, event briefings, Journal records as data consumers/producers |
 | M-013/M-023 | AI memory records — explicitly **not** gold marts (§3 rule 2) |
@@ -118,7 +119,10 @@ allowlists, or fundamentals (M-002-C cut, deferred to M-014).
    ingress, never financial accuracy. (ADR-SYS-004 confidence rule;
    `/docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md` §5 SR-4.4.2)
 5. **Only accepted persists/exposes** as evidence with provenance (SR-4.4.4); non-accepted
-   shows outcome and reason only (SR-4.4.3). See §6 for the bronze reconciliation.
+   payloads are discarded and show outcome and reason only (SR-4.4.3), recorded in
+   lightweight ingestion metadata — not a heavy data audit. An accepted file's raw
+   bytes persist in bronze (§6), but bronze is never displayed as evidence; only the
+   silver record extracted/conformed from it is exposed.
 6. **Provenance mandatory:** source, posture (`predefined` | `user_approved`),
    `received_at`; `observed_at` when available, never invented (SR-4.4.2, SR-9.1.3).
 7. **No silent fallback, no fabrication:** no yfinance fallback on governed paths, no
@@ -131,17 +135,22 @@ allowlists, or fundamentals (M-002-C cut, deferred to M-014).
 ## 4. Medallion target design
 
 Extracted from `/docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md`
-§4–§10 and reconciled to ADR-SYS-004 and D1–D9; the extraction trace and every
+§4–§10 and reconciled to ADR-SYS-004 and D1–D9 (D1 revised 2026-12-29, C5); the extraction trace and every
 reconciliation are recorded in §9.1. Research wording that conflicts with §3 or §5/§6
 was not adopted.
 
 ### 4.1 Principles (research §4, reconciled)
 
-- **ELT over ETL `[Target]`:** land raw first, transform in-store, so transform logic
-  can re-run over retained raw input instead of re-obtaining it (research §4.1).
-  **Reconciled:** in M-002 this holds only for provider directory/EOD records retained
-  silver-adjacent; user submissions follow D1 discard + metadata audit, so there is no
-  user-file bronze to re-run over (§6). ELT replay is a target property, not an M-002 one.
+- **ELT over ETL:** land raw, transform in-store, so transform logic can re-run over
+  retained raw input instead of re-obtaining it (research §4.1). **Reconciled
+  `[PO-DECIDED: D1 revised 2026-12-29 (C5)]`:** in M-002 an accepted user file lands
+  raw in bronze GridFS *after* acceptance and silver `evidence` is extracted/conformed
+  from it by a versioned transform, so later processing/re-extraction works from
+  bronze (§5, §6). Acceptance itself is gated before landing by machine-readable
+  validation (MIME/magic, parse, schema/header, symbol match — §5.1), so bronze never
+  holds a non-accepted, unparseable, or symbol-mismatched payload. Provider
+  directory/EOD records are conformed directly to silver, retained silver-adjacent
+  with sync/quota facts; no raw provider-payload bronze is kept.
 - **One store, logical layers:** bronze/silver/gold on a single MongoDB instance,
   separated by collection namespace, mutation ownership, and per-tier indexes/TTL
   (research §4.2; ADR-SYS-004). Standard collections, not native time-series
@@ -164,18 +173,22 @@ was not adopted.
 
 | Layer | Definition | Target contents | Mutation owner |
 |-------|------------|-----------------|----------------|
-| Bronze — raw landing | Append-only, exact fidelity, replayable | GridFS `fs.files`/`fs.chunks` + `raw_file_metadata` (checksum, uploader, status, schema_version) `[Future for user files, §6]`; provider directory/EOD facts retained silver-adjacent in M-002 — no separate raw-payload bronze collection, and failed provider responses leave only sync-run metadata (§6) | Ingestion adapters only |
-| Silver — conformed | Parsed, typed, schema-validated, deduped, normalized | `symbols`, `eod_bars`, `evidence`, `investment_stages` `[M-002]`; `fundamental_analysis`, `technical_indicators` `[Target: M-014+]` | ELT services via repositories (upserts) |
+| Bronze — raw landing | Append-only, exact fidelity, replayable; **accepted files only** in M-002 | GridFS `fs.files`/`fs.chunks` + `raw_file_metadata` (file_id, checksum, owner/uploader, symbol, declared source/posture, received_at, schema_version) `[M-002 for accepted user files, §6]`; provider directory/EOD facts retained silver-adjacent — no separate raw provider-payload bronze collection, and failed provider responses leave only sync-run metadata (§6). Bronze is a processing/lineage record, never evidence display | Ingestion adapters only |
+| Silver — conformed | Parsed, typed, schema-validated, deduped, normalized; file evidence extracted/conformed from bronze | `symbols` + `eod_bars` (EODHD provider silver), `evidence` (extracted from accepted-file bronze; manual structured and link-reference records conformed directly, §5.1), `investment_stages` `[M-002]`; `fundamental_analysis`, `technical_indicators` `[Target: M-014+]` | ELT services via repositories (upserts) |
 | Gold — curated | Aggregated/scored analytical products | `market_snapshots`, derived KPI/scoring `[Target]`; **not** analyses/ideas/vectors as marts (rule 2, §3). W2g KPI cards in M-002 are presentation derivations over accepted evidence, not gold records; persisted/curated KPI is M-003-owned | Backend services; AI enriches, never owns Core meaning |
 | Live cache path | Interactive reads bypass ELT | Redis quote/tool caches, labelled stale | Market/agent services |
 
-Ingestion pathways (research §5.2, reconciled to §5.1 for M-002): batch-file and
-document/report pathways land in bronze `[Target]`; the interactive API pathway serves
-from Redis/silver. In M-002 the batch-file pathway is one-shot and in-memory (no bronze
-landing, D1) and the document pathway does not exist. Trust boundaries (research §5.3):
-user files are untrusted input (MIME + magic sniff, SHA-256, header/schema check, size
-cap — 5 MB `[PO-DECIDED: D5]`, not the research's <50 MB GridFS figure); provider APIs
-are admitted-source input (JSON structure, numeric range assertions); corporate
+Ingestion pathways (research §5.2, reconciled to §5.1 for M-002): the batch-file
+pathway lands in bronze **only after acceptance** `[M-002]`; the document/report
+pathway lands in bronze `[Target]`; the interactive API pathway serves from
+Redis/silver. In M-002 the batch-file pathway is one-shot: machine-readable
+validation first (below), then — if accepted — GridFS bronze landing and versioned
+extraction to silver in the same submission; if non-accepted, the payload is
+discarded and only outcome + reason remain in lightweight ingestion metadata (§6).
+The document pathway does not exist. Trust boundaries (research §5.3): user files
+are untrusted input (MIME + magic sniff, SHA-256, successful parse, header/schema
+check, symbol match, size cap — 5 MB `[PO-DECIDED: D5]`, not the research's <50 MB
+GridFS figure); provider APIs are admitted-source input (JSON structure, numeric range assertions); corporate
 disclosures are semi-trusted `[Future]`. Source admission (§3 rule 3) is checked
 **before** content validation on every pathway — a gate the research does not have and
 ADR-SYS-004/SR-4.4.1 require.
@@ -195,9 +208,10 @@ graph LR
         GOLD[(Gold<br/>curated)]
     end
     REDIS[(Redis<br/>live cache path)]
-    EODHD -->|operator sync, on-demand EOD| SILVER
-    USER -->|one-shot, approval-gated| SILVER
-    BRONZE -.->|replay, when bronze exists| SILVER
+    EODHD -->|operator sync, on-demand EOD<br/>conformed provider silver| SILVER
+    USER -->|file: validated, accepted<br/>then raw landing| BRONZE
+    USER -->|manual structured / link reference<br/>conformed directly, no fetch| SILVER
+    BRONZE -->|versioned extraction transform<br/>silver FK to bronze| SILVER
     SILVER --> GOLD
     SILVER --> REDIS
 ```
@@ -206,23 +220,27 @@ Storage and platform decisions:
 
 - Single MongoDB + Redis; standard collections, not native time-series.
 - GridFS accepted over MinIO/S3 until batch volume exceeds 50 GB/month, which triggers
-  object-store migration `[Future]` (research §8.4, ADR-DATA-003 Proposed) — deferred
-  with bronze user-file landing itself (§6); trade-off recorded in
+  object-store migration `[Future]` (research §8.4, ADR-DATA-003 Proposed). In M-002
+  GridFS holds accepted user files only (§6); trade-off and schema recorded in
   `/docs/domains/data/TECHNICAL_DESIGN.md` §3.8.
 - No named orchestrator (no Airflow/Dagster): Flask services, operator-triggered sync,
   and (later) scheduled jobs. The agent never writes data directly.
-- Quality gates per tier: bronze MIME + SHA-256; silver `$jsonSchema` validation,
-  `High ≥ Low ≥ 0`, `Volume ≥ 0`, ISO dates; gold score ranges/freshness (research
-  §10.3). M-002 instantiation: `/docs/domains/data/TECHNICAL_DESIGN.md` §6.
-- Idempotency: SHA-256 file identity, silver upserts on natural keys, replay-from-bronze
-  where bronze exists (research §10.1); M-002 realization
+- Quality gates per tier: pre-acceptance machine-readable validation (MIME/magic,
+  SHA-256, parse, schema/header, symbol match) before any bronze landing; silver
+  `$jsonSchema` validation, `High ≥ Low ≥ 0`, `Volume ≥ 0`, ISO dates; gold score
+  ranges/freshness (research §10.3). M-002 instantiation:
+  `/docs/domains/data/TECHNICAL_DESIGN.md` §6.
+- Idempotency: SHA-256 file identity, silver upserts on natural keys, re-extraction
+  from accepted-file bronze (research §10.1); M-002 realization
   `/docs/domains/data/TECHNICAL_DESIGN.md` §5.1. Dead-letter queues, partial success,
-  and replay of failed user submissions (research §10.2) are **rejected for M-002**:
-  outcomes are terminal and one-shot (§6).
+  `FAILED` bronze records, and replay of non-accepted user submissions (research
+  §10.2) are **rejected for M-002**: outcomes are terminal and one-shot, and a
+  non-accepted payload is discarded, never landed (§6).
 
 The ELT proposal's weak point — **no lineage entity, posture, confidence, or observation
 time** — is supplied by §7 and `/docs/domains/data/TECHNICAL_DESIGN.md` from the SRS
-and ADR-SYS-004, not from the proposal.
+and ADR-SYS-004, not from the proposal: silver file evidence carries a foreign key
+to its bronze `raw_file_metadata` record and the extraction transform version (§7).
 
 ### 4.3 Service and agent integration (research §9, reconciled)
 
@@ -264,12 +282,12 @@ flowchart LR
         C_SYM[(symbols<br/>silver, M-002)]
         C_EOD[(eod_bars<br/>silver, M-002)]
         C_EV[(evidence<br/>silver accepted-only, M-002)]
-        C_AUD[(ingestion audit<br/>metadata only, M-002)]
+        C_AUD[(lightweight ingestion metadata<br/>outcome + reason only, M-002)]
         C_STG[(investment_stages<br/>silver aggregate, M-002)]
         C_OPS[(provider_quota · directory_sync<br/>silver-adjacent, M-002)]
         C_FUND[(fundamental_analysis ·<br/>technical_indicators, Target M-014+)]
         C_GOLD[(market_snapshots · derived KPI<br/>gold, Target)]
-        C_BRONZE[(GridFS + raw_file_metadata<br/>bronze, Future)]
+        C_BRONZE[(GridFS fs.files/fs.chunks +<br/>raw_file_metadata, bronze<br/>accepted files, M-002)]
     end
     SYM --> C_SYM
     MKT --> C_EOD
@@ -277,14 +295,14 @@ flowchart LR
     PROV -.->|embedded fields on every<br/>silver record, §7| C_EV
     PROV -.-> C_EOD
     PROV -.-> C_SYM
-    EV -.->|non-accepted: payload discarded,<br/>metadata only, D1| C_AUD
+    EV -.->|non-accepted: payload discarded,<br/>outcome + reason only, D1 revised| C_AUD
     STAGE --> C_STG
     C_STG -.->|refs.* reference only,<br/>never replace| CORE
     C_EV -.->|investment_stage_id| C_STG
     INS -.->|M-003 curation consumes<br/>evidence _id, no schema break| C_EV
     FUND --> C_FUND
     SNAP --> C_GOLD
-    C_BRONZE -.->|replay when bronze exists| C_EV
+    C_BRONZE -->|versioned extraction;<br/>evidence.bronze_raw_file_id FK| C_EV
     C_OPS -.->|quota / sync facts| C_SYM
 ```
 
@@ -305,9 +323,9 @@ journey frames `/docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md` §3.4.1 W2c, §3.
 |--------|---------|---------------|-----------|
 | EODHD directory `exchange-symbol-list/VN` (+`INDX`) | Operator sync, 1–2 calls, quota-ledgered | Silver `symbols` (+ sync/quota records) | SR-4.2.1, pitch M-002-A1 |
 | EODHD EOD, ≤1 year | On-demand, cache-first, quota-checked | Silver `eod_bars` + provenance | SR-4.1.1, pitch M-002-A2 |
-| Manual structured entry | One-shot submission, source-policy gate (declared-source posture per `/docs/domains/data/POLICY_AND_CONSTRAINTS.md` §4) | Silver `evidence` if accepted | SR-4.4.4, pitch M-002-B2 |
-| File `.json`/`.csv`/`.xlsx` (incl. Vietstock exports) | One-shot, in-memory parse | Silver `evidence` if accepted | Pitch M-002-B2 |
-| Link `https://` + metadata | One-shot, never fetched | Silver `evidence` reference if accepted | SR-4.4.2, ADR-SYS-004 |
+| Manual structured entry | One-shot submission, source-policy gate (declared-source posture per `/docs/domains/data/POLICY_AND_CONSTRAINTS.md` §4) | Silver `evidence` directly if accepted — structured data needs no raw file, so no GridFS/`raw_file_metadata` bronze record is required (bronze FK null) | SR-4.4.4, pitch M-002-B2 |
+| File `.json`/`.csv`/`.xlsx` (incl. Vietstock exports) | One-shot; machine-readable validation before acceptance (below) | If accepted: bronze GridFS `fs.files`/`fs.chunks` + `raw_file_metadata`, then silver `evidence` extracted/conformed from bronze. If non-accepted: payload discarded, outcome + reason only | Pitch M-002-B2; D1 revised (C5) |
+| Link `https://` + metadata | One-shot, never fetched/scraped | Silver `evidence` reference directly if accepted; no bronze record (nothing was fetched to land) | SR-4.4.2, ADR-SYS-004 |
 
 Step-by-step sequences for these pathways are owned by
 `/docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` §6–§7;
@@ -320,7 +338,24 @@ Transforms: directory normalization (canonical ticker, provider code, `asset_typ
 null, `previousClose` labelled `[PO-DECIDED: D6 show labelled, bands unavailable]`);
 evidence validation/classification (accepted / needs_attention / rejected; outcome
 semantics in `/docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` §7). Outcomes are
-terminal and one-shot. Approval transport `[PO-DECIDED: D3]` stateless HMAC and CSRF
+terminal and one-shot.
+
+File acceptance is an ELT machine-readability gate, applied **before** acceptance and
+therefore before bronze landing, so retained bronze is always processable later:
+source-policy admission first (§3 rule 3), then size cap (D5), MIME + magic-byte
+sniff against the declared format, a successful parse of the `.json`/`.csv`/`.xlsx`
+payload, schema/header validation (required fields/columns, types, numeric sanity),
+and symbol match (the payload's symbol, where present, must match the resolved
+symbol the evidence attaches to). A file failing any check is non-accepted: payload
+discarded, outcome + reason only. An accepted file lands exact-fidelity in bronze
+GridFS with `raw_file_metadata`, and silver `evidence` is extracted/conformed from
+that bronze record by a **versioned extraction transform** whose version is recorded
+on the silver record (§7), enabling later re-extraction/processing from bronze
+without re-upload. Manual entries are already structured, so they conform directly
+to silver; links are references only and are never fetched, so neither creates a
+bronze record. Silver therefore has two M-002 sources: evidence extracted/conformed
+from accepted-file bronze (plus manual/link records conformed directly) and EODHD
+provider silver (`symbols`/`eod_bars`). Approval transport `[PO-DECIDED: D3]` stateless HMAC and CSRF
 `[PO-DECIDED: D4]` double-submit are runtime/backend mechanics
 (`/docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` §5.3, §7), not data schema.
 
@@ -354,9 +389,13 @@ Authoritative M-002 data coverage, each item realized in
   nullable never invented (§3.1); operator sync + `directory_sync` run record (§3.2).
 - EOD: `eod_bars` cache-first silver, unique `(ticker, date)`, 400-day prune, bands
   null, labelled `previousClose` D6, index EOD D7 (§3.2); `provider_quota` ledger (§3.2).
-- Evidence: accepted-only `evidence` with stable `_id`, owner partition, provenance,
-  positive-only confidence, 5 MB cap and drafted required fields D5, idempotency key
-  (§3.3); non-accepted discarded with metadata-only audit D1 (§3.5).
+- Evidence: accepted-only silver `evidence` with stable `_id`, owner partition,
+  provenance, positive-only confidence, 5 MB cap and drafted required fields D5,
+  idempotency key (§3.3); accepted files land bronze GridFS + `raw_file_metadata`
+  (§3.8) and silver is extracted/conformed from bronze with a silver→bronze foreign
+  key and extraction transform version (§3.3); manual/link conform directly to
+  silver with no bronze record; non-accepted payloads discarded, outcome + reason
+  only in lightweight ingestion metadata (§3.5) — no heavy data audit short-term.
 - Lifecycle: `investment_stages` created at `insights`, current-focus pointer,
   append-only history, optimistic concurrency (§4).
 - Gates: edge/policy/schema/provenance quality gates, allowlist seed D9, approval
@@ -367,47 +406,88 @@ Authoritative M-002 data coverage, each item realized in
 
 ## 6. Bronze reconciliation: only-accepted vs raw landing
 
-`[PO-DECIDED: D1 discard + metadata audit]`
+`[PO-DECIDED: D1 revised 2026-12-29 (C5) — accepted-file bronze, lightweight metadata]`
 
 The ELT proposal's bronze appends everything (research §4.1, §6.2, §10.2: raw file to
 GridFS first, failures marked `FAILED`, bad rows to a dead-letter queue, partial
 success, replay). M-002 requirements forbid persisting non-accepted user submissions
-as evidence and mandate one-shot terminal outcomes (SR-4.4.4). Implementing bronze
-literally in M-002 would retain unapproved-source, corrupt, or oversized payloads,
-contradict SR-4.4.4, and create PII/licence retention and deletion obligations.
-GridFS raw-everything is therefore **rejected for M-002 user submissions** and deferred
-as a target mechanism, not silently dropped:
+as evidence and mandate one-shot terminal outcomes (SR-4.4.4). Landing everything
+would retain unapproved-source, corrupt, or oversized payloads, contradict
+SR-4.4.4, and create PII/licence retention and deletion obligations. The
+reconciliation (Emily, 2026-12-29) keeps the ELT bronze mechanism of
+`/docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md` §6.2/§8 — GridFS
+`fs.files`/`fs.chunks` plus `raw_file_metadata` — but moves landing to **after
+acceptance**, and drops any heavy/burden data audit in the short term:
 
-- **A. Discard + metadata audit `[PO-DECIDED: D1]`:** non-accepted user payloads are
-  never persisted. Provider data is the only M-002 bronze-adjacent retention, and it
-  is silver-adjacent only: conformed `symbols`/`eod_bars` plus `directory_sync` and
-  quota facts — no separate raw provider-payload collection exists in M-002, and a
-  failed provider response leaves only sync-run metadata, never evidence. The
-  metadata audit is operational logging, not evidence, and is never listable or
-  presented as an evidence row. Honors the SRS literally; smallest security
-  surface. Bronze for user files arrives later only with a retention/deletion
-  design.
-- **B. Bronze quarantine (30-day TTL):** rejected by D1 for M-002.
-- **C. Accepted-raw + normalized:** not chosen in M-002 (D1 = A); deferred — M-002 keeps
-  `sha256` + normalized payload so C can be added compatibly for M-003 re-parse.
+- **A. Discard + metadata audit (D1 as decided 2026-12-28):** superseded for accepted
+  files by C below; its non-accepted half stands — a non-accepted payload is never
+  persisted, in bronze or anywhere else.
+- **B. Bronze quarantine (30-day TTL):** rejected — non-accepted payloads are not
+  retained at all, quarantined or otherwise.
+- **C. Accepted-raw bronze + extracted silver `[PO-DECIDED: D1 revised (C5)]`:**
+  adopted for M-002. A user file that passes source-policy admission and the
+  machine-readable validation gate (§5.1: MIME/magic, parse, schema/header, symbol
+  match) is accepted, lands exact-fidelity in bronze GridFS
+  (`fs.files`/`fs.chunks`) with a `raw_file_metadata` record (checksum, owner,
+  symbol, declared source/posture, received_at, schema_version), and silver
+  `evidence` is extracted/conformed from that bronze record by a versioned
+  transform, carrying a silver→bronze foreign key (§7;
+  `/docs/domains/data/TECHNICAL_DESIGN.md` §3.3, §3.8). Manual structured entries
+  conform directly to silver and link submissions are silver references with no
+  fetching, so neither requires a bronze record. EODHD directory/EOD data is
+  provider silver (`symbols`/`eod_bars`) with silver-adjacent sync/quota facts; no
+  raw provider-payload bronze collection exists, and a failed provider response
+  leaves only sync-run metadata, never evidence.
 
-Consequences recorded so the target stays reachable: no GridFS collections, no
-`raw_file_metadata`, no DLQ, and no replay of user submissions exist in M-002
-(`/docs/domains/data/TECHNICAL_DESIGN.md` §3.8, §5.1); research retention figures for
-bronze (90 days) and gold snapshots (365 days) are `[Target]`, adopted only with those
-layers (`/docs/domains/data/POLICY_AND_CONSTRAINTS.md` §3). Decided 2026-12-28. The
-medallion target (§4) is unchanged; only its M-002 instantiation is scoped.
-Audit-metadata retention period is still to be set in Spec 1
-(`/docs/domains/data/POLICY_AND_CONSTRAINTS.md` §5).
+Guardrails that keep C compatible with only-accepted (SR-4.4.4):
+
+- **Only accepted evidence persists/exposes.** Bronze holds accepted raw files as a
+  processing/lineage record; it is **not evidence display** — no list, row, preview,
+  or download surface presents bronze as evidence in M-002. What the user sees is
+  the silver record extracted/conformed from it, with provenance.
+- **Non-accepted = discarded, outcome + reason only.** The payload is never landed
+  in GridFS, never marked `FAILED` in bronze, never dead-lettered, and never
+  partially accepted. The only trace is lightweight ingestion metadata
+  (owner, mode, declared source, outcome, reason codes, payload checksum,
+  timestamp; `/docs/domains/data/TECHNICAL_DESIGN.md` §3.5).
+- **No heavy data audit short-term.** Lightweight ingestion metadata is operational
+  outcome metadata, not an audit trail: no payload retention, no `error_log`
+  burden, no status queue (`PENDING`/`PROCESSING` polling), no DLQ. It is never
+  listable or presented as an evidence row. A heavier audit design, if ever needed,
+  is a later explicit decision, not an M-002 obligation.
+- **Retention follows the evidence.** Accepted bronze is retained for the life of
+  its linked silver evidence so re-extraction/lineage stay possible; deleting the
+  evidence cascades to its GridFS file and `raw_file_metadata`. The research's
+  90-day bronze figure (§8.4) is **not** adopted as an auto-prune while linked
+  evidence lives — pruning bronze under live evidence would break lineage; any
+  future bronze expiry needs its own design. Gold-snapshot 365 days stays
+  `[Target]` with gold. Policy: `/docs/domains/data/POLICY_AND_CONSTRAINTS.md` §3, §5.
+  Lightweight-metadata retention period is still to be set in Spec 1 (it must cover
+  the idempotency replay window where replay is served from it).
+
+Consequences: M-002 creates `fs.files`/`fs.chunks` and `raw_file_metadata` for
+accepted files only; no DLQ, no `FAILED` bronze, no replay of non-accepted
+submissions, and no async worker queue — extraction runs within the one-shot
+accepted submission, and the accepted outcome is returned only once bronze and
+silver are both persisted. Re-extraction from retained bronze with a newer
+transform version is enabled by the recorded transform version but its tooling is
+later work (M-003 curation onwards), not an M-002 user flow. The medallion target
+(§4) is unchanged; this section fixes its M-002 instantiation. Decided 2026-12-28,
+revised 2026-12-29 (C5).
 
 ## 7. Provenance, lineage, and confidence (architecture level)
 
 Every silver record carries: `source`, `source_posture`, `received_at`/`retrieved_at`,
 `observed_at`/`trading_date` (nullable, never invented), `confidence` (positive-only in
 Phase 1), `schema_version`, and owner scope where user-owned. Lineage in M-002 is
-provenance fields + `file_meta.sha256` + the metadata audit record; a first-class lineage
-entity (silver→bronze foreign key, transform version) is `[Target]` when bronze user-file
-landing is designed. Display uses vi-VN formatting with explicit unavailable cues
+provenance fields + `file_meta.sha256` + lightweight ingestion metadata, plus — for
+file evidence — a first-class silver→bronze link: `evidence.bronze_raw_file_id`
+references `raw_file_metadata._id` (which references the GridFS `fs.files` record
+via `file_id`), and `evidence.extraction_transform_version` records the versioned
+transform that extracted/conformed the silver record from bronze, so later
+processing can re-extract from bronze and tell which transform produced the current
+silver payload. The foreign key is required iff `mode: file` and null for manual
+(structured directly to silver) and link (reference, no fetch) records. Display uses vi-VN formatting with explicit unavailable cues
 (SR-4.4.3); no Active/Accepted labels in the UI (DDR-004) — outcome language lives in
 banners, provenance in rows. Field-level realization:
 `/docs/domains/data/TECHNICAL_DESIGN.md` §3, §6; policy:
@@ -417,8 +497,8 @@ banners, provenance in rows. Field-level realization:
 
 | Stage | Pipeline growth |
 |-------|-----------------|
-| M-002 (now) | §5: directory + EOD + one-shot evidence; quota ledger; provenance; metadata audit |
-| M-003 | Evidence → curated Insights (SR-9.1.1), AI attribution (SR-9.1.2); stable `_id` consumed, no schema break; possible accepted-raw (option C, §6) |
+| M-002 (now) | §5: directory + EOD provider silver; one-shot evidence — accepted files in bronze GridFS, silver extracted/conformed from bronze; quota ledger; provenance; lightweight ingestion metadata |
+| M-003 | Evidence → curated Insights (SR-9.1.1), AI attribution (SR-9.1.2); stable `_id` consumed, no schema break; re-extraction from accepted-file bronze (§6) as curation needs it |
 | M-000-A | Owner re-key visitor→subject; authenticated isolation (SNR-3.2.1) |
 | M-014 | Fundamentals/company 360° (SR-4.1.2): silver `fundamental_analysis`, gold scoring begins; reuse adapter/quota/provenance |
 | Phase 2–3 | Monitoring drift inputs, industry 360°, macro drivers; scheduled refresh only via a new pitch (M-002 no-cron stands until then) |
@@ -441,7 +521,7 @@ data growth only; it does not re-scope any milestone.
 | SNR-3.2.2 (owner partition) | `/docs/domains/data/TECHNICAL_DESIGN.md` §3.3, §5 |
 | SNR-3.3.1 / SNR-4.1.1 (validation gates) | `/docs/domains/data/TECHNICAL_DESIGN.md` §6 |
 | ADR-SYS-004 | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §3 (governing) |
-| PO D1 (discard + audit) | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §6 |
+| PO D1 revised 2026-12-29 (C5: accepted-file bronze GridFS, non-accepted discarded, lightweight ingestion metadata, no heavy audit) | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.2, §5.1, §6, §7 |
 | PO D2 (`investment_stages` lifecycle) | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §5.2; `/docs/domains/data/TECHNICAL_DESIGN.md` §4 |
 | PO D3/D4 (HMAC approval, CSRF) | Runtime/backend mechanics: `/docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` §5.3, §7 |
 | PO D5 (5 MB cap, drafted fields) | `/docs/domains/data/TECHNICAL_DESIGN.md` §3.3, §6 |
@@ -462,20 +542,20 @@ document itself is unchanged and remains citable only as input.
 
 | Research section | Extracted to | Disposition / reconciliation |
 |------------------|--------------|------------------------------|
-| §4 principles (ELT, one store, reactive, live path) | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.1 | Adopted `[Target]`; replay, cron, and provider examples reconciled to D1, M-002 no-cron, §3 rule 7 |
+| §4 principles (ELT, one store, reactive, live path) | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.1 | Adopted; ELT landing reconciled to D1 revised (C5) — accepted files only, after machine-readable validation (§6); cron and provider examples reconciled to M-002 no-cron, §3 rule 7 |
 | §5 boundary, pathways, trust | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.2 | Adopted; source-admission gate added before validation (SR-4.4.1); 50 MB figure replaced by D5 5 MB |
-| §6 medallion layers | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.2, §4.4 | Adopted; gold analyses/ideas/vectors excluded per ADR-SYS-004 (§3 rule 2) |
+| §6 medallion layers | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.2, §4.4 | Adopted as reconciled; bronze holds accepted files only (§6), gold analyses/ideas/vectors excluded per ADR-SYS-004 (§3 rule 2) |
 | §7 runtime flows | Not extracted | Sequences owned by `/docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md` §6–§9; async worker/202-queue flow rejected for M-002 one-shot outcomes |
-| §8 storage, schema, index, retention | `/docs/domains/data/TECHNICAL_DESIGN.md` §3.6–§3.8, §8 | Adopted as reconciled there; `market_data` realized as `eod_bars`; `raw_file_metadata` deferred (D1) |
+| §8 storage, schema, index, retention | `/docs/domains/data/TECHNICAL_DESIGN.md` §3.6–§3.8, §8 | Adopted as reconciled there; `market_data` realized as `eod_bars`; GridFS + `raw_file_metadata` adopted for accepted files only (D1 revised, C5), 90-day bronze auto-prune not adopted under live evidence (§6) |
 | §9 repository/agent/vector | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4.3 | Adopted; agent write-back to gold/Core rejected (§3 rule 2, §4.3) |
-| §10 idempotency, DLQ, observability | `/docs/domains/data/TECHNICAL_DESIGN.md` §5.1, §6–§6.1 | Idempotency/gates adopted; DLQ/partial-success/replay rejected for M-002 (§6) |
+| §10 idempotency, DLQ, observability | `/docs/domains/data/TECHNICAL_DESIGN.md` §5.1, §6–§6.1 | Idempotency/gates adopted; re-extraction from accepted bronze enabled by transform version; DLQ/partial-success/`FAILED` bronze/replay of non-accepted rejected for M-002 (§6) |
 | §11 option analysis | §4.1–§4.2 (rationale only) | Lakehouse deferred, ad-hoc polling rejected — recorded as rationale, not decision |
-| §13 ADR-DATA-001..003 | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4, §6 | Remain Proposed; ADR-SYS-004 + D1–D9 bind instead; promotion/retirement still open |
+| §13 ADR-DATA-001..003 | `/docs/domains/data/ARCHITECTURE_DESIGN.md` §4, §6 | Remain Proposed; ADR-SYS-004 + D1–D9 (D1 revised, C5) bind instead; promotion/retirement still open |
 
 Open items (not M-002 blockers): record EODHD coverage/index-code/type/delisted evidence
 in Pitch A Spec 1 (gate itself closed, §5.3); exact D9 allowlist hostnames;
 manual/file declared-source posture assignment (Pitch B Spec 1; a typed allowlisted
-name never confers `predefined` posture); audit-metadata retention period (D1);
+name never confers `predefined` posture); lightweight ingestion-metadata retention period (D1 revised);
 licensing-for-persistence ADR (blocks multi-user, not M-002); ADR-DATA-001..003
 promotion/retirement.
 
@@ -488,3 +568,4 @@ promotion/retirement.
 Consistency pass same date: stored stage/track authoritative (§5.2), provider
 bronze silver-adjacent only and audit-not-evidence (§4.2, §6), W2g KPI not gold
 (§4.2), `INDX` unqualified (§5.1). |
+| 1.2 | 2026-12-29 | Muse (researcher/assistant), Emily D1/C5 reconciliation | Accepted user files land bronze GridFS (`fs.files`/`fs.chunks` + `raw_file_metadata`) after machine-readable validation (MIME/magic, parse, schema/header, symbol match); silver `evidence` extracted/conformed from bronze with silver→bronze FK + extraction transform version (§4.2, §5, §6, §7, diagrams §4.2/§4.4). Non-accepted payloads discarded, outcome + reason only in lightweight ingestion metadata; no heavy data audit short-term. Manual structured → silver directly, link reference no fetch, neither requires bronze; EODHD `symbols`/`eod_bars` remain provider silver. Bronze retained for life of linked evidence, never evidence display; 90-day auto-prune not adopted. Supersedes v1.1 option-A-only/D1-deferred-bronze statements. Section numbering preserved. |
