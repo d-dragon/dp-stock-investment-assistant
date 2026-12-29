@@ -6,14 +6,14 @@
 |---|---|
 | Document | System architecture description |
 | Path | `docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md` |
-| Version | 0.8.10 |
-| Date | 2026-12-19 |
-| Status | Local working draft. Not committed. Builds on v0.8.9, on v0.6 committed at `59e26e0`. |
+| Version | 0.8.11 |
+| Date | 2026-12-29 |
+| Status | Local working draft. Not committed. Builds on v0.8.10, on v0.6 committed at `59e26e0`. |
 | Standards stance | **Aligned** to ISO/IEC/IEEE 42010. Not a certification claim. |
 | Shape | Same architecture-description shape as the [agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md): entity, stakeholders, viewpoints, views, correspondences, rationale. |
 | Target horizon | **Phase 1** of [Product §3.4 Phase boundaries](../system/PRODUCT_SPECIFICATION.md#34-phase-boundaries). Later phases appear only as labels marked "future". |
 | arc42 owned here | §1.2 Quality goals, §2 Constraints, §3 Context and scope, §4 Solution strategy, §5 Building blocks at system level, plus a system-level runtime view, cross-cutting list, and risk list. See §1.7. |
-| Product input, frozen | [Product v1.8.5](../system/PRODUCT_SPECIFICATION.md), [IA map v1.0.4](../system/CONCEPTUAL_IA_MAP.md), [Journeys v1.0.12](../system/USER_JOURNEYS_WITH_WIREFRAMES.md), [Master System SRS 0.3.7](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md), under `docs/system/`. |
+| Product input, frozen | [Product v1.8.9](../system/PRODUCT_SPECIFICATION.md), [IA map v1.0.4](../system/CONCEPTUAL_IA_MAP.md), [Journeys v1.0.12](../system/USER_JOURNEYS_WITH_WIREFRAMES.md), [Master System SRS 0.4.0](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md), under `docs/system/`. |
 | Governing references, not copied | [Agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md). [Frontend ADR-001](../domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md) and [ADR-002](../domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md). [Data-pipeline ELT proposal](../research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md). |
 
 ## 1. Architecture description overview
@@ -28,7 +28,7 @@ It follows the [agent architecture description](../domains/agent/ARCHITECTURE_DE
 
 ### 1.2 Quality goals
 
-**Prerequisite, not a ranked goal: identity.** Every matured Phase 1 Core write belongs to one verified user, so the gate and matured Core modules close only after [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) authenticated identity lands under Milestone M-000 Pitch A ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)). Pre-auth Data Hub intake (Milestone M-002) operates initially with simple unauthenticated user-identifier partitioning ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2)) until M-000 closes full authenticated isolation. Today: not met; identity is a caller-set `X-User-ID` header.
+**Prerequisite, not a ranked goal: identity.** Every matured Phase 1 Core write belongs to one verified user, so the gate and matured Core modules close only after [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) authenticated identity lands under Milestone M-000 Pitch A ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)). Pre-auth Data Hub intake (Milestone M-002) operates initially under a scoped exception — simple unauthenticated user-identifier partitioning for Insights, its basic evidence and `investment_stages` only ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2); [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) amendment, 2026-12-29) — with claim migration of those records to the Auth0 account on first sign-in, until M-000 closes full authenticated isolation. Today: not met; identity is a caller-set `X-User-ID` header.
 
 Proposed, owner to confirm. Ranked. Each goal comes from the [Spec §1.5 Product principles](../system/PRODUCT_SPECIFICATION.md#15-product-principles) or [Spec §3.5 Integration and trust boundaries](../system/PRODUCT_SPECIFICATION.md#35-integration--trust-boundaries). Each is written as a scenario: stimulus, response, measure.
 
@@ -365,15 +365,16 @@ Dependencies point down only. Dependency rules 1 to 5 above are this picture app
 
 **Adopted** by [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md), from the [data-pipeline proposal](../research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md). Two paths:
 
-1. **Batch path.** ELT: land raw inputs first, conform them, then curate marts, called bronze, silver, and gold on one data store. ELT is the proposal's fill method, not a requirement of the medallion pattern.
+1. **Batch path.** ELT: land raw inputs first, conform them, then curate marts, called bronze, silver, and gold on one data store — with the D1 exception below for non-accepted user submissions, whose payloads are not landed. ELT is the proposal's fill method, not a requirement of the medallion pattern.
 2. **Live path.** External market queries skip the batch landing. Services and agent tools read them through a cache so a conversation does not wait on a pipeline.
 
 The proposal's gold layer names session analyses, idea records, and vector memory as marts. This architecture does not accept that naming: those records are not a Working Thesis, a Position, or an Insight. Vector memory stays after Phase 1. ADR-SYS-004 adopts the pipeline with this naming excluded.
 
-**Phase 1 ingress rules ([ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md), amended 2026-12-19):**
+**Phase 1 ingress rules ([ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md), amended 2026-12-19 and 2026-12-29):**
 - **Source admission:** automatic ingestion uses a pre-defined Vietnam-first approved provider list; any source outside that list requires explicit user approval per source or submission.
 - **Ingress confidence:** positive confidence at Phase 1 means either (a) a provider payload, structured manual entry, or uploaded file is valid and machine-readable in an accepted format (such as JSON or Excel/spreadsheet formats), or (b) a web-link submission passes URL validation and carries required user-supplied structured metadata (stored as a link reference without remote page scraping). It does not assert financial accuracy.
-- **Owner partitioning:** pre-auth symbol-linked basic accepted evidence ([SR-9.1.3](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3)) partitions records by a simple unauthenticated user identifier ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2)) until authenticated `sub` isolation ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)) closes under M-000.
+- **Owner partitioning:** the pre-auth exception is scoped to Insights, its symbol-linked basic accepted evidence ([SR-9.1.3](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#sr-9-1-3)) and `investment_stages` only, partitioned by a simple unauthenticated user identifier ([SNR-3.2.2](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-2)); those records are claim-migrated to the Auth0 account on first sign-in, after which authenticated `sub` isolation ([SNR-3.2.1](../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-3-2-1)) governs them under M-000.
+- **Non-accepted user submissions (D1, amended 2026-12-29):** the payload is discarded and never persisted as evidence; only a metadata audit record is retained. The audit record is not evidence and must never be shown, curated or cited as evidence. Provider raw responses are retained in bronze as before.
 
 ### 4.4 Process view
 
@@ -438,7 +439,7 @@ Detail stays in the document linked beside each one.
 | Modular monolith, backend | One Backend deployable with the Core modules and the Agent in-process, behind the dependency rules in §4.2. | Proposed. [ADR-SYS-003](./DECISIONS/ADR-SYS-003-BACKEND-MODULAR-MONOLITH.md). |
 | Services in front of repositories | The presentation domain does not touch storage. | Current. [Backend technical design](../domains/backend/TECHNICAL_DESIGN.md). |
 | One ReAct assistant | The enabled agent is the AI Companion. Tools fetch and calculate. The model explains. Output advises and does not trade. | Current. [Agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md). |
-| Medallion layering, with a live bypass | Batch inputs land raw, then are validated, then enriched. Live market queries skip that landing and use a cache. | Adopted, [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md). [Data-pipeline proposal](../research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md). |
+| Medallion layering, with a live bypass | Batch inputs land raw, then are validated, then enriched — except non-accepted user submissions, whose payloads are discarded with metadata audit only (D1). Live market queries skip that landing and use a cache. | Adopted, [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md). [Data-pipeline proposal](../research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md). |
 
 **Future aim, not a Phase 1 pattern.** Several agents, with robust short-term memory, long-term memory, and a wider tool set. Not drawn as a container here. Long-term memory stays where the Spec places it, after Phase 1.
 
@@ -461,8 +462,8 @@ Each line is a rule that crosses blocks, not a design.
 |---|---|---|
 | Advice boundary | The system advises. It does not trade. Accepted AI content is tagged AI-assisted. | [Spec §3.5](../system/PRODUCT_SPECIFICATION.md#35-integration--trust-boundaries) |
 | Model authority | AI Model Providers are never a source of market facts. Facts come only through governed tools. | [Agent architecture description](../domains/agent/ARCHITECTURE_DESIGN.md) |
-| Evidence | Evidence carries source, time, and confidence. Market pictures are provenance of the picture, not thesis evidence. | [Spec §4.7](../system/PRODUCT_SPECIFICATION.md#47-core-invariants) #3; agent architecture description |
-| Identity and isolation | Every Core object and all memory belong to one identified user. The Backend enforces it. | [Spec §3.5](../system/PRODUCT_SPECIFICATION.md#35-integration--trust-boundaries); [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) (accepted in part) |
+| Evidence | Evidence carries source, time, and confidence. Market pictures are provenance of the picture, not thesis evidence. The metadata audit of a non-accepted user submission is not evidence (D1). | [Spec §4.7](../system/PRODUCT_SPECIFICATION.md#47-core-invariants) #3; agent architecture description |
+| Identity and isolation | Every Core object and all memory belong to one identified user. The Backend enforces it. Sole exception: the scoped pre-auth Insights/evidence/`investment_stages` partition, claim-migrated to Auth0 on sign-in (SNR-3.2.2). | [Spec §3.5](../system/PRODUCT_SPECIFICATION.md#35-integration--trust-boundaries); [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) (accepted in part) |
 | Cache | Redis accelerates. It is never the source of truth. | [Data technical design](../domains/data/TECHNICAL_DESIGN.md) |
 | Companion stream | The companion path is server-sent events. | [Backend technical design](../domains/backend/TECHNICAL_DESIGN.md) |
 | Memory | Session memory does not store financial facts. Long-term memory is after Phase 1. | [Agent ADR-001](../domains/agent/DECISIONS/ADR-AGENT-001-LAYERED-LLM-ARCHITECTURE.md) |
@@ -624,10 +625,10 @@ If a gold mart in the proposal and a Phase 1 identity share a word, the Spec win
 
 | ADR | Decision | Status | Blocks |
 |---|---|---|---|
-| [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) | Identity and per-user isolation | Accepted in part: Auth0 is the IdP; tokens held by a Backend-for-Frontend with an HttpOnly cookie. Role mapping open | All Phase 1 Core writes; ADR-SYS-002; ADR-SYS-005 |
+| [ADR-SYS-001](./DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) | Identity and per-user isolation | Accepted in part: Auth0 is the IdP; tokens held by a Backend-for-Frontend with an HttpOnly cookie; scoped pre-auth exception (Insights/evidence/`investment_stages` only) with claim migration to Auth0 (2026-12-29). Role mapping open | All Phase 1 Core writes outside the scoped pre-auth exception; ADR-SYS-002; ADR-SYS-005 |
 | [ADR-SYS-002](./DECISIONS/ADR-SYS-002-DECISION-GATE.md) | Decision gate: atomic Pass, idempotency key, immutable Decision records, and the admission rules for the Agent's write paths (Phase 1); `mongo:5.0` end-of-life. Also carries the note that [Spec §4.6](../system/PRODUCT_SPECIFICATION.md#46-decision-gate-and-object-ontology-normative) #2 does not yet say Fail keeps a Decision record | Proposed | Gate and Position deliverables; runtime v0.2 |
 | [ADR-SYS-003](./DECISIONS/ADR-SYS-003-BACKEND-MODULAR-MONOLITH.md) | Backend modular monolith; when the Agent moves out | Proposed | §4.2 rules; the placeholder `agent` container |
-| [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md) | ELT pipeline adopted, without the gold-layer naming; kept versus new records; licensing | Accepted | Data Hub deliverable |
+| [ADR-SYS-004](./DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md) | ELT pipeline adopted, without the gold-layer naming; kept versus new records; licensing; D1 non-accepted user payloads discarded with metadata audit only, provider bronze raw retained (2026-12-29) | Accepted, amended | Data Hub deliverable |
 | [ADR-SYS-005](./DECISIONS/ADR-SYS-005-EXTERNAL-AI-AGENT-ACCESS.md) | External AI agent access through a Backend-owned tool interface, read-only first, writes only as proposals the user confirms | Proposed, future | None in Phase 1 |
 
 Domain decisions stay in their domains: [Frontend ADR-001](../domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md) (**Accepted**), [ADR-002](../domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md) (**Accepted**, amended for M-000 Pitch B), Frontend ADR-003, 004, 005, 007 and 008 (**Accepted**: [URL-owned state](../domains/frontend/DECISIONS/ADR-FRONTEND-003-URL-OWNED-SHAREABLE-STATE.md), [chart adapter](../domains/frontend/DECISIONS/ADR-FRONTEND-004-CHART-ENGINE-ADAPTER.md), [i18n seam](../domains/frontend/DECISIONS/ADR-FRONTEND-005-I18N-READINESS-SEAM.md), [design-token architecture](../domains/frontend/DECISIONS/ADR-FRONTEND-007-DESIGN-TOKEN-ARCHITECTURE.md), [MSW and Storybook in M-000](../domains/frontend/DECISIONS/ADR-FRONTEND-008-MSW-AND-STORYBOOK-IN-M000.md)), Frontend ADR-006 (**Proposed**, future: [generated-UI registry](../domains/frontend/DECISIONS/ADR-FRONTEND-006-GENERATED-UI-COMPONENT-REGISTRY.md)), and the agent ADRs starting at [ADR-AGENT-001](../domains/agent/DECISIONS/ADR-AGENT-001-LAYERED-LLM-ARCHITECTURE.md).
@@ -661,3 +662,4 @@ Anything else waits.
 | 0.8.8 | 2026-11-13 | Local only. §7 sentence adds Frontend ADR-008 (Accepted). |
 | 0.8.9 | 2026-11-13 | Local only. ADR-SYS-001 token storage accepted (Backend-for-Frontend, HttpOnly cookie): identity-and-access text and decision index updated. |
 | 0.8.10 | 2026-12-19 | Local only. Absorbed technical container/interface topology and legacy-vs-target external data flows from Master System SRS §4.2–§4.3; aligned §1.2, §1.5, §4.1–§4.3 with amended ADR-SYS-004 (Vietnam-first approved provider list + user approval, user manual/file/link+metadata ingress without remote scraping, deferred licensing gate) and M-002 pre-auth simple owner-ID partitioning (SNR-3.2.2); marked direct Agent financial-API tool fetch and Socket.IO as current-state legacy; updated product/SRS input versions. |
+| 0.8.11 | 2026-12-29 | Local only. C4/C5 alignment (Product Owner decisions, 2026-12-29): §1.2, §4.3, §4.7 and §7 record the scoped pre-auth exception (Insights/evidence/`investment_stages` only) with claim migration to Auth0 (ADR-SYS-001 amendment; SRS SNR-3.2.2); §4.3, §4.5, §4.7 and §7 record D1 — non-accepted user-submission payloads discarded, metadata audit retained and never treated as evidence, provider raw responses retained in bronze (ADR-SYS-004 amendment). Product/SRS input versions updated to v1.8.9 / 0.4.0. |
