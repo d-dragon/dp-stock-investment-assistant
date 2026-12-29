@@ -2,9 +2,8 @@
 
 > **Viewpoint:** arc42 §5 Building Block View at domain level; C4 Level 2 (backend container
 > in the system) → Level 3 (components); ISO/IEC/IEEE 42010 static view — per the
-> [documentation methodology](../../study-hub/project-documentation-and-specification-methodology.md)
-> §5.5, §9.2, §11.2/§11.4.3. The methodology is a target-state proposal held in `docs/study-hub/`
-> and is non-authoritative by its own §9.2; the constitution is the non-negotiable layer.
+> [documentation methodology](../../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md)
+> §2.4, §5.2, §8.2/§8.4.3. The methodology is Core/Authoritative (promoted 2026-12-29); the constitution is the non-negotiable layer.
 > **Realization detail** per component lives in [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md).
 > **Dynamic view** (sequences, flows) lives in
 > [RUNTIME_AND_INTEGRATION_FLOWS.md](../../architecture/RUNTIME_AND_INTEGRATION_FLOWS.md);
@@ -33,10 +32,10 @@ outcome metadata retained.
 | Canonical path | `docs/domains/backend/ARCHITECTURE.md` |
 | Version | 0.3 |
 | Date | 2026-12-29 |
-| Status | M-002 targeted/scoped fill `[PO-DECIDED: D8]` — current-state boundaries plus the M-002 targeted design; full-application target material beyond M-002 stays in draft until its milestone promotes it (methodology §7.3, §12.5) |
+| Status | M-002 targeted/scoped fill `[PO-DECIDED: D8]` — current-state boundaries plus the M-002 targeted design; full-application target material beyond M-002 stays in draft until its milestone promotes it (methodology §4.2, §6.2) |
 | Baseline | `features/m002-data-hub-ingestion @ c916b2b`; as-built statements extraction-verified against that commit (Appendix A) |
 | Owners | Backend domain maintainer; Product Owner approves scope and decisions D1–D9 (D1 clarified by C5, Emily, 2026-12-29) |
-| Relationship to TECHNICAL_DESIGN.md | This document = boundaries, components, rules (slow-changing). TECHNICAL_DESIGN = realization detail per component (faster-changing), including the M-002 delta in its §10. Same split as the frontend ARCHITECTURE/TECHNICAL_DESIGN pair. Creation passes the methodology §9.5 promotion test: applies across features, referenced by multiple areas, cannot be absorbed into the technical design without bloating it |
+| Relationship to TECHNICAL_DESIGN.md | This document = boundaries, components, rules (slow-changing). TECHNICAL_DESIGN = realization detail per component (faster-changing), including the M-002 delta in its §10. Same split as the frontend ARCHITECTURE/TECHNICAL_DESIGN pair. Creation passes the methodology §6.1 promotion test: applies across features, referenced by multiple areas, cannot be absorbed into the technical design without bloating it |
 
 ### 1.1 Owns / must not own
 
@@ -47,7 +46,7 @@ realization commitments in §6.
 
 **Must not own:** requirements (system SRS); API schemas — [`docs/openapi.yaml`](../../openapi.yaml)
 prevails for schema shape, and a move to `docs/domains/backend/api/openapi.yaml` happens only
-via a governed migration (methodology §11.4.3); runtime sequences (Runtime Flows); data
+via a governed migration (methodology §8.4.3); runtime sequences (Runtime Flows); data
 policy and model (data domain); agent reasoning policy and prompts (agent domain); frontend
 structure (frontend domain); deployment topology (operations/IaC).
 
@@ -65,7 +64,7 @@ structure (frontend domain); deployment topology (operations/IaC).
 | M-002-A / M-002-B pitches (`specs/pitches/`) | Shaped-draft delivery scope for §5–§7 `[M-002]` material; Spec 1 contracts land in `docs/openapi.yaml` in the same change as implementation |
 | [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md) | Realization detail; §10 is the M-002 delta companion to §5–§7 here |
 
-Authority order (methodology §11.3): Product > IA > Journeys for ontology and flow; SRS owns
+Authority order (methodology §8.3): Product > IA > Journeys for ontology and flow; SRS owns
 requirements; OpenAPI owns schema shape; ADRs own decisions; research and drafts are
 non-authoritative. Where this document and an Accepted ADR disagree, the ADR prevails and
 this document is corrected.
@@ -73,7 +72,7 @@ this document is corrected.
 ## 2. Purpose and quality goals
 
 The backend domain owns the API surface, orchestration, business workflows, and integration
-mediation (methodology §6.2). It is the only writer of Investment Core state and the
+mediation (methodology §3.2). It is the only writer of Investment Core state and the
 enforcement point for product invariants — Dual-Track separation, only-accepted evidence,
 provenance, owner isolation. Prompts and UI copy never enforce these; the service layer does.
 
@@ -359,7 +358,7 @@ semantics; role mapping OI-1; gate atomicity; README topology correction.
 | Evidence ingestion, approval, outcomes, bronze GridFS → silver extraction (§6, §7, §8) | SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.3.1, SNR-4.1.1 | B1/B2/B3 | ADR-SYS-004 (D1/C5 amendment), DDR-004 | D1/C5, D3, D5, D9 |
 | Investment lifecycle aggregate (§6.1) | SR-9.1.1/9.1.2 (M-003 consumption) | A1 (create/focus only) | ADR-SYS-002 (Proposed, transitions) | D2 |
 | Chat/agent hosting (§4, §6) | agent SRS | — | ADR-AGENT-001 (+002–005 Proposed) | — |
-| This document's promotion scope (§1) | — | Spec 1 | methodology §7.3/§9.5/§12.5 | D8 |
+| This document's promotion scope (§1) | — | Spec 1 | methodology §4.2/§6.1/§6.2 | D8 |
 
 ## Appendix A. As-built state (extraction-verified @ c916b2b)
 
