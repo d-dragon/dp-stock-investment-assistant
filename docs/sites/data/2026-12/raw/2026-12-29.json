@@ -1,0 +1,25 @@
+{
+  "market": {
+    "vnindex_prior": 1556.94,
+    "change": -16.20,
+    "changePct": -1.03,
+    "foreign_hose": 177,
+    "proprietary": 283,
+    "hose_value_approx": 13800
+  },
+  "news_events": [
+    "HNX to HOSE transfer completed first session with many floors",
+    "Foreign net buy focused on VIC",
+    "US mild decline overnight"
+  ],
+  "sentiment": {
+    "fireant": "thin, cautious",
+    "newf319": "thin",
+    "f247": "thin"
+  },
+  "gaps": [
+    "Exact proprietary breakdown not fully locked beyond VietnamBiz print",
+    "USDVND not locked",
+    "Community threads sparse"
+  ]
+}
