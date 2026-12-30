@@ -9,8 +9,8 @@
 | Domain | Backend |
 | Standards Stance | Aligned design practice |
 | Technology Stack | Python 3.10+ (Docker/Studio 3.11, spec-trace CI 3.12), Flask 3.1.1, Flask-SocketIO 5.5.1 (legacy, server-side only — §4.3), Gunicorn + Eventlet (verified vs `requirements.txt`, `IaC/Dockerfile.api` @ c916b2b) |
-| Date | 2026-12-29 (initial draft 2026-04-03) |
-| Status | Current implemented architecture @ c916b2b, plus M-002 targeted delta (§10, PO decisions D1–D9 decided 2026-12-28, D1 clarified by C5 — Emily, 2026-12-29; D8 targeted/scoped fill). Boundaries and rules: [ARCHITECTURE.md](./ARCHITECTURE.md) |
+| Date | 2026-12-30 (initial draft 2026-04-03) |
+| Status | Current implemented architecture @ c916b2b, plus M-002 targeted delta (§10, aligned to [ADR-SYS-001](../../architecture/DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md) and [ADR-SYS-004](../../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)). Boundaries and rules: [ARCHITECTURE.md](./ARCHITECTURE.md) |
 | Audience | Engineering, architecture, and technical documentation maintainers |
 
 ## 2. Domain Scope and Boundaries
@@ -46,25 +46,16 @@ It is a **contributing domain** for nearly all other requirement families becaus
 
 ### 3.1 Layered Architecture
 
-The backend follows a strict three-layer architecture with factory-based dependency injection:
+The backend follows a downward-only layered architecture inside one modular-monolith process, combining deterministic service/repository execution with in-process AI Agent and multi-provider LLM mediation ([ARCHITECTURE.md](./ARCHITECTURE.md#4-c4-level-3--conceptual-building-blocks-and-dependency-rules), [RUNTIME_AND_INTEGRATION_FLOWS.md](../../architecture/RUNTIME_AND_INTEGRATION_FLOWS.md#2-request-lifecycle-generic)):
 
-```
-┌──────────────────────────────────────────────────┐
-│  Routes Layer (Flask Blueprints)                  │
-│  HTTP request handling, validation, response      │
-│  formatting. No business logic.                   │
-├──────────────────────────────────────────────────┤
-│  Service Layer                                    │
-│  Business logic, orchestration, cache policy,     │
-│  health reporting. No HTTP or DB awareness.       │
-├──────────────────────────────────────────────────┤
-│  Repository Layer                                 │
-│  Data access, MongoDB queries, cache reads/       │
-│  writes. No business logic.                       │
-└──────────────────────────────────────────────────┘
-```
+| Layer | Realization Modules | Responsibility & Boundary |
+|-------|---------------------|---------------------------|
+| **Routes & Guards Layer** | `src/web/routes/` (Flask blueprints), M-002 `visitor_context` & `csrf_guard` middleware (§10.1–§10.2) | HTTP framing, input validation, owner/CSRF guard resolution, response/SSE framing, and single-point error mapping. No business logic or direct DB/Agent access. |
+| **Service Layer** | `src/services/` (`BaseService`, `ServiceFactory`, `protocols.py`) | Business invariants, owner scoping, workflow orchestration, cache policy, health aggregation, and AI turn orchestration (`ChatService` via `AgentProvider` protocol). Sole writer of Investment Core and governed evidence state. |
+| **In-Process Agent & Model Layer** | `src/core/` (`StockAssistantAgent`, `ToolSurfaceBuilder`, `ToolGateway`, `ModelClientFactory`) | ReAct reasoning, route-filtered tool orchestration, short-term memory checkpointer binding (`MongoDBSaver`), and primary/fallback AI Model Provider calls. Advisory only — never writes Core state directly (`[Current]` legacy tools read `SymbolRepository`/`DataManager` directly; `[Target]` governed reads route through `ToolGateway` → services). |
+| **Adapter & Repository Layer** | `src/data/repositories/` (`MongoGenericRepository`, `RepositoryFactory`), `src/utils/cache.py`, M-002 `src/data/providers/` & `evidence_parsers/` (§10.1) | Centralized MongoDB (including M-002 GridFS bronze), Redis cache, and external provider/parser I/O with deterministic test doubles. No business policy. |
 
-**Design rule**: Each layer depends only on the layer below it. Routes depend on services; services depend on repositories and protocols; repositories depend on database drivers.
+**Design rule**: Dependencies point downward only. Routes depend on services; services depend on protocols, adapters, and repositories (and invoke the in-process Agent via `AgentProvider`); governed Agent tools call back into read-only service capabilities rather than writing storage; adapters and repositories isolate external providers and database drivers.
 
 ### 3.2 Entry Points
 
@@ -75,6 +66,8 @@ The backend follows a strict three-layer architecture with factory-based depende
 | App factory | `src/web/api_server.py` | `APIServer` class — Flask app factory with blueprint registration and SocketIO setup |
 
 ### 3.3 Component Diagram
+
+**Diagram scope (`transition-state`: `[Current]` modules @ `c916b2b` solid, `[Target]` governed tool callback dashed; M-002 modules listed in §10.1):** Shows in-process Backend composition across routes, services, the in-process Agent & Model Factory layer, repositories, and external backing stores/providers.
 
 ```mermaid
 graph TB
@@ -91,7 +84,7 @@ graph TB
     CTX["APIRouteContext\n(frozen dataclass DI)"]
     Routes --> CTX
 
-    subgraph Services["Service Layer"]
+    subgraph Services["Service Layer (src/services)"]
         CS["ChatService"]
         US["UserService"]
         WS["WorkspaceService"]
@@ -104,7 +97,13 @@ graph TB
     SF["ServiceFactory"] --> Services
     CTX --> SF
 
-    subgraph Repositories["Repository Layer"]
+    subgraph AgentCore["In-Process Agent & Model Layer (src/core)"]
+        AG["StockAssistantAgent"]
+        TGW["ToolSurfaceBuilder &\nToolGateway"]
+        MCF["ModelClientFactory"]
+    end
+
+    subgraph Repositories["Repository Layer (src/data/repositories)"]
         URep["UserRepository"]
         WRep["WorkspaceRepository"]
         SRep["SessionRepository"]
@@ -112,23 +111,32 @@ graph TB
         CRep["ChatRepository"]
         SYMRep["SymbolRepository"]
         direction LR
-        Others["+ 15 domain repositories"]
+        Others["+ 12 dormant repositories"]
     end
 
     RF["RepositoryFactory"] --> Repositories
     SF --> RF
 
     Services --> Repositories
-    
-    subgraph External["External Dependencies"]
-        MDB["MongoDB"]
-        RD["Redis"]
-        AG["StockAssistantAgent"]
+
+    subgraph External["Backing Stores & External Providers"]
+        MDB["MongoDB\n(Operational + Checkpoints)"]
+        RD["Redis\n(CacheBackend)"]
+        LLM["AI Model Providers\n(OpenAI / Grok)"]
+        MKT["Market Data Feeds\n(Legacy DataManager;\nM-002 EODHD in §10.1)"]
     end
 
+    CS -->|"AgentProvider protocol"| AG
+    AG --> MCF
+    MCF --> LLM
+    AG --> TGW
+    AG -.->|"MongoDBSaver STM"| MDB
+    TGW -.->|"Target governed reads"| Services
+    TGW -->|"Current legacy tool reads"| SYMRep
+    TGW -->|"Current legacy live feed"| MKT
     Repositories --> MDB
     Repositories --> RD
-    CS --> AG
+    Services --> RD
 ```
 
 ## 4. Routes Layer
@@ -244,7 +252,7 @@ All repositories extend `MongoGenericRepository` (`src/data/repositories/mongodb
 
 ### 6.3 Current Repositories
 
-The repository layer currently contains 18 domain repositories (users, workspaces, sessions, conversations, chats, symbols, portfolios, positions, watchlists, trades, market snapshots, technical indicators, notes, tasks, notifications, accounts, analysis, investment ideas) plus a Redis cache repository. Only workspace/session/conversation/symbol/user/chat are exercised by services and routes; the portfolio/position/trade/watchlist/account/idea/snapshot/indicator repositories are dormant (no service or route) and must not be treated as implemented capability (ARCHITECTURE.md Appendix A).
+The repository layer currently contains 18 domain repositories (users, workspaces, sessions, conversations, chats, symbols, portfolios, positions, watchlists, trades, market snapshots, technical indicators, notes, tasks, notifications, accounts, analysis, investment ideas) plus a Redis cache repository. Only workspace/session/conversation/symbol/user/chat are exercised by services and routes; the portfolio/position/trade/watchlist/account/idea/snapshot/indicator repositories are dormant (no service or route) and must not be treated as implemented capability (§10.8).
 
 ### 6.4 Repository Design Rules
 
@@ -305,21 +313,21 @@ Per the constitution's same-change rule, the OpenAPI contract must be updated in
 
 ## 10. M-002 Delta — Symbol Intake and Evidence Desk (targeted, not yet implemented)
 
-> Scope: M-002 targeted/scoped fill `[PO-DECIDED: D8]`, Product Owner decisions D1–D9
-> decided 2026-12-28, with D1 clarified by C5 (Emily, 2026-12-29): accepted upload
-> files land in bronze GridFS, silver evidence is extracted from bronze, and
-> non-accepted submissions are discarded with only short-term lightweight outcome
-> metadata retained. Nothing in this section is implemented at the c916b2b baseline.
-> Boundaries, layering rules, and the module map are owned by
-> [ARCHITECTURE.md](./ARCHITECTURE.md) §5–§8; runtime sequences by
+> Scope: M-002 targeted backend realization aligned to
+> [ADR-SYS-001](../../architecture/DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md)
+> and [ADR-SYS-004](../../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)
+> (accepted upload files land in bronze GridFS, silver evidence is extracted from bronze,
+> EODHD data conforms directly to provider silver, and non-accepted submissions are
+> discarded with only short-term lightweight outcome metadata retained). Nothing in this
+> section is implemented at the `c916b2b` baseline. Domain boundaries and dependency rules
+> are owned by [ARCHITECTURE.md](./ARCHITECTURE.md); system-level runtime sequences by
 > [RUNTIME_AND_INTEGRATION_FLOWS.md](../../architecture/RUNTIME_AND_INTEGRATION_FLOWS.md);
-> entities, indexes, and retention by the data domain
+> schemas, indexes, and retention by the data domain
 > ([ARCHITECTURE_DESIGN.md](../data/ARCHITECTURE_DESIGN.md),
 > [TECHNICAL_DESIGN.md](../data/TECHNICAL_DESIGN.md),
-> [POLICY_AND_CONSTRAINTS.md](../data/POLICY_AND_CONSTRAINTS.md)) — companion M-002 fills
-> in the same promotion change set. This section records only backend realization detail.
-> Spec 1 contracts land in `docs/openapi.yaml` in the same change as implementation (§9.3);
-> the surface sketch in ARCHITECTURE.md §8 is design intent until then.
+> [POLICY_AND_CONSTRAINTS.md](../data/POLICY_AND_CONSTRAINTS.md)). Spec 1 API contracts
+> land in `docs/openapi.yaml` in the same change as implementation (§9.3); §10.6 below is
+> pre-contract design intent until then.
 
 ### 10.1 New modules (inside the existing layering)
 
@@ -330,13 +338,13 @@ Per the constitution's same-change rule, the OpenAPI contract must be updated in
 | services | `SymbolDirectoryService` (hardens `SymbolsService`: ticker+name search, escaped regex, raise typed errors instead of swallowing), `MarketDataService`, `InvestmentStageService`, `EvidenceIngestionService` (approval/validation/classification and the bronze-landing-plus-extraction outcome), `EvidenceExtractionService` (extracts silver evidence from a bronze GridFS object), `SourcePolicyService`, `ProviderQuotaService` | orchestration, classification, policy, invariants |
 | adapters | `src/data/providers/eodhd.py` (+ fixture adapter for CI; symbols/EOD conformed to provider silver), parsers `evidence_parsers/{manual,json,csv,xlsx,link}.py` shared by machine-readable validation (in-memory, pre-acceptance) and extraction (bronze stream, post-landing) | external I/O and parsing isolated, mockable |
 | repositories | `SymbolRepository` (extend), `EodBarRepository`, `BronzeGridFsRepository` (the only GridFS access path; accepted upload files only, owner-scoped file metadata), `EvidenceRepository` (silver evidence), lightweight outcome-metadata repository, `InvestmentStageRepository`, `QuotaRepository` | Mongo only (GridFS included), owner-filtered where owner-keyed |
-| config | `config/source_policy.yaml` allowlist `[PO-DECIDED: D9 seed: EODHD, Vietstock, HOSE/HNX/SSC; exact hostnames verified in Spec 1]`; provider and cap settings in the §7.1 cascade; EODHD key via env/Key Vault only, never in docs or fixtures | governed, reviewable |
+| config | `config/source_policy.yaml` allowlist (seeded with EODHD, Vietstock, HOSE/HNX/SSC; exact hostnames verified in Spec 1); provider and cap settings in the §7.1 cascade; EODHD key via env/Key Vault only, never in docs or fixtures | governed, reviewable |
 
-Sequencing: B1 identity foundation first (attachment needs an owner), then Pitch A
-Spec 1 (A1+A2) and the remainder of Pitch B Spec 1 (B2) in parallel on disjoint
-collections; each pitch's Spec 2 frontend (A3, B3) only after its own Spec 1 contracts
-land, B3 additionally after A3. Unqualified "Spec 1"/"Spec 2" means the owning
-pitch's spec.
+Delivery dependency order: identity foundation (`B1`) lands first because symbol
+attachment requires an owner partition; symbol directory/EOD (`A1+A2`) and evidence
+ingestion (`B2`) then proceed in parallel on disjoint collections; frontend specs (`A3`,
+`B3`) start after their respective Spec 1 contracts land in `docs/openapi.yaml`, with
+`B3` additionally following `A3`.
 
 ### 10.2 Identity, CSRF, and owner scoping (B1)
 
@@ -347,169 +355,218 @@ pitch's spec.
 - `visitor_context` resolves `owner_id = "visitor:<id>"` into the request context; routes
   never read the cookie directly. Absent/invalid cookie on write → issue new and proceed
   (never 401 pre-auth); on read → empty result, not an error.
-- CSRF `[PO-DECIDED: D4]`: SameSite=Lax alone is insufficient for cookie-authenticated
-  mutations. Double-submit — non-HttpOnly `dp_csrf` cookie echoed by the SPA as
-  `X-CSRF-Token`, constant-time compare in `csrf_guard` on every mutation. The same
-  pattern carries into the M-000-A BFF session (ADR-SYS-001 already requires CSRF there).
+- CSRF (Product Owner decision, 2026-12-28): `SameSite=Lax` alone is insufficient for
+  cookie-authenticated mutations. Double-submit — non-HttpOnly `dp_csrf` cookie echoed by
+  the SPA as `X-CSRF-Token`, constant-time compare in `csrf_guard` on every mutation
+  (missing/mismatched → `403 csrf_failed`). The same pattern carries into the M-000-A BFF
+  session ([ADR-SYS-001](../../architecture/DECISIONS/ADR-SYS-001-IDENTITY-AND-PER-USER-ISOLATION.md)).
 - Owner scoping is enforced in the service layer: every owner-keyed repository call
-  carries `owner_id`; cross-owner read on M-002 paths returns 404. This is partitioning,
-  not authenticated isolation (SNR-3.2.2 ≠ SNR-3.2.1). It is a scoped exception to
-  ADR-SYS-001's pre-auth Core-write block: Insights-stage intake only (aggregate
-  create/focus at `insights`/Track A, accepted silver evidence with its bronze
-  GridFS source file, short-term lightweight outcome metadata), no
-  transitions or Thesis/Decision/Position writes, ending at the M-000-A claim
-  migration (re-key `visitor:<id>` → `sub:<sub>` for evidence, bronze GridFS file
-  metadata, and aggregates, append-only merge,
-  `owner_migrations` audit; merge-conflict and audit-owner rules designed there).
-  In the BFF target the browser never sends `Authorization: Bearer`; the JWT stays
-  server-side and the session cookie + CSRF proof is the browser credential.
-  Isolation test: two cookies, zero cross-read.
+  carries `owner_id`; cross-owner read on M-002 paths returns `404` with nothing revealed.
+  This is partitioning, not authenticated isolation (`SNR-3.2.2` ≠ `SNR-3.2.1`). It is a
+  scoped exception to `ADR-SYS-001`'s pre-auth Core-write block: Insights-stage intake
+  only (aggregate create/focus at `insights`/Track A, accepted silver evidence with its
+  bronze GridFS source file, short-term lightweight outcome metadata), no transitions or
+  Thesis/Decision/Position writes, ending at the M-000-A claim migration (re-key
+  `visitor:<id>` → `sub:<sub>` for evidence, bronze GridFS file metadata, and aggregates,
+  append-only merge, `owner_migrations` audit; merge-conflict and outcome-metadata
+  disposition rules designed in M-000-A). In the BFF target the browser never sends
+  `Authorization: Bearer`; the JWT stays server-side and the session cookie + CSRF proof
+  is the browser credential. Isolation test: two cookies, zero cross-read.
 
 ### 10.3 Symbol directory, EOD, and provider quota (A1/A2)
 
-- Search/resolve read the local Mongo directory only — zero external quota on interactive
-  paths — and carry directory freshness (`as_of` of last successful sync + stale
-  flag), so a stale directory is served labelled; attach from a stale-labelled
-  directory is permitted for a resolved entry, and fails closed (no aggregate) on
-  404/503. Resolve distinguishes 404 `symbol_not_found` (unresolved, no attach) from
-  503 `directory_unavailable` (never synced / DB down); degraded is never reported
-  as not-found.
+- Search (`GET /api/symbols?q=&limit=10`, ticker-prefix + name-contains, regex-escaped)
+  and resolve (`GET /api/symbols/{ticker}`) read the local Mongo directory only — zero
+  external quota on interactive paths — and carry directory freshness (`as_of` of last
+  successful sync + stale flag), so a stale directory is served labelled; attach from a
+  stale-labelled directory is permitted for a resolved entry, and fails closed (no
+  aggregate) on `404`/`503`. Resolve distinguishes `404 symbol_not_found` (unresolved, no
+  attach) from `503 directory_unavailable` (never synced / DB down); degraded is never
+  reported as not-found.
 - Directory sync is operator/CLI-triggered (no cron): EODHD `exchange-symbol-list/VN`
-  (+`INDX` for indices) = 1–2 calls. Upsert keyed by provider code; delisted symbols are
-  marked, never hard-deleted, so evidence links survive. Each run records a
-  `directory_sync` entry; failure keeps the last-good directory and health reports degraded.
-- `ProviderQuotaService` keeps a ledger document per (provider, UTC day), incremented
-  **before** the call and checked against budget (default 18/20, reserve 2). Exhausted →
-  skip sync / serve stale labelled with `as_of`; never silently exceed the Free quota.
-- On-demand EOD is cache-first (`eod_bars`, fresh to the next VN trading day 15:30 ICT +
-  jitter); a miss spends one quota-checked EODHD call (≤1Y OHLCV) and stores bars with
-  provenance. EOD fails closed: quota/provider failure on a miss or past-freshness
-  cache → 503 `market_data_unavailable`, and past-freshness bars are never served
-  (Pitch M-002-A row A3-D3). Never a
-  yfinance fallback. Price bands `reference/ceiling/floor` stay `null` (explicit
-  unavailable) and `previousClose` is labelled separately `[PO-DECIDED: D6]`. Index bars
-  are in scope `[PO-DECIDED: D7]`; the live EODHD gate is **closed** (2026-12-28,
-  Product-Owner-verified REST API-key call) — exact HOSE/HNX/UPCoM coverage and index
-  codes remain to be recorded as Pitch A Spec 1 evidence (not reopening the closed
-  gate), and an unknown index code degrades to
+  (+`INDX` for indices) = 1–2 calls. Upsert keyed by provider code into provider silver
+  `symbols`; delisted symbols are marked, never hard-deleted, so evidence links survive.
+  Each run records a `directory_sync` entry; failure keeps the last-good directory and
+  health reports degraded.
+- `ProviderQuotaService` keeps a ledger document per `(provider, UTC day)`, incremented
+  **before** the call and checked against budget (default 18/20, reserve 2 of the EODHD
+  Free 20 calls/day). Exhausted → skip sync / serve stale labelled with `as_of`; never
+  silently exceed the Free quota.
+- On-demand EOD is cache-first (`eod_bars`, fresh to the next Vietnam trading day
+  15:30 ICT + jitter); a miss spends one quota-checked EODHD call (≤1Y OHLCV) and stores
+  bars with provenance in provider silver `eod_bars` (VND thousands unit stated). EOD
+  fails closed: quota/provider failure on a miss or past-freshness cache → `503
+  market_data_unavailable`, and past-freshness bars are never served. Never a `yfinance`
+  fallback. Price bands `reference/ceiling/floor` stay `null` (explicit unavailable) and
+  `previousClose` is labelled separately. Index bars are in scope; the live EODHD gate is
+  closed (PO-verified 2026-12-28) — exact HOSE/HNX/UPCoM coverage and index codes remain
+  to be recorded as Pitch A Spec 1 evidence, and an unknown index code degrades to
   directory-only with a cue, never fabricated bars. Exchange/board labels are never
   fabricated (`exchange: null` when the provider does not supply one).
 
-### 10.4 Investment lifecycle aggregate (A1) `[PO-DECIDED: D2]`
+### 10.4 Investment lifecycle aggregate (A1)
 
-`investment_stages` realizes the investment lifecycle (ARCHITECTURE.md §6.1; aggregate
-shape, glossary, indexes, and transition table in the data domain). Backend realization:
+`investment_stages` realizes the investment lifecycle ([ARCHITECTURE.md](./ARCHITECTURE.md)
+§6.1; aggregate shape, glossary, indexes, and transition table in
+[data/TECHNICAL_DESIGN.md](../data/TECHNICAL_DESIGN.md) §4). Backend realization:
 
 - Attach (`PUT /api/investment-stages/current/symbol`) validates the directory entry, then
-  get-or-creates the aggregate for (owner, symbol) at `current_stage: insights`,
+  get-or-creates the aggregate for `(owner_id, symbol)` at `current_stage: insights`,
   `track: A`, appending the creation history event, and sets it as current focus.
   Re-attach returns the existing aggregate unchanged (stage/history preserved) and only
-  moves focus. The URL `/sandbox/:ticker` remains the navigation writer (ADR-FRONTEND-003);
+  moves focus. The URL `/sandbox/:ticker` remains the navigation writer
+  ([ADR-FRONTEND-003](../frontend/DECISIONS/ADR-FRONTEND-003-URL-OWNED-SHAREABLE-STATE.md));
   focus is a restore-on-load hint, never a redirect over an explicit URL.
-- Stored `current_stage`/`track` are authoritative, never derived at read time from
+- Stored `current_stage` and `track` are authoritative, never derived at read time from
   `refs`, evidence, history replay, the URL, or UI state.
 - `InvestmentStageService` is the only writer of `current_stage`, `track`, and `history`.
-  Its guarded `transition()` seam validates from→to against the data-domain table, appends
-  history, and bumps `version` (optimistic concurrency; stale write → 409
-  `stage_conflict`). M-002 exposes create/focus/read only — no transition endpoint;
+  Its guarded `transition()` seam validates `from → to` against the data-domain table,
+  appends history, and bumps `version` (optimistic concurrency; stale write → `409
+  stage_conflict`). M-002 exposes create/focus/read only — no transition endpoint;
   transitions arrive with M-005–M-012 specs. Only the Decision-gate Pass (M-006) flips
-  `track: A→B` and creates a Position; gate atomicity (ADR-SYS-002) is decided before
-  M-006, not pre-built here.
+  `track: A → B` and creates a Position; gate atomicity
+  ([ADR-SYS-002](../../architecture/DECISIONS/ADR-SYS-002-DECISION-GATE.md)) is decided
+  before M-006, not pre-built here.
 - Evidence records carry `investment_stage_id` alongside `(owner_id, symbol)`.
 
 ### 10.5 Evidence ingestion (B2)
 
-One-shot submission, approval before validation (SR-4.4.1–4.4.4):
+One-shot submission, approval before validation (`SR-4.4.1`–`SR-4.4.4`,
+[ADR-SYS-004](../../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)):
 
 1. Edge validation only: size cap, content type, symbol attached and resolvable, declared
    source present. Spec 1 must enumerate this pre-approval list explicitly.
 2. `SourcePolicyService` checks the declared source/host against
-   `config/source_policy.yaml` `[PO-DECIDED: D9]`. A typed declared-source name on
-   manual/file submissions never by itself confers `predefined` posture or provider
-   attribution; the exact manual/file posture assignment is a Pitch B Spec 1
-   decision. Off-list without approval → 200
-   `awaiting_approval` plus a stateless HMAC submission token (payload hash + owner +
-   10 min expiry) `[PO-DECIDED: D3]`; nothing is validated or persisted. The client
-   re-POSTs the same payload with approve/reject — the same submission, not a retry loop;
-   no server-side pending submission is stored. Reject → 200 `rejected` /
-   `source_rejected`, terminal, nothing persisted.
-3. Machine-readable mode validation only after approval, and **before acceptance and
-   before extraction** `[PO-DECIDED: D1/C5]`: manual schema, file format/parseability
-   and required fields (json/csv/xlsx, validated in memory — nothing is landed yet),
-   or link URL + structured metadata. Manual/link required fields and the 5 MB file
-   cap are as drafted `[PO-DECIDED: D5]`: manual = title + ≥1 metric/note field;
-   link = url + title + declared source; observed/published timestamps
-   optional-null, never invented.
+   `config/source_policy.yaml` (seeded with EODHD, Vietstock, HOSE/HNX/SSC). A typed
+   declared-source name on manual/file submissions never by itself confers `predefined`
+   posture or provider attribution; the exact manual/file posture assignment is a Pitch B
+   Spec 1 decision. Off-list without approval → `200 awaiting_approval` plus a stateless
+   HMAC submission token (payload hash + owner + 10 min expiry); nothing is validated or
+   persisted. The client re-POSTs the same payload with approve/reject — the same
+   submission, not a retry loop; no server-side pending submission is stored. Reject →
+   `200 rejected` / `source_rejected`, terminal, payload discarded, lightweight outcome
+   metadata only.
+3. Machine-readable mode validation runs only after approval, and **before acceptance and
+   before extraction**: manual schema, file format/parseability and required fields
+   (`.json`/`.csv`/`.xlsx`, validated in memory — nothing is landed yet), or link URL +
+   structured metadata. Required fields and the 5 MB file cap: manual = title + ≥1
+   metric/note field; link = `url` + `title` + `declared_source`; observed/published
+   timestamps optional-null, never invented.
 4. Classification: policy/security/format failure → `rejected`; readable but
-   missing/mismatched fields → `needs_attention`; valid → `accepted`, 201. Outcomes
-   are domain results (200/201), not HTTP errors. Persistence happens only on
-   acceptance, and for a file upload it is bronze-first: `EvidenceIngestionService`
-   lands the original file in **bronze GridFS** via `BronzeGridFsRepository`
-   (owner-scoped file metadata carrying owner, symbol, `investment_stage_id`,
-   declared source/posture, content hash, and `received_at`; exact schema is owned
-   by the data domain), then `EvidenceExtractionService` reads that bronze object
-   back as a stream and **extracts the silver evidence from bronze**, persisting it
-   via `EvidenceRepository` with provenance linking to the bronze GridFS id. An
-   accepted manual entry or link reference has no file to land and persists directly
-   as silver evidence. Landing plus extraction is one ingestion outcome: if either
-   fails, no silver evidence is persisted and the bronze object is removed
-   (compensating GridFS delete), so no orphan bronze file survives a non-accepted
-   outcome. EODHD symbols/EOD (§10.3) are provider silver alongside this extracted
-   user evidence; reading provider silver never creates a user evidence row.
+   missing/mismatched fields → `needs_attention`; valid → `accepted` (`201`). Outcomes are
+   domain results (`200`/`201`), not HTTP errors. Persistence happens only on acceptance,
+   and for a file upload it is bronze-first: `EvidenceIngestionService` lands the original
+   file in **bronze GridFS** via `BronzeGridFsRepository` (owner-scoped file metadata
+   defined in [data/TECHNICAL_DESIGN.md](../data/TECHNICAL_DESIGN.md) §3.8), then
+   `EvidenceExtractionService` reads that bronze object back as a stream and **extracts
+   the silver evidence from bronze**, persisting it via `EvidenceRepository` with
+   provenance linking to the bronze GridFS metadata id. An accepted manual entry or link
+   reference has no file to land and persists directly as silver evidence. Landing plus
+   extraction is one ingestion outcome: if either fails, no silver evidence is persisted
+   and the bronze object is removed (compensating GridFS delete), so no orphan bronze file
+   survives a non-accepted outcome. EODHD symbols/EOD (§10.3) are provider silver
+   alongside this extracted user evidence; reading provider silver never creates a user
+   evidence row.
 
-Ingress safety: extension + magic sniffing, xlsx zip-bomb guards (entry count and
-uncompressed-size caps), in-memory validation parse, values only (no
-macros/formulas), uploads never written to local disk — the only durable file write
-is an accepted upload landing in bronze GridFS, read back as a stream for
-extraction — link mode `https://` only and never fetched or scraped. Raw landing
-`[PO-DECIDED: D1/C5]`: accepted upload files land in bronze GridFS and silver
-evidence is extracted from bronze (step 4); non-accepted payloads (including
-source-rejected) are discarded — never landed in bronze, never extracted, never
-persisted or exposed as evidence. The outcome and reason codes are returned and
-only short-term lightweight outcome metadata is retained (owner, mode, declared
-source, outcome, reason codes, payload hash, timestamp — no payload); no heavy
-audit trail is built for this in the short term. That metadata is not evidence and
-is never listable (its short retention period, covering the 24 h idempotency
-replay window where replay is metadata-served, and the SR-4.4.4 statement are set
-in Pitch B Spec 1). Only accepted silver evidence persists or is exposed as
-evidence; the bronze file is an owner-scoped source artifact and is not served by
-the provenance read. W2g KPI cards are presentation derivations over accepted
-evidence in M-002, not a backend KPI endpoint or persisted gold; curated KPI is
-M-003-owned, exact definitions in Pitch B Spec 2.
-Optional `Idempotency-Key` replays the original outcome for 24 h on double-submit without
-creating retry semantics and without landing a second bronze file or duplicating
-silver evidence. Provenance read is cookie-scoped, newest first, cursor
-paginated; non-accepted outcomes and bronze files are never listable.
+Ingress safety: extension + magic sniffing, `.xlsx` zip-bomb guards (entry count and
+uncompressed-size caps), in-memory validation parse, values only (no macros/formulas),
+uploads never written to local disk — the only durable file write is an accepted upload
+landing in bronze GridFS, read back as a stream for extraction — link mode `https://` only
+and never fetched or scraped. Raw landing (`ADR-SYS-004`): accepted upload files land in
+bronze GridFS and silver evidence is extracted from bronze (step 4); non-accepted payloads
+(including source-rejected) are discarded — never landed in bronze, never extracted, never
+persisted or exposed as evidence. The outcome and reason codes are returned and only
+short-term lightweight outcome metadata is retained (owner, mode, declared source,
+outcome, reason codes, payload hash, timestamp — no payload); no heavy audit trail is
+built for this in the short term. That metadata is not evidence and is never listable (its
+short retention period, covering the 24 h idempotency replay window where replay is
+metadata-served, and the `SR-4.4.4` statement are set in Pitch B Spec 1). Only accepted
+silver evidence persists or is exposed as evidence; the bronze file is an owner-scoped
+source artifact and is not served by the provenance read. W2g KPI cards are presentation
+derivations over accepted evidence in M-002, not a backend KPI endpoint or persisted gold;
+curated KPI is M-003-owned, exact definitions in Pitch B Spec 2. Optional
+`Idempotency-Key` replays the original outcome for 24 h on double-submit without creating
+retry semantics and without landing a second bronze file or duplicating silver evidence.
+Provenance read (`GET /api/evidence?symbol=&cursor=`) is cookie-scoped, newest first,
+cursor paginated; non-accepted outcomes and bronze files are never listable.
 
-### 10.6 Errors, health, and testing
+### 10.6 M-002 API surface sketch and error taxonomy (pre-OpenAPI intent)
 
-- Typed `DomainError(code, http_status)` raised in services, mapped once in routes; no
-  `None`/`[]` swallowing on M-002 paths. Taxonomy: ARCHITECTURE.md §8 (404 ≠ 503;
-  `quota_exhausted` 503 with `Retry-After`; `csrf_failed` 403; `payload_too_large` 413;
-  outcome reason codes on 200 responses).
-- Health gains honest dependency reporting for M-002 surfaces (directory freshness /
-  `last_sync_at`, provider quota state) on top of the current static stub (§8); degraded
-  is a first-class status. Structured logging with correlation id; ingestion logs outcome
-  and reason codes, lightweight metadata only under D1/C5; secrets never logged.
-  Metrics/tracing (OI-5) and inbound rate limiting (OI-2) remain deferred and must
-  not be assumed.
-- Tests mock network/LLM/DB (GridFS included, via a `BronzeGridFsRepository` double)
-  and use the EODHD fixture adapter; M-002 adds owner-isolation, quota-ledger,
-  classification, approval-transport, parser-safety, and D1/C5
-  bronze-GridFS/silver-extraction suites — accepted file present in bronze with
-  provenance-linked silver evidence; non-accepted payload in neither bronze nor
-  silver, lightweight outcome metadata only; landing/extraction failure leaves no
-  orphan bronze object — with requirement row IDs in test names. Coverage gate §3
-  of ARCHITECTURE.md applies.
-- Open items carried into the pitch Spec 1s: exact D9 hostnames, manual/file
-  declared-source posture assignment, D1/C5 lightweight outcome-metadata retention
-  and exact bronze GridFS file-metadata fields (data domain), pre-approval edge-check
-  enumeration, recorded EODHD coverage/index-code evidence (gate closed
-  2026-12-28). M-003 consumes the stable evidence `_id` and provenance without schema
-  break; M-014 reuses the adapter/quota/provenance pattern; agent tools read evidence via
-  the service layer only, owner-scoped, never direct DB access, and M-002 adds no
-  agent write path — no agent tool may attach, submit/approve evidence, or transition
-  a stage.
+`docs/openapi.yaml` is the executable contract and prevails for schema shape (§9.3). The
+M-002 route sketch below is realization intent to publish in OpenAPI with Spec 1
+implementation:
+
+```text
+GET  /api/symbols?q&limit                   200 {items:[SymbolSummary], as_of, stale} | 503
+GET  /api/symbols/{ticker}                  200 Symbol{..., as_of, stale} | 404 symbol_not_found | 503 directory_unavailable
+PUT  /api/investment-stages/current/symbol  200 InvestmentStage | 404 | 403 csrf_failed
+GET  /api/investment-stages/current         200 InvestmentStage|null
+GET  /api/investment-stages                 200 [InvestmentStage]
+GET  /api/investment-stages/{symbol}        200 InvestmentStage | 404
+// POST /api/investment-stages/{symbol}/transitions  [Target: M-005+, not exposed in M-002]
+GET  /api/market/prices/{ticker}            200 PriceSeries{source,retrieved_at,trading_date,bands:null} | 404 | 503 (fail-closed)
+POST /api/evidence                          201 accepted | 200 awaiting_approval/needs_attention/rejected | 400/413/415 | 403
+GET  /api/evidence?symbol&cursor            200 [EvidenceItem+provenance]
+security: cookieAuth (dp_visitor) on investment-stage/evidence; symbols/prices public-read (personal deployment)
+```
+
+Error taxonomy (typed `DomainError(code, http_status)` raised in services, mapped once in
+routes; no `None`/`[]` swallowing on M-002 paths):
+
+- `symbol_not_found` (`404`)
+- `directory_unavailable` / `market_data_unavailable` / `quota_exhausted` (`503`, with
+  `Retry-After` where known)
+- `validation_error` (`400`) · `payload_too_large` (`413`) · `csrf_failed` (`403`)
+- `stage_conflict` (`409`, future lifecycle transitions)
+- Domain outcome reason codes on `200` responses: `missing_fields`, `symbol_mismatch`,
+  `unsupported_format`, `corrupt_file`, `oversized`, `invalid_url`, `policy`,
+  `source_rejected`
+
+Frontend client allowlist extends only with these contracts, adding a governed multipart
+path for evidence upload.
+
+### 10.7 Errors, health, and testing
+
+- Health gains honest dependency reporting for M-002 surfaces (MongoDB reachability,
+  directory freshness / `last_sync_at`, provider quota state, model availability) on top
+  of the current static stub (§8); `degraded` is a first-class status distinct from
+  `healthy` and `down`.
+- Structured logging with per-request correlation id; ingestion logs outcome and reason
+  codes (lightweight metadata only per `ADR-SYS-004`); secrets never logged. Metrics and
+  tracing (`OI-5`) and inbound rate limiting (`OI-2`) remain deferred.
+- Tests mock network/LLM/DB (GridFS included, via a `BronzeGridFsRepository` double) and
+  use the EODHD fixture adapter; M-002 adds owner-isolation, quota-ledger, classification,
+  approval-transport, parser-safety, and bronze-GridFS/silver-extraction suites (accepted
+  file present in bronze with provenance-linked silver evidence; non-accepted payload in
+  neither bronze nor silver, lightweight outcome metadata only; landing/extraction failure
+  leaves no orphan bronze object) with requirement row IDs in test names. Coverage gate:
+  `pytest tests/ --cov=src --cov-fail-under=56`.
+- Open items carried into Spec 1: exact allowlist hostnames, manual/file declared-source
+  posture assignment, lightweight outcome-metadata retention period, pre-approval
+  edge-check enumeration, recorded EODHD coverage/index-code fixtures. M-003 consumes the
+  stable evidence `_id` and provenance without schema break; M-014 reuses the
+  adapter/quota/provenance pattern; agent tools read evidence via the service layer only,
+  owner-scoped, never direct DB access, and M-002 adds no agent write path.
+
+### 10.8 As-built baseline debt (`@ c916b2b`)
+
+Verified against the repository at baseline `c916b2b`:
+
+- **Composition & routes:** `src/web/api_server.py` (`APIServer`) wires 7 blueprint
+  factories (§4.1) plus legacy server-side Socket.IO (`src/web/sockets/chat_events.py`,
+  no frontend client). `SymbolsService` is unreachable over HTTP and swallows DB errors as
+  `None`/`[]`; `SymbolRepository.search_by_name` uses unescaped `$regex`.
+- **Identity divergence:** OpenAPI v1.4.0 (`docs/openapi.yaml`, 28 operations) has no
+  `securityScheme` and no symbols/market/evidence paths. Existing workspace, session, and
+  conversation routes accept a caller-set `X-User-ID` header (missing → `400`; ownership
+  violation → `403`, versus the M-002 `404` non-disclosure contract); chat and user routes
+  take no identity.
+- **Platform debt:** dual error shapes (management codes vs ad-hoc `{'error'}`), no global
+  error handler, untyped config dict, hardcoded `SECRET_KEY` default, static
+  `GET /api/health` stub (`{"status":"healthy"}`), no structured logging/correlation
+  enforcement or backend CI coverage gate, standalone MongoDB 5.0 (EOL; no multi-document
+  transactions — Decision-gate atomicity constraint at M-006), single eventlet worker, and
+  layering enforced by convention only (no import-direction test).
 
 ## 11. Revision History
 
@@ -519,3 +576,5 @@ paginated; non-accepted outcomes and bronze files are never listable.
 | 0.2 | 2026-12-28 | Muse (research/assistant), PO decisions D1–D9 applied | Minimal stale-stack corrections verified @ c916b2b (Python/Flask/Flask-SocketIO versions, Socket.IO legacy server-side only, repository count/dormancy, health stub, OpenAPI location) and §10 M-002 technical-design delta (D8 targeted/scoped). No other sections rewritten |
 | 0.3 | 2026-12-29 | Muse (researcher/assistant) | Consistency pass with the refinement (§10 only): stored stage/track authoritative, directory stale-labelled vs EOD fail-closed, scoped pre-auth exception and BFF no-Bearer clarification, manual/file posture guardrail, audit-not-evidence, W2g KPI boundary, agent write boundary, per-pitch Spec sequencing. |
 | 0.4 | 2026-12-29 | Muse (researcher/assistant) | D1/C5 reconciliation (Emily, 2026-12-29), §10 only: new `EvidenceExtractionService` and `BronzeGridFsRepository` modules (§10.1); machine-readable validation before acceptance and extraction, accepted upload file to bronze GridFS, silver evidence extracted from bronze with provenance link, compensating delete on landing/extraction failure, non-accepted payloads discarded with outcome/reason codes and only short-term lightweight outcome metadata — no heavy audit trail in the short term (§10.5); claim migration re-keys bronze file metadata (§10.2); logging, tests, and open items aligned (§10.6). |
+| 0.5 | 2026-12-29 | Antigravity | Methodology §9.2/§11.2 abstraction alignment: absorbed M-002 API surface sketch and error taxonomy (§10.6) and as-built baseline debt (§10.8) relocated from `ARCHITECTURE.md` and `RUNTIME_AND_INTEGRATION_FLOWS.md`; replaced internal workshop shorthand in normative prose with ADR/SRS references. |
+| 0.6 | 2026-12-30 | Antigravity | Aligned §3.1 Layered Architecture (replacing 3-tier ASCII box with 4-layer Markdown table) and §3.3 Component Diagram with `RUNTIME_AND_INTEGRATION_FLOWS.md` v1.4 (§2) and `ARCHITECTURE.md` v0.5: moved `StockAssistantAgent` into an explicit in-process Agent & Model layer alongside `ToolGateway` and `ModelClientFactory` → `AI Model Providers`, corrected repository count note (6 listed + 12 dormant = 18 per §6.3), and distinguished retiring current-state direct tool reads from target service-mediated reads. |

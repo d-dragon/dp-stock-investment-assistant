@@ -12,7 +12,7 @@
 | Project | DP Stock Investment Assistant |
 | Domain | Agent |
 | Focus | Architecture description of the agent domain, including boundaries, views, concerns, rationale, and evolution |
-| Date | 2026-06-22 |
+| Date | 2026-12-30 |
 | Status | Active |
 | Audience | Engineering, architecture, maintainers, and reviewers |
 
@@ -551,7 +551,9 @@ flowchart TD
   Formatter --> Response
 ```
 
-##### End-to-End Request/Response & Streaming Sequence (UML Notation)
+##### End-to-End Request/Response & Streaming Sequence (UML Notation — `[Current]` Baseline)
+
+> **System runtime alignment (`[Current]` vs `[M-002]` / `[Target]`):** The sequence below captures the `[Current]` agent-internal ReAct, tool-cache, and structured-output execution path (including legacy server-side Socket.IO transport and direct tool-to-cache/provider access). At the whole-system boundary, all client requests enter over **HTTPS JSON or SSE-over-fetch** (no product Socket.IO client), cross Backend edge/identity/CSRF guards into domain services, and invoke the in-process Agent Runtime with governed service-mediated reads — see [RUNTIME_AND_INTEGRATION_FLOWS.md](../../architecture/RUNTIME_AND_INTEGRATION_FLOWS.md#2-request-lifecycle-generic) (§2 Generic Request Lifecycle, §3 Chat Streaming, §4 Agent Tool Orchestration).
 
 ```mermaid
 sequenceDiagram
@@ -1517,4 +1519,5 @@ The detailed extension catalog, example snippets, configuration candidates, and 
 | 1.1 | 2026-05-21 | GitHub Copilot | Added architectural tool-risk classes plus prompt-segment and locale-governance boundaries so approval posture, static-versus-dynamic segment treatment, and locale parity remain explicit as the prompt system evolves |
 | 1.2 | 2026-06-22 | Codex | Promoted Phase 2B tool-system boundaries into architecture views: thin in-process Tool Gateway, route-filtered tool surface, provider-adapter policy, normalized tool context, Vietnam-first provider posture, TradingView visualization provenance, generic web trust controls, and current-versus-target tool terminology |
 | 1.3 | 2026-07-16 | System | Updated Phase 2B tool-system labeling from `[Target]` to `[Implemented]` across logical building blocks, responsibility boundaries, terminology evolution, and consistency checklist. Updated tool gateway section 4.8.5a with implementation status column. Updated Section 7.1 tooling evolution table with delivered current state. Updated key characteristics and process flow to reflect current integrated gateway/normalization/Vietnam-market/TradingView implementation state |
+| 1.4 | 2026-12-30 | Antigravity | Explicitly labeled §4.3.1 end-to-end streaming sequence as `[Current]` baseline and cross-linked the governed HTTPS JSON / SSE-over-fetch generic and AI-assisted request lifecycle in `RUNTIME_AND_INTEGRATION_FLOWS.md` v1.4 (§2–§4). |
 
