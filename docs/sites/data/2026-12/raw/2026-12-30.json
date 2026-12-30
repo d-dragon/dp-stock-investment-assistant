@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T08:35:00+07:00",
+  "market": {
+    "vnindex_prior": {
+      "last": 1571.66,
+      "change": 14.72,
+      "changePct": 0.95,
+      "source": "Vietstock/multiple/StockBiz"
+    },
+    "hose_value_bn": 14232,
+    "hose_volume_m": 821,
+    "foreign_net_hose_bn": 557,
+    "proprietary_net_bn": -37,
+    "note": "Prior EOD 29/12 locked Vietstock/multiple; foreign ~+554-557 HoSE (TCB~112, VCB~104, VIC~-324); proprietary ~-37 (AMY thỏa thuận); liquidity ~14.2k tỷ"
+  },
+  "news_events": [
+    "VN-Index +14.72 to 1571.66, banks led (BID +4.3%, VCB +3.85%, TCB +3.13%)",
+    "Foreign net buy second consecutive session ~557 tỷ HoSE",
+    "Proprietary net sell ~37 tỷ, heavy on AMY put-through ~149 tỷ",
+    "US SPX -0.34% to 7393.40, Nasdaq Comp -0.61%, DJI -0.05% on 29/12",
+    "Asia overnight: Nikkei soft, Kospi -1.5% on chip/AI fears, HSI futures ~-0.2%"
+  ],
+  "sentiment": {
+    "fireant": "thin preopen, noting recovery and foreign buy",
+    "newf319": "not sampled in depth this window",
+    "note": "community thin as usual for preopen"
+  },
+  "gaps": [
+    "USDVND not locked",
+    "full proprietary matched vs put-through detail",
+    "exact Asia cash opens"
+  ]
+}
