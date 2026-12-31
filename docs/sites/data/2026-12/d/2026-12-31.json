@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-31",
+  "newsPath": "2026-12/n/2026-12-31.json",
+  "report": {
+    "schemaVersion": "1.0.0",
+    "id": "daily-brief-2026-12-31",
+    "type": "daily_market_brief",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "generatedAt": "2026-12-31T08:35:00+07:00",
+    "coverage": {
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "kind": "eod_prev+overnight+preopen"
+    },
+    "marketSession": "preopen",
+    "disclaimer": "Không phải khuyến nghị đầu tư. Số liệu prior EOD 30/12 locked StockBiz/multiple/Vietstock/CafeF; không invent close hôm nay. Phiên cuối cùng của năm 2026.",
+    "ui": {
+      "title": "Nhật ký 31/12 — Prior 1.574,46 +2,80, ngoại ~+237 tỷ HoSE (TCB~106,5), tự doanh ~+867 tỷ (thỏa thuận), US SPX -0,84%, Asia soft",
+      "subtitle": "Pre-open thứ Năm, phiên cuối năm sau hồi nhẹ với thanh khoản mỏng"
+    },
+    "snapshot": {
+      "quotes": [
+        {
+          "symbol": "VNINDEX",
+          "last": 1574.46,
+          "change": 2.80,
+          "changePct": 0.18,
+          "sourceId": "src-stockbiz",
+          "note": "Prior EOD 30/12, lấy lại điểm sau chuyển sàn"
+        },
+        {
+          "symbol": "HNX",
+          "last": null,
+          "change": 0,
+          "changePct": 0,
+          "sourceId": "src-stockbiz",
+          "note": "Đã chuyển sàn HOSE"
+        },
+        {
+          "symbol": "DXY",
+          "last": 106.9,
+          "changePct": 0.2,
+          "sourceId": "src-barrons",
+          "note": "Approx ~106.8-107"
+        },
+        {
+          "symbol": "DJI",
+          "last": 49962.51,
+          "changePct": -0.98,
+          "sourceId": "src-bloomberg",
+          "note": "Close 30/12"
+        },
+        {
+          "symbol": "NDX",
+          "last": null,
+          "sourceId": "src-bloomberg",
+          "note": "Nasdaq Comp -0.83% to 24729.82 on 30/12"
+        },
+        {
+          "symbol": "SPX",
+          "last": 7331.44,
+          "changePct": -0.84,
+          "sourceId": "src-bloomberg",
+          "note": "Close 30/12, third loss"
+        },
+        {
+          "symbol": "NKY",
+          "last": 61060,
+          "changePct": 0.5,
+          "sourceId": "src-bloomberg",
+          "note": "Last cash ~61,060, futures soft"
+        },
+        {
+          "symbol": "HSI",
+          "last": 22570,
+          "changePct": 0.2,
+          "sourceId": "src-bloomberg",
+          "note": "Futures mixed ~22.4-22.7k"
+        },
+        {
+          "symbol": "WTI",
+          "last": 76.4,
+          "sourceId": "src-bloomberg",
+          "note": "Approx ~76.4"
+        },
+        {
+          "symbol": "XAU",
+          "last": 3550,
+          "sourceId": "src-barrons",
+          "note": "Approx"
+        },
+        {
+          "symbol": "BTC",
+          "last": 48900,
+          "sourceId": "src-yahoo-btc",
+          "note": "Approx 48.9-49.9k"
+        },
+        {
+          "symbol": "USDVND",
+          "last": 25945,
+          "sourceId": "src-nhnn",
+          "note": "Approx ~25,945"
+        }
+      ]
+    },
+    "globalNews": [
+      {
+        "title": "US SPX -0,84% về 7.331,44, DJI -0,98%, Nasdaq Comp -0,83% phiên 30/12 sau Fed minutes",
+        "url": "https://portfolio-terminal.com/markets/stock-market-close/december-30-2026",
+        "sourceId": "src-bloomberg"
+      },
+      {
+        "title": "Asia: Nikkei last ~61.060, Kospi final -1,16% chip, HSI futures mixed",
+        "url": "https://global-view.com/market-desk/overnight-kospi-final-session/",
+        "sourceId": "src-bloomberg"
+      },
+      {
+        "title": "DXY ~106,8-107, gold soft, WTI ~76,4",
+        "url": "https://www.barrons.com/market-data",
+        "sourceId": "src-barrons"
+      }
+    ],
+    "vietnamNews": [
+      {
+        "title": "VN-Index 1.574,46 (+0,18% / +2,80), lấy lại điểm sau chuyển sàn HNX",
+        "url": "https://stockbiz.vn/tin-tuc/dong-tien-nghi-tet-vn-index-lay-lai-sac-xanh-sau-cu-roi-ngay-hop-nhat/43367994",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "Ngoại mua ròng ~237 tỷ HoSE, TCB ~106,5 tỷ, VNM ~62, HSG ~55,6, VIC bán ~57",
+        "url": "https://vneconomy.vn/tu-doanh-va-khoi-ngoai-dong-loat-mua-rong-cuoi-nam-tong-gia-tri-hon-1000-ty.htm",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Tự doanh mua ròng 867,2 tỷ (thỏa thuận PVD/VJC), khớp lệnh bán 50,2 tỷ",
+        "url": "https://vneconomy.vn/tu-doanh-va-khoi-ngoai-dong-loat-mua-rong-cuoi-nam-tong-gia-tri-hon-1000-ty.htm",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "title": "Thanh khoản HoSE ~10.437 tỷ, volume ~579 triệu",
+        "url": "http://en.stockbiz.vn/HistoricalIndices.aspx",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "title": "VN30 1.670,04 (+0,17%), độ rộng gần cân bằng",
+        "url": "https://cafef.vn/bo-100-trieu-dong-vao-loat-co-phieu-ten-tuoi-tu-cuoi-nam-2025-co-ma-nay-con-53-trieu-co-ma-con-42-trieu-co-ma-chi-hon-20-trieu-dong-188261231010021745.chn",
+        "sourceId": "src-cafef"
+      }
+    ],
+    "vietnamMacro": [
+      {
+        "metric": "VN-Index prior",
+        "value": 1574.46,
+        "unit": "points",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "metric": "Foreign net HoSE",
+        "value": 237,
+        "unit": "tỷ VND",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "metric": "Proprietary net",
+        "value": 867,
+        "unit": "tỷ VND",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "metric": "HoSE value",
+        "value": 10437,
+        "unit": "tỷ VND",
+        "sourceId": "src-stockbiz"
+      },
+      {
+        "metric": "VN30 prior",
+        "value": 1670.04,
+        "unit": "points",
+        "sourceId": "src-cafef"
+      }
+    ],
+    "equityMarket": {
+      "vnindex": {
+        "last": 1574.46,
+        "change": 2.80,
+        "changePct": 0.18,
+        "sourceId": "src-stockbiz",
+        "note": "Prior EOD 30/12, hồi nhẹ từ 1.571,66"
+      },
+      "volume": 579111350,
+      "value": 10437,
+      "foreignNet": 237,
+      "proprietaryNet": 867,
+      "note": "Value HoSE ~10,4 nghìn tỷ; thanh khoản mỏng cuối năm; tự doanh chủ yếu thỏa thuận"
+    },
+    "worldMarkets": {
+      "quotes": [
+        {
+          "symbol": "SPX",
+          "last": 7331.44,
+          "changePct": -0.84,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DJI",
+          "last": 49962.51,
+          "changePct": -0.98,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "DXY",
+          "last": 106.9,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "WTI",
+          "last": 76.4,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "XAU",
+          "last": 3550,
+          "sourceId": "src-barrons"
+        },
+        {
+          "symbol": "HSI",
+          "last": 22570,
+          "sourceId": "src-bloomberg"
+        },
+        {
+          "symbol": "NKY",
+          "last": 61060,
+          "sourceId": "src-bloomberg"
+        }
+      ]
+    },
+    "cryptoMarkets": {
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "last": 48900,
+          "sourceId": "src-yahoo-btc",
+          "note": "Approx 48.9-49.9k"
+        },
+        {
+          "symbol": "ETH",
+          "last": 1550,
+          "sourceId": "src-yahoo-btc",
+          "note": "Approx"
+        }
+      ]
+    },
+    "companies": [
+      {
+        "ticker": "TCB",
+        "note": "Ngoại mua ròng ~106,5 tỷ, dẫn đầu",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "ticker": "VNM",
+        "note": "Ngoại mua ròng ~62 tỷ",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "ticker": "HSG",
+        "note": "Ngoại mua ròng ~55,6 tỷ",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "ticker": "VIC",
+        "note": "Ngoại bán ròng ~57 tỷ, vẫn kéo điểm",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "ticker": "PVD",
+        "note": "Tự doanh thỏa thuận ~449,5 tỷ",
+        "sourceId": "src-vneconomy"
+      },
+      {
+        "ticker": "VJC",
+        "note": "Tự doanh thỏa thuận ~438 tỷ",
+        "sourceId": "src-vneconomy"
+      }
+    ],
+    "outlook": {
+      "watchpoints": [
+        "Giữ trên 1.560-1.570 trong phiên cuối năm",
+        "Ngoại tiếp tục mua ngân hàng hay chốt",
+        "Thanh khoản có quay lại hay vẫn mỏng nghỉ Tết"
+      ],
+      "levels": {
+        "support": [
+          1560,
+          1550
+        ],
+        "resistance": [
+          1580,
+          1600
+        ]
+      },
+      "events": [
+        "Pre-open 31/12 thứ Năm, phiên cuối 2026",
+        "US markets closed Friday New Year",
+        "Theo dõi dòng tiền nghỉ lễ"
+      ]
+    },
+    "series": {
+      "vnindex": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": 1574.46
+          }
+        ]
+      },
+      "dji": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": 49962.51
+          }
+        ]
+      },
+      "ndx": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": null
+          }
+        ]
+      },
+      "spx": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": 7331.44
+          }
+        ]
+      },
+      "dxy": {
+        "points": [
+          {
+            "date": "2026-12-31",
+            "value": 106.9
+          }
+        ]
+      },
+      "nky": {
+        "points": [
+          {
+            "date": "2026-12-31",
+            "value": 61060
+          }
+        ]
+      },
+      "hsi": {
+        "points": [
+          {
+            "date": "2026-12-31",
+            "value": 22570
+          }
+        ]
+      },
+      "btcUsd": {
+        "points": [
+          {
+            "date": "2026-12-31",
+            "value": 48900
+          }
+        ]
+      },
+      "vnindexVolume5d": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": 579111350
+          }
+        ]
+      },
+      "foreignNet5dVndBn": {
+        "points": [
+          {
+            "date": "2026-12-30",
+            "value": 0.237
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "schemaVersion": "1.0.0",
+    "sources": [
+      {
+        "id": "src-stockbiz",
+        "name": "StockBiz",
+        "url": "https://stockbiz.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-cafef",
+        "name": "CafeF",
+        "url": "https://cafef.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietstock",
+        "name": "Vietstock",
+        "url": "https://finance.vietstock.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-vneconomy",
+        "name": "VnEconomy",
+        "url": "https://vneconomy.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-vietnambiz",
+        "name": "VietnamBiz",
+        "url": "https://vietnambiz.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-bloomberg",
+        "name": "Bloomberg/Reuters",
+        "url": "https://www.bloomberg.com/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-barrons",
+        "name": "Barrons",
+        "url": "https://www.barrons.com/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-fireant",
+        "name": "FireAnt",
+        "url": "https://fireant.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-newf319",
+        "name": "newF319",
+        "url": "https://newf319.com/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-yahoo-btc",
+        "name": "Yahoo BTC",
+        "url": "https://finance.yahoo.com/quote/BTC-USD/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      },
+      {
+        "id": "src-nhnn",
+        "name": "SBV",
+        "url": "https://www.sbv.gov.vn/",
+        "accessedAt": "2026-12-31T08:35:00+07:00"
+      }
+    ]
+  }
+}

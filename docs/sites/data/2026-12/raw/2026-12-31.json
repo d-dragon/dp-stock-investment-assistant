@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T08:35:00+07:00",
+  "market": {
+    "vnindex": {"last": 1574.46, "change": 2.80, "changePct": 0.18, "source": "src-stockbiz / Vietstock / CafeF"},
+    "volume": 579111350,
+    "value": 10436.84,
+    "foreignNetHoSE": 236.8,
+    "proprietaryNet": 867.2,
+    "proprietaryMatched": -50.2,
+    "note": "Prior EOD 30/12 locked StockBiz/multiple; liquidity thin ~10.4k tỷ"
+  },
+  "news_events": [
+    "VN-Index +2.80 to 1,574.46, recovered points lost after HNX transfer",
+    "Foreign net buy ~237 tỷ HoSE, TCB ~106.5, VNM ~62, HSG ~55.6, ACB ~52; VIC sell ~57",
+    "Proprietary net +867.2 tỷ (put-through PVD/VJC heavy), matched -50.2 tỷ",
+    "US SPX -0.84% to 7,331.44, Nasdaq Comp -0.83% to 24,729.82, DJI -0.98% to 49,962.51; Fed minutes hawkish",
+    "Asia: Nikkei last ~61,060, futures soft; Kospi final session -1.16%; HSI futures mixed",
+    "DXY ~106.8-107, USD/VND ~25,945"
+  ],
+  "sentiment": {
+    "fireant": "Thin pre-open, prior close acknowledged",
+    "f247": "Not sampled deeply",
+    "newf319": "Thin community color"
+  },
+  "gaps": ["No official close for 31/12 yet (pre-open)", "Proprietary PDF not locked beyond press", "Community thin"]
+}
