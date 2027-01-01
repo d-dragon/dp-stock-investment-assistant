@@ -101,7 +101,7 @@
       "version": "1.0.0",
       "source": "local",
       "manifest_hash": "sha256:9731aa8143a72fbebfdb440f155038ab42642517c2b2bdbbf67c8fdbe076ed79",
-      "enabled": true,
+      "enabled": false,
       "priority": 10,
       "registered_commands": {
         "copilot": [
@@ -501,6 +501,21 @@
       },
       "registered_skills": [],
       "installed_at": "2026-12-21T02:24:16.717785+00:00"
+    },
+    "dp-sdd": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:e88a9e29179617efdf67b285d7528f13218c4456c8912ddf2e9c9b826dd44050",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "agy": [
+          "speckit.dp-sdd.deliver",
+          "speckit.dp-sdd.resume"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-31T05:05:17.255148+00:00"
     }
   }
 }

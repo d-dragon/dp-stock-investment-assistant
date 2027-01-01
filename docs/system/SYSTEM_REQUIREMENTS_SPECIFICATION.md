@@ -7,7 +7,7 @@
 | Project | DP Stock Investment Assistant |
 | Document Type | Master System SRS |
 | Standards Stance | Aligned to ISO/IEC/IEEE 29148 |
-| Governance | Subject to the SRS versioning and change-control mechanism defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.3 |
+| Governance | Subject to the SRS versioning and change-control mechanism defined in [Documentation Methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#63-versioning--change-control) (§6.3) |
 | Date | 2026-12-29 |
 | Status | Draft 0.4.2 — 2026-12-29 methodology §9.2 refinement: kept canonical decision anchors (`investment_stages`, bronze/silver, Auth0, EODHD) while removing storage-engine internals, field-name syntax, operational gate notes, and workshop shorthand from requirement statements (`SR-4.2.1`, `SR-4.4`, `SR-4.4.4`, `SR-9`, `SR-9.1.3`, `SR-10.1.1`, `SNR-3.2.2`, `SNR-4.1.1`, `OI-4`). Prior 0.4.0–0.4.1 baselined authoritative `investment_stages` stage/track, stale-labelled directory vs fail-closed EOD, scoped pre-auth exception with Auth0 claim migration, accepted-upload bronze landing with silver extraction alongside EODHD provider silver, and non-accepted discard without heavy audit short-term. Prior 0.3.9 baselined SR-4.1.1, SR-4.2.1 (incl. benchmark indices), SR-4.4.1–4.4.4, SR-9.1.3, SNR-3.2.2, SNR-3.3.1, SNR-4.1.1 (P0), OI-6 confidence, M-000 SR-10/SR-1.4/SNR-6.1.4, SSE-only transport (`SR-5.2.1`/`SR-5.2.2` Superseded), `vi-VN` launch formatting, and OpenAPI path `docs/openapi.yaml`. |
 | Audience | Engineering, architecture, product, and technical documentation maintainers |
@@ -48,7 +48,7 @@ The SRS covers the full system boundary:
 |----------|-------------|
 | [Product Definition and Specification (Product)](PRODUCT_SPECIFICATION.md) | Authoritative master charter establishing business goals, retail investor obstacles, Techno-Fundamental Investor (TFI) persona, 360° company lenses, and dual-track lifecycle capabilities |
 | [System Architecture Overview and Boundaries](../architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md) | Authoritative system architecture baseline (C4 Level 1–2): owns container topology, technical interfaces, transport protocols, ELT ingestion boundaries, and current-vs-target system structure |
-| [Documentation Methodology](../study-hub/project-documentation-and-specification-methodology.md) | Defines the documentation architecture, SDD lifecycle integration, and governance model that this SRS operates within |
+| [Documentation & Specification Methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md) | Defines the documentation architecture, standards stance, boundary matrix, upward promotion, and change-control model that this SRS operates within |
 | [Requirements Method and Governance](REQUIREMENTS_METHOD_AND_GOVERNANCE.md) | Defines authoring standards, change-control processes, and approval paths for this SRS |
 | [Project Constitution](../../.specify/memory/constitution.md) | Non-negotiable governance layer; all requirements must be consistent with constitution principles and golden rules |
 | [Agent Domain SRS](../domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md) | Subordinate domain SRS for agent-specific requirements |
@@ -61,7 +61,7 @@ The SRS covers the full system boundary:
 1. This master system SRS prevails for system outcomes and cross-domain qualities.
 2. A subordinate domain SRS prevails for domain-local specialization, provided it does not weaken or contradict this document.
 3. Executable contracts prevail for schema shape; prose must be reconciled when they disagree.
-4. Conflicts trigger reconciliation, not silent override — see [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 11.3.
+4. Conflicts trigger reconciliation, not silent override — see [Documentation Methodology §1.2](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#12-conflict-precedence-rules).
 
 ## 4. System Context and Domain Model
 
@@ -94,7 +94,7 @@ At the requirement boundary, the system interacts with four external categories 
 
 > **Namespace**: `SR-` prefix for system-level functional requirements. Subordinate domain SRS documents use `FR-` prefix.
 >
-> **Entry format**: Each requirement follows the lightweight template defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.6. Rich detail (rationale, acceptance scenarios, verification evidence) lives in the feature spec that delivers the requirement.
+> **Entry format**: Each requirement follows the lightweight template defined in [Documentation Methodology §6.2](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#62-subordinate-srs--srs-entry-schema). Rich detail (rationale, acceptance scenarios, verification evidence) lives in the feature spec that delivers the requirement.
 
 ### SR-1: User Interaction and Experience Continuity
 
@@ -326,7 +326,7 @@ The table below summarizes requirement family ownership. Each requirement entry 
 |-----------------|----------|--------|--------|
 | Agent Domain SRS | `docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md` | Agent | Existing (v2.2, 302 items); pending migration from `docs/langchain-agent/` |
 
-> Additional subordinate SRS documents should only be created when a domain has sustained change pressure that the master SRS plus domain technical design cannot cleanly manage. See [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 7.4, Rule 6.
+> Additional subordinate SRS documents should only be created when a domain has sustained change pressure that the master SRS plus domain technical design cannot cleanly manage. See [Documentation Methodology §6.2](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#62-subordinate-srs--srs-entry-schema).
 
 ## 9. Verification, Traceability, and Change Control
 
@@ -346,7 +346,7 @@ The table below summarizes requirement family ownership. Each requirement entry 
 
 ### 9.3 Change Control
 
-This document follows the SRS versioning and change-control mechanism defined in [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 10.3:
+This document follows the SRS versioning and change-control mechanism defined in [Documentation Methodology §6.3](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#63-versioning--change-control):
 
 - **Major** — breaking changes, retired requirements, or structural baseline changes
 - **Minor** — additive requirements, behavioral clarifications, new domain allocations

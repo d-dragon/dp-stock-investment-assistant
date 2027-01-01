@@ -176,7 +176,7 @@ This decision serves the following system requirement families without owning th
 - [Frontend Domain Architecture](../ARCHITECTURE.md)
 - [Frontend Domain Technical Design](../TECHNICAL_DESIGN.md)
 - [Master System SRS](../../../system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)
-- [Documentation Methodology](../../../study-hub/project-documentation-and-specification-methodology.md)
+- [Documentation & Specification Methodology](../../../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md)
 
 ## References
 

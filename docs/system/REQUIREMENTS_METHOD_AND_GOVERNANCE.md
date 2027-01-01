@@ -1,6 +1,6 @@
 # Requirements Method and Governance
 
-> **Status**: Draft 0.6 — filled for the Phase 1 SRS pilot; pitch and slice templates refined per [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 12.2, Phase 1.
+> **Status**: Draft 0.6 — filled for the Phase 1 SRS pilot; pitch and slice templates aligned with [Documentation & Specification Methodology](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md).
 
 ## Document Control
 
@@ -36,7 +36,7 @@ flowchart LR
 1. **Product intent stays free of technology.** The Product describes the product and its value; how it is built is decided further down.
 2. **Requirements are testable statements.** The SRS says what must be true, line by line, so every line can be verified and nothing else lives there: no ranking, timing or solution sketch ([ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html)).
 3. **Shape before building.** A pitch takes a Milestone and translates it into time (appetite), cost and work (slices) against the SRS lines it delivers. It bounds that work in time and names its risks and exclusions before any code starts, so scope is cut rather than the deadline slipped ([Shape Up](https://basecamp.com/shapeup/1.5-chapter-06)).
-4. **The spec drives the code.** Each slice is small enough for a coding agent to build from its spec and prove with tests ([spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md), [Spec-kit HOW-TO](../spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md)).
+4. **The spec drives the code.** Each slice is small enough for a coding agent to build from its spec and prove with tests ([spec-driven development](https://github.com/github/spec-kit/blob/main/spec-driven.md), [SDD & Spec Kit Operating Guide](SDD_AND_SPECKIT_OPERATING_GUIDE.md)).
 5. **Intent flows down, evidence flows up.** Each layer links up only to the layers directly above, by ID, and never restates them; the one downward link is the Product roadmap, where each Milestone lists the SRS IDs it needs and the pitches that deliver them; test results flow back up as verification status on the SRS.
 6. **Layers change at their own speed.** Product and SRS change by approved baseline; pitches are re-ranked at each betting table; slices open and close. Keeping them apart stops fast-moving plans from rewriting slow-moving requirements.
 7. **Docs live with the code.** Every artifact is Markdown on the branch, reviewed like code, linked rather than copied ([Docs as Code](https://www.writethedocs.org/guide/docs-as-code/)).
@@ -130,7 +130,7 @@ Given/When/Then acceptance lives only here, never in the pitch. Proposed (pre-sp
 
 ## 3. Change Classification and Approval Path
 
-- Classes follow methodology Section 10.3: **Major** (breaking, retired requirements, structural baseline), **Minor** (additive, clarifications, new allocations), **Patch** (editorial, reference-only).
+- Classes follow [Documentation Methodology §6.3](DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#63-versioning--change-control): **Major** (breaking, retired requirements, structural baseline), **Minor** (additive, clarifications, new allocations), **Patch** (editorial, reference-only).
 - Flow: trigger → classification → impact map (point → target doc/section → action) → **Product Owner approval** → baseline update → downstream sync → verification closeout.
 - No long-lived document edit without an approved plan; no commit or push unless the Product Owner approves that exact write in the same message.
 

@@ -1,6 +1,6 @@
 # Verification and Traceability Strategy
 
-> **Status**: Draft 0.1 — thin first fill for the Phase 1 SRS pilot per [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 12.4, Phase 3.
+> **Status**: Draft 0.1 — thin first fill for the Phase 1 SRS pilot per [Documentation & Specification Methodology](../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#61-arc42-upward-promotion-rules) (§2.2, §6.1).
 > **Standards Stance**: Aligned internal verification standard
 
 ## Purpose

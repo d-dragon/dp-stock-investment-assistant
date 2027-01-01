@@ -10,7 +10,7 @@
 | Decided by | Product Owner (v1.0: adoption 2026-12-15 09:47; recommendations accepted for drafting 10:21; finalized 10:38, including DWF-036, DWF-037, the ADR-FRONTEND-005 amendment, D-f pilot-only then worktrees, and the Governance §2.3/§2.4 wording. v1.1: DWF-040, 2026-12-23) |
 | Decision record | [design-decisions/UX_UI_WORKFLOW_DECISIONS.md](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) (DWF-nnn) |
 | Review resolution | Review findings are folded into DWF-036 and DWF-037 in the [decision record](./design-decisions/UX_UI_WORKFLOW_DECISIONS.md) |
-| Reference docs | [spec-kit HOW-TO](../../spec-driven%20development%20(SDD)/spec-kit%20HOW-TO.md) (§3 Workflow and SDLC Loop, §3.2 Artifact-by-Phase Map, §3.4.1 step placement, §3.4.2 gates); [AGENTS.md](../../../AGENTS.md) (safety rules, SDD rules); [REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §2.3 pitch template, §2.4 slice header, §3 change approval |
+| Reference docs | [SDD & Spec Kit Operating Guide](../../system/SDD_AND_SPECKIT_OPERATING_GUIDE.md#3-governed-sdd-lifecycle--dual-mode-pitch-delivery) (§2 Change Lanes, §3 Governed SDD Lifecycle, §4 Quality Gates); [AGENTS.md](../../../AGENTS.md) (safety rules, SDD rules); [REQUIREMENTS_METHOD_AND_GOVERNANCE.md](../../system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) §2.3 pitch template, §2.4 slice header, §3 change approval |
 | Governs | How UX-UI design choices are explored, decided, locked, traced and accepted inside the project's SDD (Spec Kit) lifecycle |
 | Does not govern | Architecture decisions (ADRs in [DECISIONS/](./DECISIONS/)); product requirements ([PRODUCT_SPECIFICATION.md](../../system/PRODUCT_SPECIFICATION.md), the design source of truth) |
 

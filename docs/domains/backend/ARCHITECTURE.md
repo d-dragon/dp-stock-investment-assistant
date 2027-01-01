@@ -19,7 +19,7 @@
 | Status | M-002 targeted architecture baseline — current boundaries plus M-002 architectural commitments; post-M-002 capabilities remain labelled `[Target]`/`[Future]` |
 | Baseline | `features/m002-data-hub-ingestion @ c916b2b` |
 | Owners | Backend domain maintainer; architectural decisions ratified by Product Owner |
-| Standards stance | Aligned to ISO/IEC/IEEE 42010, arc42 §5 L2, and C4 Model (L2–L3) per [methodology](../../study-hub/project-documentation-and-specification-methodology.md) §5.5, §9.2–§9.3 |
+| Standards stance | Aligned to ISO/IEC/IEEE 42010, arc42 §5 L2, and C4 Model (L2–L3) per [Documentation Methodology](../../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#21-standards-stance--arc42--c4-mapping) (§2.1, §4–§5) |
 
 ### 1.1 Stakeholders, Concerns, and Authority Boundaries
 

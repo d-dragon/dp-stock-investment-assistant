@@ -10,12 +10,12 @@
       "updated_at": "2026-05-04T03:20:00.436577+00:00"
     },
     "sdd-feature-delivery": {
-      "name": "SDD Feature Delivery Workflow",
-      "version": "1.0.0",
-      "description": "Project-owned governed feature delivery workflow with context grounding, sync gates, scope tests, and verification closeout.",
+      "name": "SDD Pitch-to-Completed Feature Delivery Workflow",
+      "version": "2.0.0",
+      "description": "End-to-end governed Pitch + Slice delivery workflow with deterministic intake, Principle VIII DDR checks, configurable autonomy gates, bounded self-heal retry loops, hard scope-isolation enforcement, and native cross-vendor verification.",
       "source": "local",
       "installed_at": "2026-07-07T00:00:00+00:00",
-      "updated_at": "2026-07-07T00:00:00+00:00"
+      "updated_at": "2026-12-31T00:00:00+00:00"
     },
     "speckit-companion": {
       "name": "SpecKit Companion",

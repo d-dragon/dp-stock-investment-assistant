@@ -7,20 +7,23 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 
 ## Project ownership
 - **Product Owner for this project scope: Phan Duy.** Long-lived product docs name the Product Owner role; this file is the bot rulebook and names Phan explicitly as that Product Owner.
+- **Regular agent pool:** Antigravity, Claude Code (`CLAUDE.md`), and Grok Build, plus GitHub Copilot (`.github/copilot-instructions.md`). All agents follow this file as the single root rulebook.
 
-## Lead agent live memory
-- The lead agent's live working memory is `.agents/memory/lead.md` at the repository root. Load it on demand at the start of development work on a working branch, re-check volatile facts against the repo, and update the file after the work. It is not a requirement, design or governance authority and never overrides this file, the constitution or the docs.
-- If the working branch predates that file, read the fallback copy at `C:\Users\Dell 7470\Documents\dphan\wt-lead-agent-memory\.agents\memory\lead.md`.
+## Live agent memory (`.agents/memory/`)
+- Load on demand at the start of development work on a working branch:
+  1. `.agents/memory/state.yaml` — script-generated volatile state (branch, HEAD, live doc versions, active specs + next phase, pitch ranking). Refresh via `python scripts/agent_state.py`; never hand-edit.
+  2. `.agents/memory/knowledge.md` — durable product ontology, zones, lifecycle, milestones, and requirement invariants. Re-check against authoritative docs before acting and update when durable facts change.
+  3. `.agents/memory/gotchas.md` — short `symptom → rule → check` traps.
+- Live memory is never a requirement, design, or governance authority and never overrides this file, `.specify/memory/constitution.md`, or `docs/`.
 
 ## Safety rules (read first)
 - **Default: edit in a named worktree.** The primary worktree may contain uncommitted changes, so agent edits MUST use a named git worktree on the assigned branch unless owner (Phan) explicitly requests and authorizes editing the primary worktree for the current task.
 - **Explicit primary-worktree exception:** When Phan gives that authorization, the agent MAY edit only the requested files in the primary worktree. Before writing, inspect `git status` and the target-file diff; preserve all pre-existing changes and do not stage or modify unrelated files. This exception does not override the assigned-branch rule or the prohibition on touching `main`/`master`.
-- Agent edits go in named worktrees on the assigned branch by default; the explicit current-task exception above applies when Phan requests and authorizes it.
 - **No commits, pushes, PRs or branch deletions without Phan's explicit approval** given for that action.
 - **Never touch `main`/`master`.** Work only on the branch Phan assigns for the task; if none is named, ask before writing.
 - Don't stage unrelated changes. In particular, leave the existing `.github/prompts` deletions out unless Phan asks for them.
 - Keep secrets out of code, logs and output. `.env` is local only; use `.env.example` for keys.
-- Before committing, run the relevant tests and `git diff --check`.
+- Before closing a phase or asking to commit, run `python scripts/agent_check.py --scope <backend|frontend|docs|spec|all>` (and `git diff --check`).
 
 ## Repo map
 | Path | Contents |
@@ -30,11 +33,14 @@ Layering is **routes → services → repositories → DB**, with dependencies w
 | `tests/` | pytest suite |
 | `config/` | `config.yaml` plus `config.{APP_ENV}.yaml` overlays |
 | `IaC/` | Docker, Kubernetes/Helm, Terraform, CI/CD |
-| `docs/` | Long-lived requirements, architecture, ADRs, technical design and policy |
-| `specs/` | Delivery-scoped Spec Kit feature artifacts (`spec.md`, `plan.md`, `tasks.md`), plus `specs/spec-traceability.yaml` (traceability manifest; its `pitch-trace` block is script-generated) |
-| `.specify/` | Spec Kit runtime: templates, extensions, scripts, and `memory/constitution.md` |
-| `.github/instructions/` | Scoped coding rules (see below) |
-| `.agents/skills/` | Agent skills (see below) |
+| `docs/` | Long-lived requirements, architecture, ADRs, technical design, OpenAPI (`docs/openapi.yaml`), and policy |
+| `specs/` | Pitches (`specs/pitches/`), Spec Kit feature slices (`spec.md`, `plan.md`, `tasks.md`, `review.md`, `handoff.md`), `specs/FIX_LOG.md`, and `specs/spec-traceability.yaml` |
+| `.specify/` | Spec Kit runtime: templates, extensions, scripts, and `memory/constitution.md` (`.specify/memory/architecture*.md` are derived/non-authoritative) |
+| `.agents/workflows/` | One-page SDD phase cards, Skill Router (`SKILL_ROUTER.md`), Pitch-to-Completed playbook (`deliver-pitch.md`), and Fix-lane workflow (`lane-fix.md`) |
+| `.agents/skills/` | Spec Kit CLI-managed skills (`specify integration` / `specify extension`) — **never hand-edit** `.agents/skills/`, `.github/skills/`, or `.grok/skills/` |
+| `tools/speckit-extensions/` | Project-owned local Spec Kit extensions (e.g. `dp-sdd`, installed via `specify extension add --dev`) |
+| `.agents/memory/` | `knowledge.md` (durable), `state.yaml` (generated), `gotchas.md` (lessons) |
+| `.github/instructions/` | Path-scoped coding conventions (read matching file before editing) |
 
 ## Frontend target stack
 
@@ -48,90 +54,75 @@ Before writing or changing frontend code, open the documents that govern that ch
 
 When the code and those documents disagree, follow the documents. Do not extend the divergent pattern. Stop when the task would break an Accepted ADR or a Target rule, and name the document that blocks it. Leave Accepted ADRs, DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` unchanged unless the task says to edit them.
 
-- Vite and Vitest.
-- `VITE_*` environment variables only.
-- No `socket.io-client`, WebSocket, or EventSource.
-- `fetch` only inside `platform/api` and `platform/stream`.
+- Vite and Vitest (`VITE_*` environment variables only).
+- No `socket.io-client`, WebSocket, or EventSource. `fetch` stays only inside `platform/api` and `platform/stream`.
 - Module folders are `features/` and `platform/`. The shell is `app/` and shared UI is `design-system/`.
-- The wide Research Sandbox (spec 006, 1440 px and wider) is `app/layout/DockedWorkbench` plus `features/canvas`. Prices go through `platform/chart` `ChartEngine`. `frontend/design-lab` is the reference. Product code does not import it.
-- Lint rules 1–3, as B1 enables them: dependency direction `app` → `features` → `platform` / `design-system`; no sibling-feature or deep imports; only `platform` talks to the Backend.
+- The wide Research Sandbox (spec 006, 1440 px and wider) is `app/layout/DockedWorkbench` plus `features/canvas`. Prices go through `platform/chart` `ChartEngine`. `frontend/design-lab` is the reference; product code does not import it.
+- Lint rules 1–3: dependency direction `app` → `features` → `platform` / `design-system`; no sibling-feature or deep imports; only `platform` talks to the Backend.
 
 Do not recommend Create React App, Jest, `REACT_APP_*`, or Socket.IO.
 
 ## Setup & commands (Windows / PowerShell)
 ```powershell
-python -m venv venv; venv\Scripts\Activate.ps1; pip install -r requirements.txt   # Python 3.10+
+python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt  # Python 3.10+
 docker-compose up -d mongodb redis          # Windows may need docker-compose.override.yml (27034:27017)
 python src\data\migration\db_setup.py       # schema, collections, indexes
 python src\main.py --mode web               # API on :5000
-cd frontend; npm install; npm run dev          # Vite UI
+cd frontend; npm ci; npm run dev            # Vite UI (Node >=26.13.0)
 ```
-**Backend tests**
+**Verification & done gates**
 ```powershell
-$env:PYTHONPATH = "$PWD\src"
-pytest -v                                     # all tests
-pytest tests/test_agent.py -v; pytest -k "test_health" -v
-pytest -m "not performance and not slow"      # fast loop (markers in pytest.ini)
-pytest tests/ --cov=src --cov-fail-under=56 -q  # coverage non-regression gate (NFR-6.1.3)
+python scripts/agent_check.py --scope all     # unified done gate (anchors, Mermaid, spec front matter, frontend rules, sync gate, state)
+.\scripts\agent_check.ps1 -Scope spec         # PowerShell wrapper (-Scope backend|frontend|docs|spec|all)
+python scripts/sync_spec_status.py --gate     # spec traceability gate (also enforced in CI)
+python scripts/agent_state.py                 # regenerate .agents/memory/state.yaml
+$env:PYTHONPATH = "$PWD\src"; pytest -m "not performance and not slow"  # fast backend test loop
+$env:PYTHONPATH = "$PWD\src"; pytest tests/ --cov=src --cov-fail-under=56 -q  # coverage gate (SNR-6.1.3)
+cd frontend; npm test; npm run lint; npm run build                      # Vitest, ESLint, Vite build
 ```
-**Frontend:** Vite and Vitest (`npx vitest run`, `npm run build`). Environment variables are `VITE_*` only. `fetch` stays inside `platform/api` and `platform/stream`.
-**Spec traceability gate:** `python scripts/sync_spec_status.py --gate` (CI runs the same check in `.github/workflows/spec-trace.yml` and fails if regenerated files differ from the commit).
-**Python lint/format:** none is configured. Follow PEP 8 and don't add tools without asking.
+**Python lint/format:** none beyond `scripts/agent_check.py`. Follow PEP 8 and don't add third-party tools without asking Phan.
 
-## Coding conventions (distilled; the scoped files are the authority)
+## Coding conventions (distilled; scoped files in `.github/instructions/` are the authority)
 - Use absolute imports from the `src` root, ordered stdlib → third-party → local. Avoid circular imports.
 - Give public APIs and contracts type hints or TS interfaces. Comments explain *why*.
-- Extend rather than mutate: add new modules and register them in factories. Prefer composition, except for the established bases `BaseService`, `MongoGenericRepository` and `CacheBackend`.
+- Extend rather than mutate: add new modules and register them in factories. Prefer composition, except for established bases `BaseService`, `MongoGenericRepository`, and `CacheBackend`.
 - All data access goes through `src/data/repositories/`. Use `db.command("listCollections")`, not `list_collection_names()`.
 - Config load order: base YAML → `config.{APP_ENV}.yaml` → env vars → Key Vault. Respect `CONFIG_ENV_OVERRIDE_MODE`.
 - The API returns JSON with standard status codes. Use one blueprint per domain. SSE uses `Response` + `stream_with_context`.
-- Use structured logging, never `print`. Don't fail silently. Degrade gracefully, for example with model fallbacks.
-- Tests mock the network, LLMs and DBs. Test behaviour, not implementation. A change isn't done until the tests are green.
+- Use structured logging, never `print`. Don't fail silently. Degrade gracefully (e.g., model fallbacks).
+- Tests mock the network, LLMs, and DBs. Test behaviour, not implementation. A change isn't done until relevant tests and `agent_check.py` are green.
 
-## Scoped instructions: read the matching file before editing
-| File (`.github/instructions/`) | Applies to |
+## Scoped instructions & skills (load on demand, don't copy)
+| Scoped instruction (`.github/instructions/`) | Applies to |
 |---|---|
-| `architecture.instructions.md` | `**` |
+| `architecture.instructions.md` | `**` *(note: SSE superseded Socket.IO for Frontend per SR-5.2.x)* |
 | `backend-python.instructions.md`, `langchain-python.instructions.md` | `**/*.py` |
-| `frontend-react.instructions.md` | `frontend/**` |
+| `frontend-react.instructions.md` (and `frontend/AGENTS.md`) | `frontend/**` |
 | `testing.instructions.md` | `tests/**` |
 | `infrastructure-deployment.instructions.md` | `IaC/**` |
 | `documentation-and-specification.instructions.md` | `docs/**`, `specs/**`, instruction files |
 
-Repo-wide fallback: `.github/copilot-instructions.md`.
+- **Skill router & Spec Kit upgrade hygiene:** open `.agents/workflows/SKILL_ROUTER.md` to pick the 1–3 canonical commands/skills for your phase and avoid duplicate aliases. Never hand-edit `.agents/skills/`, `.github/skills/`, or `.grok/skills/` — customize Spec Kit via `.specify/templates/overrides/`, local extensions (`tools/speckit-extensions/`, `specify extension add --dev`), `.specify/workflows/`, and `specify extension disable <id>`.
+- **Approval-gated commands:** never run `speckit.git.commit`, `speckit.git.initialize`, `speckit.git.feature`, or `speckit.taskstoissues` without Phan's explicit approval (`git` extension is disabled natively via `specify extension disable git`).
 
-## Skills (`.agents/skills/<name>/SKILL.md`): load on demand, don't copy
-- `research-to-architecture-adr`: architecture options, ADRs, ADR index, consistency reviews.
-- `technical-design-manager`: keeps domain `TECHNICAL_DESIGN.md` in sync with specs and code.
-- `storybook-design-reference`: open the live story a pitch design row names before specify or UI work. Product code does not import `frontend/design-lab`.
-- `commit-message-storyteller`: commit messages that explain *why*.
-- `speckit-*`: the Spec Kit lifecycle (specify, clarify, plan, tasks, analyze, implement, verify-run, verify-tasks, doc-sync-gate) plus the architecture-guard, security-review, companion and harness extensions.
-- Don't use `speckit-git-commit`, `speckit-git-initialize` or `speckit-taskstoissues` without Phan's approval, because they commit or create issues.
+## Spec-Driven Development (Spec Kit) — Lanes & Core Rules
 
-## Spec-Driven Development (Spec Kit)
-1. Follow the flow `specify → clarify → plan → tasks → analyze → implement → verify`. Artifacts go in `specs/<feature>/`, governed by `.specify/memory/constitution.md`.
-2. After spec→plan and plan→tasks, run the quality-gate cycle: consistency check → fix by severity → verify → sync long-lived docs.
-3. Promote content to `docs/` only after the implementation is verified. Update the smallest owning doc and `specs/spec-traceability.yaml` together.
-4. Traceability is ID-based and the child names its parent. A roadmap spec's `spec.md` front matter lists `pitch`, `slices`, `rows` and `deferred_rows` (convention in `specs/pitches/README.md`, "Traceability IDs"). Tag tasks with the row IDs they deliver, and put row IDs in test names. Never hand-edit reverse links.
-5. Run the doc-sync gate (`speckit.doc-sync.gate`) after plan, implement and verify. It regenerates `specs/spec-sync-status.md`, the agent and system SRS reverse reports (`docs/domains/agent/SRS_SPEC_TRACEABILITY.md`, `docs/system/SRS_SPEC_TRACEABILITY.md`) and the `pitch-trace` block. It fails on a must-have row with no spec, a link to a nonexistent row ID, or a spec Status that differs from the derived status. Rows moved to a later Milestone are deferred, not orphans. The same run lists which spec delivers each pitch slice (`slice_delivery`, and the "Pitch delivery" table in `specs/spec-sync-status.md`). An unclaimed slice is a warning, and a claim on a slice the pitch doesn't have fails the gate. Commit the regenerated files with the change.
-6. Each spec is registered under `features:` by the Traceability Manager. Set `srs_mapping.srs` to `system` or `agent`, with `baseline_version` equal to that SRS's version in `srs_documents`. An unmapped spec is excluded from the gate until it is mapped.
-7. Keep sessions compact between phases. Full method: `docs/spec-driven development (SDD)/spec-kit HOW-TO.md`.
-8. Pre-spec design rows (`Sn-Dk`, Tier `D`, marked "proposed (pre-spec)", never "deferred" unless the row actually moves) are explored through the UX-UI design workflow before `speckit.specify`. Constitution Principle VIII governs that loop. The slice spec lists each claimed row in `rows:` and may add `ddr: [DDR-nnn]` (additive; the gate checks `rows:`). A DDR records a design choice and is not a requirement source. Code and specs do not depend on Figma. DESIGN_LOCK, DESIGN_SYSTEM, and `tokens/source` change at D9 after verification, or earlier only under a Product Owner-approved plan. The rglob sort fix (DWF-005) is in branch history before any test named with a row ID. Before specify or UI work on a claimed design row, open the live story the pitch names and its source. `frontend/design-lab` is the reference. Product code does not import it. The scope table, the story that stays, a withdrawn task with no checkbox, and the browser pass against the story-parity list are the Principle VIII design-reference gate. Update a pitch from the sync gate and the corrected spec after verify. Do not copy an in-progress reading back into the pitch during specify or implement.
+Pick the lane matching the task and open its workflow card in `.agents/workflows/` before editing:
 
-## Docs map (authority order: product/system → architecture → ADRs → domain design)
-- Product: `docs/system/PRODUCT_SPECIFICATION.md`, `CONCEPTUAL_IA_MAP.md`, `USER_JOURNEYS_WITH_WIREFRAMES.md`, `SYSTEM_REQUIREMENTS_SPECIFICATION.md`, `REQUIREMENTS_METHOD_AND_GOVERNANCE.md`
-- Naming: "Product" means the Product Definition and Specification (`docs/system/PRODUCT_SPECIFICATION.md`), whose roadmap defines Milestones `M-nnn`. "Spec" or "spec" means only a spec-kit `spec.md`.
-- Architecture: `docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md`, `RUNTIME_AND_INTEGRATION_FLOWS.md`
-- ADRs, in `docs/architecture/DECISIONS/`:
-  - ADR-SYS-001 Identity & per-user isolation (Accepted in part)
-  - ADR-SYS-002 Decision gate (Proposed)
-  - ADR-SYS-003 Backend modular monolith (Proposed)
-  - ADR-SYS-004 Data pipeline & records (Accepted)
-  - ADR-SYS-005 External AI agent access (Proposed)
-- Domain design: `docs/domains/{agent,backend,data,frontend}/TECHNICAL_DESIGN.md`, plus the agent SRS
-- Frontend structure, ahead of local `frontend/` patterns: `docs/domains/frontend/ARCHITECTURE.md`, `docs/domains/frontend/DECISIONS/`, then `docs/domains/frontend/TECHNICAL_DESIGN.md`
-- UX-UI design: `docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md` (steps D1–D9) and `docs/domains/frontend/design-decisions/` (DDR index, DWF decision record, design gap backlog)
-- Operations/testing: `docs/operations/OPERATIONS_AND_RELEASE_POLICY.md`, `docs/testing/VERIFICATION_AND_TRACEABILITY_STRATEGY.md`
-- Treat research, proposals and benchmarks (`docs/research/`, `docs/study-hub/`, `*_PROPOSAL*`) as non-authoritative input.
+| Lane / Phase | When to use | Workflow card |
+|---|---|---|
+| **End-to-End Pitch Delivery** | Deliver a pitch + slice(s) from intake to Verified & Synced (`speckit.dp-sdd.deliver` in-chat or `specify workflow run sdd-feature-delivery` headless) | `.agents/workflows/deliver-pitch.md` |
+| **Fix lane** | Bug/typo/test/tooling fix with **no** SRS requirement, contract (`openapi.yaml`), ADR, or UX design-row (`Sn-Dk`) impact | `.agents/workflows/lane-fix.md` (+ log line in `specs/FIX_LOG.md`) |
+| **1. Specify** | New or updated feature slice spec (`specs/<feature>/spec.md`) | `.agents/workflows/phase-specify.md` |
+| **2. Clarify & Plan** | Resolve ambiguities and produce `plan.md` | `.agents/workflows/phase-clarify-plan.md` |
+| **3. Tasks & Analyze** | Generate `tasks.md`, run `analyze`, and run cross-vendor `fleet.review` | `.agents/workflows/phase-tasks-analyze.md` |
+| **4. Implement** | Execute `tasks.md` with offline tests | `.agents/workflows/phase-implement.md` |
+| **5. Verify** | Cross-vendor `verify-tasks.run` + `verify.run` (`review.md` + `.verify-done`) | `.agents/workflows/phase-verify.md` |
+| **6. Sync & Promote** | Update `spec-traceability.yaml`, run `sync_spec_status.py --gate`, promote to `docs/` | `.agents/workflows/phase-sync.md` |
 
-
+### Core SDD invariants
+1. **Authority & naming:** Authority order is `Tier 1: Product & System SRS` → `Tier 2: Constitution (.specify/memory/constitution.md), Documentation Methodology, Requirements Governance & SDD Operating Guide (docs/system/)` → `Tier 3: System Architecture & Accepted ADRs` → `Tier 4: Domain TECHNICAL_DESIGN & openapi.yaml` (full map in `.agents/workflows/README.md#authority-docs-map`; Constitution prevails on principle conflicts). "Product" means `docs/system/PRODUCT_SPECIFICATION.md` (Milestones `M-nnn`); "spec" means only a Spec Kit `spec.md`. Research/proposals (`docs/research/`, `docs/study-hub/`, `*_PROPOSAL*`) are non-authoritative.
+2. **Anchor precision & traceability:** Every `docs/` reference in `specs/` artifacts MUST include a section-level `#anchor` (unless a recorded deferral applies). Children name parents: roadmap `spec.md` front matter lists `pitch`, `slices`, `rows`, `deferred_rows` (and optional `ddr`); tasks and test names include delivered row IDs; reverse links are generated by `python scripts/sync_spec_status.py --gate` and never hand-edited.
+3. **Handoff & session compaction:** Keep sessions compact between phases (`/compact`). Record phase completion, gate output, open questions, writer vendor/model, and next command in `specs/<feature>/handoff.md` (template: `.agents/workflows/handoff-template.md`) so any vendor can resume cleanly without chat history.
+4. **Cross-vendor review (mandatory):** The agent vendor that writes the plan/tasks or implementation MUST NOT be the sole reviewer for `speckit.fleet.review` or `speckit.verify.run` (e.g., Claude writes → Antigravity or Grok verifies). Record both writer and reviewer vendor/model in `specs/<feature>/review.md`.
+5. **UX-UI Principle VIII design-reference gate:** Pre-spec design rows (`Sn-Dk`, Tier `D`, marked `proposed (pre-spec)`) go through the UX-UI workflow (`docs/domains/frontend/UX_UI_DESIGN_WORKFLOW.md`) before `specify`. Before writing a spec or UI for a claimed design row, run `storybook-design-reference` to open the live story in `frontend/design-lab` and its source. Keep the story in the catalogue, rebuild in `frontend/src` without importing `design-lab`, write a complete scope table in `spec.md`, turn withdrawn tasks into history notes with **no checkbox**, record one browser pass against the story-parity list in `review.md`, keep `DESIGN_LOCK` / `DESIGN_SYSTEM` / `tokens/source` untouched until D9, and update pitch progress only after `verify` and the sync gate.

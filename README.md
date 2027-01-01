@@ -167,7 +167,7 @@ flowchart TB
         MKT["Financial Data Feeds\n(Vietnam & Global Market Feeds)"]
     end
 
-    FE <-->|REST API / SSE Streaming / Socket.IO| API
+    FE <-->|REST API / SSE Streaming| API
     API <-->|Service Layer & Context DI| AGENT
     AGENT <-->|ModelClientFactory / Fallback| LLM
     AGENT <-->|Tool Gateway & Normalization| MKT
@@ -181,7 +181,7 @@ flowchart TB
 
 For detailed structural specifications, component designs, and deployment models, consult the authoritative architecture documentation:
 
-- 🏛️ **[System Overview & Boundaries](docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md)** (draft) — arc42 §3, §4, §5 Level 1 system building blocks and container scopes, logical layers, security (identity and access), risks and decision index.
+- 🏛️ **[System Overview & Boundaries](docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md)** — arc42 §3, §4, §5 Level 1 system building blocks and container scopes, logical layers, security (identity and access), risks and decision index.
 - 📜 **[Architecture Decisions](docs/architecture/DECISIONS/)** — ADR-SYS-001 Identity and per-user isolation (accepted in part: Auth0), ADR-SYS-002 Decision gate (proposed), ADR-SYS-003 Backend modular monolith (proposed), ADR-SYS-004 Data pipeline and records (accepted: ELT), ADR-SYS-005 External AI agent access (proposed).
 - 🔄 **[Runtime & Integration Flows](docs/architecture/RUNTIME_AND_INTEGRATION_FLOWS.md)** — arc42 §6 dynamic sequence flows, streaming chat, and tool execution lifecycles.
 - ☁️ **Deployment & Cloud Infrastructure** _(planned)_ — arc42 §7 Docker, Kubernetes/Helm, and Azure AKS/ACR infrastructure.
@@ -423,7 +423,7 @@ Documentation is structured across **4 authoritative directories** aligned with 
 
 | Directory | Standard / Authority | Purpose & Lifecycle Role | Key Artifacts |
 |---|---|---|---|
-| **`docs/system/`** | ISO 29148 / ISO 25010 | Authoritative System Requirements Specification (SRS) baseline; cross-domain functional and quality requirements. | [Product](docs/system/PRODUCT_SPECIFICATION.md)<br>[System SRS](docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)<br>[Method & Governance](docs/system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md) |
+| **`docs/system/`** | ISO 29148 / ISO 25010 / Tier 1–2 | Authoritative Product, System SRS baseline, and Tier 2 methodology & SDD operating standards. | [Product](docs/system/PRODUCT_SPECIFICATION.md)<br>[System SRS](docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md)<br>[Doc Methodology](docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md)<br>[Requirements Governance](docs/system/REQUIREMENTS_METHOD_AND_GOVERNANCE.md)<br>[SDD Operating Guide](docs/system/SDD_AND_SPECKIT_OPERATING_GUIDE.md) |
 | **`docs/architecture/`** | arc42 / C4 Model / ISO 42010 | Long-lived system architecture views, deployment topology, cross-cutting mechanisms, risks, and ADRs. | [System Overview](docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md)<br>Deployment & Infra _(planned)_<br>[Cross-Cutting Concepts](docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md#47-cross-cutting-concepts)<br>[Risks & Debt](docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md#48-risks)<br>[ADRs](docs/architecture/DECISIONS/) |
 | **`docs/domains/`** | Domain-Driven Design (DDD) | Bounded context technical designs, component internals (C4 Level 3), and subordinate domain SRS documents. | [Agent Architecture](docs/domains/agent/ARCHITECTURE_DESIGN.md)<br>[Backend Design](docs/domains/backend/TECHNICAL_DESIGN.md)<br>[Frontend Architecture](docs/domains/frontend/ARCHITECTURE.md)<br>[Data Policy](docs/domains/data/POLICY_AND_CONSTRAINTS.md) |
 | **`specs/`** | Spec Kit Feature Deltas | Pitches (one bet on a Milestone each), delivery-scoped feature specifications (slices), implementation plans, user-story tasks, verification reports, and RTM manifest. | [Pitches & Ranking](specs/pitches/README.md)<br>[Traceability Manifest](specs/spec-traceability.yaml)<br>[Forward Sync Report](specs/spec-sync-status.md)<br>[Feature Specs](specs/) |
@@ -463,15 +463,15 @@ The platform enforces a closed-loop engineering discipline connecting high-level
    - Architectural Decisions ➔ [`docs/architecture/DECISIONS/`](docs/architecture/DECISIONS/) (arc42 §9 / ADRs)
    - API Contracts ➔ [`docs/openapi.yaml`](docs/openapi.yaml) (Golden Rule 9)
 
-📖 *For the complete 18-step SDD lifecycle, CLI commands, persistence rules, and troubleshooting, see the authoritative guide: **[`docs/spec-driven development (SDD)/spec-kit HOW-TO.md`](docs/spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md)**.*
+📖 *For change lanes (Fix Lane vs Full SDD), Dual-Mode Pitch Delivery (`speckit.dp-sdd.deliver` + `sdd-feature-delivery` v2.0.0), cross-vendor verification, and persistence policy, see the authoritative **[SDD & Spec Kit Operating Guide](docs/system/SDD_AND_SPECKIT_OPERATING_GUIDE.md)** (CLI commands & troubleshooting: [`.agents/workflows/SPECKIT_CLI_RUNBOOK.md`](.agents/workflows/SPECKIT_CLI_RUNBOOK.md)).*
 
 ### 4.4 Master Navigation & Document Directory
 
-- 📘 **[Project Documentation & Specification Methodology](docs/study-hub/project-documentation-and-specification-methodology.md)** — Tripartite architecture framework (ISO 42010, arc42, C4, ISO 25010) and document boundary rules.
-- 🛠️ **[Spec Kit SDD HOW-TO Guide](docs/spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md)** — Comprehensive 18-step SDD execution manual, CLI flags, and troubleshooting.
+- 📘 **[Documentation & Specification Methodology](docs/system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md)** — Authoritative Tier 2 standard for ISO 42010, arc42, C4, ISO 25010, Canonical Glossary, boundary matrix, upward promotion, and diagram rules.
+- 🛠️ **[SDD & Spec Kit Operating Guide](docs/system/SDD_AND_SPECKIT_OPERATING_GUIDE.md)** — Authoritative Tier 2 standard for change lanes, Dual-Mode Pitch Delivery, cross-vendor verification, status taxonomy, and Spec Kit `1.5.1` upgrade-safe governance.
 - 📋 **[Public API OpenAPI 3.0 Contract](docs/openapi.yaml)** — Authoritative machine-readable REST API contract.
 - 🛡️ **[Project Constitution & Quality Rules](.specify/memory/constitution.md)** — Non-negotiable architectural principles, memory boundaries, and golden rules.
-- 🤖 **[AI Coding Agent Instructions](.github/copilot-instructions.md)** — Repository conventions, import rules, and domain guides in [`.github/instructions/`](.github/instructions/).
+- 🤖 **[AI Coding Agent Rulebook (`AGENTS.md`)](AGENTS.md)** — Canonical repository rules, workflow cards & CLI runbook (`.agents/workflows/`), scoped conventions (`.github/instructions/`), and vendor shims (`CLAUDE.md`, `.github/copilot-instructions.md`).
 
 ---
 
@@ -484,7 +484,7 @@ The project employs a multi-tiered testing and verification strategy designed fo
 | Testing Level | Scope & Target Capabilities | Tooling & Frameworks | Key Test Paths / Guides |
 |---|---|---|---|
 | **Unit & Mock Testing** | Core business logic, prompt compilers, tool descriptors, and data utilities | `pytest`, `pytest-mock`, `unittest.mock` | `tests/unit/`, `tests/fixtures/` |
-| **API & Contract Testing** | REST endpoints, SSE chat streaming, Socket.IO events, and schema compliance | `pytest`, `FlaskClient`, `schemathesis` | `tests/api/`, [API Tests Runbook](tests/API%20tests.md) |
+| **API & Contract Testing** | REST endpoints, SSE chat streaming, and schema compliance | `pytest`, `FlaskClient`, `schemathesis` | `tests/api/`, [API Tests Runbook](tests/API%20tests.md) |
 | **Service & Repository Integration** | Layered DI wiring, MongoDB schema validation, and Redis cache failovers | `pytest`, in-memory stubs | `tests/integration/`, `tests/helpers/` |
 | **AI Agent & Tool Verification** | Agent reasoning flow, symbol normalization, market tools, and STM memory | `pytest`, stubs, LangSmith traces | `tests/test_tools.py`, `tests/test_agent_memory.py` |
 | **Frontend Component Testing** | React components, UI state hooks, streaming handlers, and DOM assertions | `Vitest`, `React Testing Library` | `frontend/src/**/*.test.tsx` |
@@ -544,7 +544,7 @@ The platform's verified milestones and implemented capabilities are categorized 
 │ Core API & Services    │ MongoDB Migrations     │ [Verified] (src/data/migration)      │
 │ Core API & Services    │ Redis Caching Backend  │ [Verified] (src/utils/cache.py)      │
 │ Frontend Experience    │ React TypeScript SPA   │ [Verified] (frontend/src)            │
-│ Frontend Experience    │ Real-Time SSE/Sockets  │ [Verified] (Chat & Streaming)        │
+│ Frontend Experience    │ Real-Time SSE Stream   │ [Verified] (Chat & Streaming)        │
 │ Frontend Experience    │ Model Switcher UI      │ [Verified] (Config & Model Selection)│
 │ Infrastructure & IaC   │ Docker 3-Container Topo│ [Verified] (IaC/Dockerfile.*)        │
 │ Infrastructure & IaC   │ Kubernetes Helm Chart  │ [Verified] (IaC/helm/dp-stock)       │

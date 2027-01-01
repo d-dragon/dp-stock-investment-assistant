@@ -4,6 +4,12 @@ const tseslint = require('typescript-eslint')
 const directionMessage =
   'Dependency direction is app → features → platform / design-system.'
 
+const designLabPattern = {
+  group: ['**/design-lab/**', '**/design-lab', 'design-lab/**'],
+  message:
+    'frontend/design-lab is a reference catalogue (Principle VIII). Product code under src/ must not import it.',
+}
+
 const parserBlock = {
   languageOptions: {
     parser: tseslint.parser,
@@ -25,6 +31,12 @@ module.exports = [
     settings: { react: { version: '18.3' } },
     rules: {
       'react/no-danger': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [designLabPattern],
+        },
+      ],
     },
   },
   {
@@ -101,6 +113,7 @@ module.exports = [
               message: 'Import chart.js only from platform/stat-chart.',
             },
           ],
+          patterns: [designLabPattern],
         },
       ],
       'no-restricted-syntax': [
@@ -159,6 +172,7 @@ module.exports = [
             },
           ],
           patterns: [
+            designLabPattern,
             {
               group: ['**/features/**', '**/app/**'],
               message: directionMessage,
@@ -193,6 +207,7 @@ module.exports = [
             },
           ],
           patterns: [
+            designLabPattern,
             {
               group: [
                 '**/app/**',
@@ -242,6 +257,7 @@ module.exports = [
               message: 'Import chart.js only from platform/stat-chart.',
             },
           ],
+          patterns: [designLabPattern],
         },
       ],
     },
@@ -290,6 +306,7 @@ module.exports = [
             },
           ],
           patterns: [
+            designLabPattern,
             {
               group: ['**/features/**', '**/app/**'],
               message: directionMessage,
@@ -581,6 +598,17 @@ module.exports = [
               message: 'Do not import legacy src/components.',
             },
           ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['eslint-fixtures/p8-design-lab-import.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [designLabPattern],
         },
       ],
     },

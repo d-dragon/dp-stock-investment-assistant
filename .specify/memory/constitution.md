@@ -1,20 +1,29 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version Change: 2.8.0 -> 2.9.0 (MINOR)
-Bump Rationale: Principle VIII gains a design-reference gate. The live story
-  the pitch names is opened before specify or UI work. The catalogue keeps that
-  story. Product code does not import frontend/design-lab. Specify writes a
-  scope table and stops if a claimed pitch row has no line. A withdrawn task is
-  a history note with no checkbox. A design slice verified after this amendment
-  records one browser pass against a story-parity list. Pitch progress is taken
-  from the gate and the corrected spec after verify. Principles I-VII are
-  unchanged. 2.8.0 remains the amendment that introduced Principle VIII. This
-  is expanded guidance on that principle, not a redefinition, so the bump is
-  MINOR.
+Version Change: 2.9.0 -> 2.10.0 (MINOR)
+Bump Rationale: Aligns WebSocket and Socket.IO wording with Master System SRS
+  (SR-5.1.2 active HTTPS + fetch-based SSE; SR-5.2.1/SR-5.2.2 Superseded) and
+  Accepted Frontend Architecture (ADR-FRONTEND-002, AGENTS.md). Clarifies that
+  WebSocket/Socket.IO client transport is superseded and MUST NOT be introduced
+  on Frontend surfaces, while keeping retained legacy backend handler governance
+  explicit until retired (preserving historical IR-3.11 references). 2.9.0
+  remains the amendment that added the Principle VIII design-reference gate.
 
 Modified Principles:
-- VIII. UX-UI Design Feeds Specs and Does Not Replace Them. The design-reference gate is added. The principle is not renamed. Principles I-VII keep their titles and rules.
+- V. Deterministic Tools and Contracted Interfaces. Replaces generic
+  "WebSocket events" contract phrasing with HTTPS + SSE (`SR-5.1.2`) and marks
+  legacy WebSocket/Socket.IO client transport (`SR-5.2.x`) Superseded for
+  Frontend surfaces. Principles I-IV and VI-VIII are unchanged.
+
+Modified Sections:
+- Architecture Current/Target Status Semantics (`Gap` bullet): clarifies legacy
+  backend Socket.IO handler retirement/parity cleanup under `SR-5.2.x`.
+- Structured Output Subsystem and Response Tool Governance (rule 6): marks
+  active REST SSE edges as primary and backend WebSocket handlers as retained
+  legacy surfaces until retired.
+- Architecture and Design Constraints: scopes immutable socket context objects
+  to retained legacy backend handlers.
 
 Added Sections:
 - None
@@ -23,41 +32,15 @@ Removed Sections:
 - None
 
 Template Consistency Check:
-- .specify/templates/plan-template.md: checked. The 2.8.0 Principle VIII gates
-  stay. 2.9.0 does not edit this hashed template.
-- .specify/templates/spec-template.md: checked. The 2.8.0 UX acceptance section
-  stays. 2.9.0 does not add a scope-table section to this hashed template.
-- .specify/templates/tasks-template.md: checked. The 2.8.0 DWF-005 and D9 lines
-  stay. 2.9.0 does not edit this hashed template.
-- .specify/templates/checklist-template.md: checked; no principle statements;
-  no structural change required
-- .specify/templates/agent-file-template.md: checked; no principle statements;
-  no structural change required
-- .specify/templates/constitution-template.md: checked; upstream skeleton;
-  the live constitution is .specify/memory/constitution.md
-- .specify/templates/commands/*.md: not present in this repository
-- AGENTS.md: item 8 cites Principle VIII and the design-reference gate.
-- frontend/AGENTS.md and .github/instructions/frontend-react.instructions.md:
-  cite Principle VIII and pair "do not import frontend/design-lab" with opening
-  the named story and its source before specify or UI work.
-- .github/instructions/documentation-and-specification.instructions.md:
-  the DDR boundary from 2.8.0 stays. Pitch progress points at the design-reference
-  gate: update the pitch from the gate and the corrected spec after verify.
-- specs/pitches/README.md: traceability rule 6 records the same pitch-progress gate.
-- Hashed skills, the companion preset commands, and
-  .specify/extensions/verify/commands/verify.md were not kept as copies of this
-  gate. An integration upgrade can replace them. The operational prompt is
-  .agents/skills/storybook-design-reference/SKILL.md.
+- .specify/templates/*.md: checked (zero WebSocket/Socket.IO references); no
+  hashed template edits required.
+- AGENTS.md, frontend/AGENTS.md, README.md, .github/copilot-instructions.md:
+  aligned to HTTPS + SSE (`SR-5.1.2`) with `SR-5.2.x` marked Superseded.
+- Hashed Spec Kit skills and companion preset commands: unchanged.
 
 Follow-up TODOs:
-- This amendment does not edit docs/**, DESIGN_LOCK, DESIGN_SYSTEM,
-  tokens/source, or Accepted ADRs. Those move at D9, or earlier only under a
-  Product Owner-approved plan that cites the DDR.
-- Governance section 2.3 and 2.4 wording stays in the workflow decision record.
-  REQUIREMENTS_METHOD_AND_GOVERNANCE.md is not edited here.
-- specs/003-agent-structured-outputs citations of Constitution v2.6.0 stay as
-  the version those artifacts were written against.
-- Feature plans written before 2.8.0 are not rewritten by this amendment.
+- Separate retirement/removal of any remaining legacy backend Socket.IO handlers
+  remains tracked under `SR-5.2.x` cleanup outside this amendment.
 - No commit in this change. Commit only with Product Owner approval.
 -->
 
@@ -142,8 +125,10 @@ extra token overhead) to act as direct output contract boundaries (`ADR-AGENT-00
 fetching, parsing, licensing, freshness, fallback, and health behavior MUST stay behind
 deterministic provider policies and adapters. Tool results MUST be normalized into typed,
 source-attributed, freshness-aware, warning-aware context before entering prompt assembly. Public
-interfaces such as REST endpoints, streaming responses, WebSocket events, and machine-readable
-contracts MUST remain explicit, version-aware, and synchronized with implementation. Provider-backed
+interfaces such as REST endpoints, HTTPS + SSE streaming responses (`SR-5.1.2`), and machine-readable
+contracts MUST remain explicit, version-aware, and synchronized with implementation (legacy
+WebSocket/Socket.IO client transport `SR-5.2.x` is Superseded and MUST NOT be introduced on
+Frontend surfaces). Provider-backed
 market-data tools MUST pass source-attribution, freshness, license-posture, cache, and
 degraded-state gates before production use, and visualization-only tools MUST remain outside
 canonical evidence paths unless governed policy explicitly admits them. Rationale: the project
@@ -416,9 +401,10 @@ gated`, `Target`, `Planned`, or `Gap`, but those labels are not interchangeable.
 - `Planned` applies to designed future behavior such as prompt guardrail middleware, future
   LTM/RAG, executable tool-contract schemas, broader prompt experiments, production
   observability controls, and provider licensing hardening.
-- `Gap` applies to known missing or unresolved behavior such as Socket.IO lifecycle parity,
-  mid-stream provider fallback, production provider licensing posture, and production-grade
-  observability controls.
+- `Gap` applies to known missing or unresolved behavior such as retirement or parity cleanup of
+  legacy backend Socket.IO handlers (`SR-5.2.x` Superseded by SSE `SR-5.1.2`), mid-stream
+  provider fallback, production provider licensing posture, and production-grade observability
+  controls.
 
 Feature verification, task completion, or a traceability status update MUST NOT by itself
 promote a target architecture concept to current. Promotion requires consistent implementation
@@ -589,9 +575,10 @@ fallback post-processing formatters, checkpointer state hygiene, and transport e
    `AC-10`) MUST be fulfilled on the factory-wrapped `create_agent` ReAct baseline (`SO.M1`) before custom
    compiled `StateGraph` nodes and in-graph self-repair loops (`SO.M2`) are promoted to current runtime
    behavior.
-6. **Transport Edge Token Suppression and Discrete Frame Emission.** Streaming edges (REST SSE and
-   WebSocket) MUST filter raw JSON tool argument streaming tokens out of natural language chat bubbles and
-   emit a discrete `structured_completion` event frame upon turn completion (`IR-1.14`, `IR-3.11`).
+6. **Transport Edge Token Suppression and Discrete Frame Emission.** Active REST SSE streaming
+   edges (and any retained legacy backend WebSocket handlers until retired under `SR-5.2.x`) MUST
+   filter raw JSON tool argument streaming tokens out of natural language chat bubbles and emit a
+   discrete `structured_completion` event frame upon turn completion (`IR-1.14`, `IR-3.11`).
 
 #### Mutation, Remote Tools, and Security
 
@@ -629,8 +616,9 @@ Agent tool-system plans and implementations MUST include focused evidence for:
 
 ### Architecture and Design Constraints
 
-- Use `ModelClientFactory`, `RepositoryFactory`, `ServiceFactory`, and immutable route or socket
-  context objects for dependency wiring rather than manual global coupling.
+- Use `ModelClientFactory`, `RepositoryFactory`, `ServiceFactory`, and immutable route context
+  objects (plus legacy backend socket contexts while retained) for dependency wiring rather than
+  manual global coupling.
 - All database access MUST flow through `src/data/repositories/`; routes and presentation layers
   MUST NOT issue ad-hoc persistence queries.
 - Cross-service dependencies MUST prefer protocols and composition over inheritance except for
@@ -792,4 +780,4 @@ specific concern MUST then be reconciled across dependent artifacts.
 - **MINOR**: New articles, principles, or materially expanded guidance
 - **PATCH**: Clarifications, typo fixes, non-semantic refinements
 
-**Version**: 2.9.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-17
+**Version**: 2.10.0 | **Ratified**: 2026-01-27 | **Last Amended**: 2026-12-31

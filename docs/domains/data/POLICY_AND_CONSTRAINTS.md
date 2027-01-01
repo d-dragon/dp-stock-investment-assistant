@@ -18,7 +18,7 @@
 
 | Aspect | Declaration |
 |--------|-------------|
-| Viewpoint | arc42 §8 (cross-cutting concepts) + §10 (quality requirements) for the data domain; policy view over the building blocks in [ARCHITECTURE_DESIGN.md](./ARCHITECTURE_DESIGN.md) and [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md). Per [methodology](../../study-hub/project-documentation-and-specification-methodology.md) §5.5, §11.4.4. |
+| Viewpoint | arc42 §8 (cross-cutting concepts) + §10 (quality requirements) for the data domain; policy view over the building blocks in [ARCHITECTURE_DESIGN.md](./ARCHITECTURE_DESIGN.md) and [TECHNICAL_DESIGN.md](./TECHNICAL_DESIGN.md). Per [Documentation Methodology](../../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#21-standards-stance--arc42--c4-mapping) (§2.1, §4). |
 | Stakeholders | Product Owner (source/licensing policy), backend engineers (enforcement points), operations (backup/recovery), users (retention/deletion expectations) |
 | Concerns addressed | Consistency and durability, retention and expiration, source policy, lineage and lightweight ingestion metadata, backup and recoverability, licensing, checkpoint lifecycle boundaries |
 | Owns | Data-domain policy rules and their enforcement points |

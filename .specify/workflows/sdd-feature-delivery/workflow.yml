@@ -1,159 +1,359 @@
 schema_version: "1.0"
 workflow:
   id: "sdd-feature-delivery"
-  name: "SDD Feature Delivery Workflow"
-  version: "1.0.0"
-  author: "dp-stock-agent-dev-process"
-  description: "Project-owned governed feature delivery workflow with context grounding, sync gates, scope tests, and verification closeout."
+  name: "SDD Pitch-to-Completed Feature Delivery Workflow"
+  version: "2.0.0"
+  author: "dp-stock-investment-assistant"
+  description: "End-to-end governed Pitch + Slice delivery workflow with deterministic intake, Principle VIII DDR checks, configurable autonomy gates, bounded self-heal retry loops, hard scope-isolation enforcement, and native cross-vendor verification."
 
 requires:
-  speckit_version: ">=0.12.0"
+  speckit_version: ">=1.5.0"
   integrations:
-    any: ["codex", "copilot"]
+    any: ["agy", "claude", "grok", "codex", "copilot", "muse"]
 
 inputs:
-  spec:
+  pitch:
     type: string
     required: true
-    prompt: "Describe what you want to build"
-  integration:
+    prompt: "Pitch ID (e.g. M-002-A, M-002-B, M-001) or path under specs/pitches/"
+  slices:
     type: string
-    default: "codex"
-    prompt: "Integration to use (codex or copilot)"
+    default: ""
+    prompt: "Slice ID(s) to deliver (e.g. A1,A2 or A3; leave blank for unclaimed slices)"
+  spec_label:
+    type: string
+    default: ""
+    prompt: "Optional spec label (e.g. Spec 1)"
+  mode:
+    type: string
+    default: "checkpoint"
+    enum: ["checkpoint", "gated", "unattended"]
+    prompt: "Autonomy mode: checkpoint (2 gates), gated (every phase), or unattended (final gate only)"
+  writer_integration:
+    type: string
+    default: "agy"
+    prompt: "Writer agent CLI integration (agy, claude, grok, codex, copilot, muse)"
+  reviewer_integration:
+    type: string
+    default: "claude"
+    prompt: "Cross-vendor reviewer CLI integration (should differ from writer_integration)"
   scope:
     type: string
-    default: "agent-tool"
-    enum: ["agent-tool", "backend-api", "frontend", "full"]
-    prompt: "Project test scope to run after implementation"
+    default: "auto"
+    enum: ["auto", "agent-tool", "backend-api", "frontend", "full"]
+    prompt: "Test & check scope (auto infers from pitch)"
 
 steps:
-  - id: preflight-context
+  # 0. Deterministic Pitch Intake & Blocker Gate (blocks protected branch, cut pitch, missing UX DDR)
+  - id: intake
     type: shell
+    output_format: json
+    env:
+      SDD_PITCH: "{{ inputs.pitch }}"
+      SDD_SLICES: "{{ inputs.slices }}"
+      SDD_LABEL: "{{ inputs.spec_label }}"
+      SDD_MODE: "{{ inputs.mode }}"
+      SDD_SCOPE: "{{ inputs.scope }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-context-grounding.ps1 -Scope "{{ inputs.scope }}" -Stage preflight
+      python scripts/sdd_pitch_intake.py --pitch "%SDD_PITCH%" --slices "%SDD_SLICES%" --spec-label "%SDD_LABEL%" --mode "%SDD_MODE%" --scope "%SDD_SCOPE%" --json --fail-on-blockers
 
+  # 1. Mint feature directory & initialize delivery-state.json + handoff.md
+  - id: mint
+    type: shell
+    output_format: json
+    env:
+      SDD_PITCH: "{{ inputs.pitch }}"
+      SDD_SLICES: "{{ inputs.slices }}"
+      SDD_LABEL: "{{ inputs.spec_label }}"
+      SDD_MODE: "{{ inputs.mode }}"
+      SDD_SCOPE: "{{ inputs.scope }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
+      SDD_REVIEWER: "{{ inputs.reviewer_integration }}"
+    run: >-
+      python scripts/sdd_delivery_state.py bootstrap --pitch "%SDD_PITCH%" --slices "%SDD_SLICES%" --spec-label "%SDD_LABEL%" --mode "%SDD_MODE%" --scope "%SDD_SCOPE%" --writer "%SDD_WRITER%" --reviewer "%SDD_REVIEWER%"
+
+  # 2. Principle VIII pre-spec Storybook reference check when Tier D UX rows are claimed
+  - id: ux-design-ref
+    type: if
+    condition: "{{ steps.mint.output.data.storybook_reference_required }}"
+    then:
+      - id: run-storybook-ref
+        type: prompt
+        integration: "{{ inputs.writer_integration }}"
+        prompt: >-
+          Read {{ steps.mint.output.data.feature_dir }}/delivery-brief.md and run the storybook-design-reference (D6) inspection on the decided DDR story under frontend/design-lab before drafting spec.md. Record the story parity checklist in {{ steps.mint.output.data.feature_dir }}/delivery-brief.md without modifying DESIGN_LOCK, DESIGN_SYSTEM, or tokens/source.
+
+  # 3. Specify
   - id: specify
     command: speckit.specify
-    integration: "{{ inputs.integration }}"
+    integration: "{{ inputs.writer_integration }}"
     input:
-      args: "{{ inputs.spec }}"
+      args: "{{ steps.mint.output.data.specify_prompt }}"
 
-  - id: review-spec
-    type: gate
-    message: "Review spec.md for SRS mapping, scope boundaries, and unresolved ambiguity before clarification."
-    options: [approve, reject]
-    on_reject: abort
+  - id: check-specify
+    type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
+    run: >-
+      python scripts/agent_check.py --scope spec --feature "%SDD_FEATURE%" --no-state-refresh && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase specify --status passed --vendor "%SDD_WRITER%" --gate-result "specify agent_check PASS"
 
+  - id: gate-after-specify
+    type: if
+    condition: "{{ inputs.mode == 'gated' }}"
+    then:
+      - id: review-spec
+        type: gate
+        message: "Review {{ steps.mint.output.data.feature_dir }}/spec.md for SRS mapping, pitch rows, and scope boundaries before clarification."
+        options: [approve, reject]
+        on_reject: abort
+
+  # 4. Clarify (pauses if gated OR pitch carries open [NEEDS CLARIFICATION] items)
   - id: clarify
     command: speckit.clarify
-    integration: "{{ inputs.integration }}"
+    integration: "{{ inputs.writer_integration }}"
     input:
-      args: "{{ inputs.spec }}"
+      args: "Resolve ambiguities in {{ steps.mint.output.data.feature_dir }}/spec.md using authoritative docs/ anchors and {{ steps.mint.output.data.feature_dir }}/delivery-brief.md."
 
-  - id: review-clarification
-    type: gate
-    message: "Review clarification decisions. Approve only when blocking ambiguity is resolved or explicitly deferred."
-    options: [approve, reject]
-    on_reject: abort
-
-  - id: pre-plan-context
+  - id: record-clarify
     type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-context-grounding.ps1 -Scope "{{ inputs.scope }}" -Stage pre-plan
+      python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase clarify --status passed --vendor "%SDD_WRITER%"
 
+  - id: gate-open-clarifications
+    type: if
+    condition: "{{ inputs.mode == 'gated' or steps.mint.output.data.has_open_clarifications }}"
+    then:
+      - id: review-clarification
+        type: gate
+        message: "Review clarifications in {{ steps.mint.output.data.feature_dir }}/spec.md. Approve only when Product Owner policy questions are resolved or explicitly deferred."
+        options: [approve, reject]
+        on_reject: abort
+
+  # 5. Plan + Post-Plan Sync Gate
   - id: plan
     command: speckit.plan
-    integration: "{{ inputs.integration }}"
+    integration: "{{ inputs.writer_integration }}"
     input:
-      args: "{{ inputs.spec }}"
+      args: "Create plan.md for {{ steps.mint.output.data.feature_dir }}/spec.md following Constitution Principles I-VIII, {{ steps.mint.output.data.feature_dir }}/delivery-brief.md, and hard forbidden-path guardrails."
 
-  - id: review-plan
-    type: gate
-    message: "Review plan.md for architecture, technical design, SRS mappings, contracts, and validation strategy."
-    options: [approve, reject]
-    on_reject: abort
-
-  - id: sync-after-plan
+  - id: check-plan
     type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-doc-sync-gate.ps1 -Stage after-plan
+      python scripts/agent_check.py --scope spec --feature "%SDD_FEATURE%" --no-state-refresh && python scripts/sync_spec_status.py --gate && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase plan --status passed --vendor "%SDD_WRITER%" --gate-result "plan + sync gate PASS"
 
-  - id: review-sync-after-plan
-    type: gate
-    message: "Review regenerated specs/spec-sync-status.md and docs/domains/agent/SRS_SPEC_TRACEABILITY.md before task generation."
-    options: [approve, reject]
-    on_reject: abort
+  # Gate 1 — Spec + Plan Approval (checkpoint & gated modes; skipped in unattended)
+  - id: gate-spec-plan-switch
+    type: if
+    condition: "{{ inputs.mode != 'unattended' }}"
+    then:
+      - id: gate-spec-plan
+        type: gate
+        message: "Gate 1 (Spec + Plan Approval): Review {{ steps.mint.output.data.feature_dir }}/spec.md, plan.md, and sync output before generating tasks and writing code."
+        options: [approve, reject]
+        on_reject: abort
+      - id: record-gate-spec-plan
+        type: shell
+        env:
+          SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+        run: >-
+          python scripts/sdd_delivery_state.py gate --feature-dir "%SDD_FEATURE%" --gate gate_spec_plan --verdict approve
 
-  - id: checklist
-    command: speckit.checklist
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }}"
-
+  # 6. Tasks + Bounded Analyze & Cross-Vendor Plan Review Loop (max 2)
   - id: tasks
     command: speckit.tasks
-    integration: "{{ inputs.integration }}"
+    integration: "{{ inputs.writer_integration }}"
     input:
-      args: "{{ inputs.spec }}"
+      args: "Generate row-tagged, dependency-ordered tasks.md for {{ steps.mint.output.data.feature_dir }} respecting forbidden paths in delivery-brief.md."
 
-  - id: validate
-    command: speckit.speckit-utils.validate
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }}"
-
-  - id: analyze
-    command: speckit.analyze
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }}"
-
-  - id: confidence-review
-    type: gate
-    message: "Optional confidence checks may include fleet, security, architecture, harness, or understanding reviews. Approve when readiness is sufficient for implementation."
-    options: [approve, reject]
-    on_reject: abort
-
-  - id: pre-implement-context
+  - id: record-tasks
     type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-context-grounding.ps1 -Scope "{{ inputs.scope }}" -Stage pre-implement
+      python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase tasks --status passed --vendor "%SDD_WRITER%"
 
-  - id: implement
-    command: speckit.implement
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }}"
+  - id: review-loop
+    type: do-while
+    max_iterations: 2
+    condition: "{{ steps.taskcheck.output.exit_code != 0 or steps.fleetreview.output.exit_code != 0 }}"
+    steps:
+      - id: analyze
+        command: speckit.analyze
+        integration: "{{ inputs.writer_integration }}"
+        input:
+          args: "Analyze {{ steps.mint.output.data.feature_dir }} across spec.md, plan.md, tasks.md, and data-model.md."
 
-  - id: scope-tests
+      - id: fleetreview
+        command: speckit.fleet.review
+        integration: "{{ inputs.reviewer_integration }}"
+        continue_on_error: true
+        input:
+          args: "Cross-vendor pre-implementation review of {{ steps.mint.output.data.feature_dir }}/spec.md, plan.md, and tasks.md."
+
+      - id: taskcheck
+        type: shell
+        continue_on_error: true
+        env:
+          SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+        run: >-
+          python scripts/agent_check.py --scope spec --feature "%SDD_FEATURE%" --no-state-refresh
+
+      - id: review-remediate
+        type: if
+        condition: "{{ steps.taskcheck.output.exit_code != 0 or steps.fleetreview.output.exit_code != 0 }}"
+        then:
+          - id: consume-review-retry
+            type: shell
+            env:
+              SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+            run: >-
+              python scripts/sdd_delivery_state.py retry --feature-dir "%SDD_FEATURE%" --loop review
+          - id: fix-plan-tasks
+            type: prompt
+            integration: "{{ inputs.writer_integration }}"
+            prompt: >-
+              Fix all CRITICAL/FAIL findings reported by analyze, fleet.review, or agent_check in {{ steps.mint.output.data.feature_dir }} without violating forbidden_paths or Constitution Principles I-VIII.
+
+  - id: record-review
     type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_REVIEWER: "{{ inputs.reviewer_integration }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-scope-tests.ps1 -Scope "{{ inputs.scope }}"
+      python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase analyze --status passed && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase fleet_review --status passed --vendor "%SDD_REVIEWER%"
 
-  - id: sync-after-implement
-    type: shell
-    run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-doc-sync-gate.ps1 -Stage after-implement
+  - id: gate-after-tasks
+    type: if
+    condition: "{{ inputs.mode == 'gated' }}"
+    then:
+      - id: review-tasks
+        type: gate
+        message: "Review tasks.md, analysis output, and cross-vendor fleet.review before implementation."
+        options: [approve, reject]
+        on_reject: abort
 
-  - id: verify-tasks
-    command: speckit.verify-tasks.run
-    integration: "{{ inputs.integration }}"
+  # 7. Implement + Bounded Self-Heal Loop (max 3) + Converge
+  - id: implement-loop
+    type: do-while
+    max_iterations: 3
+    condition: "{{ steps.implgates.output.exit_code != 0 }}"
+    steps:
+      - id: implement
+        command: speckit.implement
+        integration: "{{ inputs.writer_integration }}"
+        input:
+          args: "Execute tasks.md in {{ steps.mint.output.data.feature_dir }} following AGENTS.md, offline test rules, and forbidden_paths in delivery-brief.md."
+
+      - id: implgates
+        type: shell
+        continue_on_error: true
+        env:
+          SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+          SDD_SCOPE: "{{ steps.mint.output.data.scope }}"
+        run: >-
+          python scripts/sdd_delivery_state.py run-impl-gates --feature-dir "%SDD_FEATURE%" --scope "%SDD_SCOPE%"
+
+      - id: impl-remediate
+        type: if
+        condition: "{{ steps.implgates.output.exit_code != 0 }}"
+        then:
+          - id: consume-impl-retry
+            type: shell
+            env:
+              SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+            run: >-
+              python scripts/sdd_delivery_state.py retry --feature-dir "%SDD_FEATURE%" --loop implement
+          - id: fix-impl-failures
+            type: prompt
+            integration: "{{ inputs.writer_integration }}"
+            prompt: >-
+              Repair the exact test, lint, or scope-isolation failures from run-impl-gates for {{ steps.mint.output.data.feature_dir }}: {{ steps.implgates.output.stdout }}
+
+  - id: converge
+    command: speckit.converge
+    integration: "{{ inputs.writer_integration }}"
     input:
-      args: "{{ inputs.spec }}"
+      args: "Check {{ steps.mint.output.data.feature_dir }} against spec.md and tasks.md; close any remaining unbuilt work."
 
-  - id: verify
-    command: speckit.verify.run
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }}"
-
-  - id: sync-after-verify
+  - id: record-implement
     type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_WRITER: "{{ inputs.writer_integration }}"
     run: >-
-      powershell -NoProfile -ExecutionPolicy Bypass -File .\.specify\scripts\powershell\sdd-doc-sync-gate.ps1 -Stage after-verify
+      python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase implement --status passed --vendor "%SDD_WRITER%" && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase converge --status passed --vendor "%SDD_WRITER%"
 
+  # 8. Cross-Vendor Verification Loop (max 2) on reviewer_integration
+  - id: verify-loop
+    type: do-while
+    max_iterations: 2
+    condition: "{{ steps.verifytasks.output.exit_code != 0 or steps.verifyrun.output.exit_code != 0 or steps.verifycheck.output.exit_code != 0 }}"
+    steps:
+      - id: verifytasks
+        command: speckit.verify-tasks.run
+        integration: "{{ inputs.reviewer_integration }}"
+        continue_on_error: true
+        input:
+          args: "Verify all [x] tasks in {{ steps.mint.output.data.feature_dir }}/tasks.md are genuinely implemented with no phantom completions."
+
+      - id: verifyrun
+        command: speckit.verify.run
+        integration: "{{ inputs.reviewer_integration }}"
+        continue_on_error: true
+        input:
+          args: "Cross-vendor verification of {{ steps.mint.output.data.feature_dir }}. Record Writer ({{ inputs.writer_integration }}) and Reviewer ({{ inputs.reviewer_integration }}) at top of review.md and create .verify-done on PASS."
+
+      - id: verifycheck
+        type: shell
+        continue_on_error: true
+        env:
+          SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+        run: >-
+          python scripts/sdd_delivery_state.py check-verify --feature-dir "%SDD_FEATURE%"
+
+      - id: verify-remediate
+        type: if
+        condition: "{{ steps.verifytasks.output.exit_code != 0 or steps.verifyrun.output.exit_code != 0 or steps.verifycheck.output.exit_code != 0 }}"
+        then:
+          - id: consume-verify-retry
+            type: shell
+            env:
+              SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+            run: >-
+              python scripts/sdd_delivery_state.py retry --feature-dir "%SDD_FEATURE%" --loop verify
+          - id: fix-verify-findings
+            type: prompt
+            integration: "{{ inputs.writer_integration }}"
+            prompt: >-
+              Address all CRITICAL/HIGH verification findings in {{ steps.mint.output.data.feature_dir }}/review.md (and re-run tests) so cross-vendor verification can pass cleanly.
+
+  - id: record-verify
+    type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+      SDD_REVIEWER: "{{ inputs.reviewer_integration }}"
+    run: >-
+      python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase verify_tasks --status passed --vendor "%SDD_REVIEWER%" && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase verify --status passed --vendor "%SDD_REVIEWER%" --gate-result "cross-vendor verify PASS"
+
+  # 9. Final Sync, Promote & Unified Done Gate
+  - id: sync-final
+    type: shell
+    env:
+      SDD_FEATURE: "{{ steps.mint.output.data.feature_dir }}"
+    run: >-
+      python scripts/sync_spec_status.py --gate && python scripts/agent_check.py --scope all --feature "%SDD_FEATURE%" && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase sync --status passed --gate-result "final sync + agent_check PASS" && python scripts/sdd_delivery_state.py transition --feature-dir "%SDD_FEATURE%" --phase gate_final_closeout --status awaiting_gate
+
+  # Gate 2 — Final Pre-Commit Review (UNCONDITIONAL in all modes; never auto-commits)
   - id: final-verified-gate
     type: gate
-    message: "Final Verified gate: approve only when review.md, .verify-done, completed tasks, passing scope tests, and current final sync output agree."
+    message: "Final Verified Gate (Gate 2): Review {{ steps.mint.output.data.feature_dir }}/review.md, .verify-done, handoff.md, sync reports, and git diff before authorizing any commit."
     options: [approve, reject]
     on_reject: abort

@@ -1,3 +1,8 @@
+> [!WARNING]
+> **ARCHIVED ONE-OFF SNAPSHOT (2026-12-22) — NON-AUTHORITATIVE.**
+> Superseded by .agents/memory/knowledge.md, .agents/memory/state.yaml, and .agents/memory/gotchas.md.
+> Do not load or update this file during active development.
+
 # Project Memory Export — DP Stock Investment Assistant
 
 > Memory last updated: 2026-12-22 · Live snapshot refreshed: 2026-12-22

@@ -1348,7 +1348,7 @@ flowchart TD
 	Guardrail -->|block / degraded| Conservative
 ```
 
-When any planned prompt-governance surface changes, this section should be synchronized with [SRS_SPEC_TRACEABILITY.md §Reverse Trace](./SRS_SPEC_TRACEABILITY.md#reverse-trace) and the post-delivery synchronization duties in [spec-kit HOW-TO.md §3.3.5 Synchronization and Maintenance](../../spec-driven%20development%20%28SDD%29/spec-kit%20HOW-TO.md#335-synchronization-and-maintenance).
+When any planned prompt-governance surface changes, this section should be synchronized with [SRS_SPEC_TRACEABILITY.md §Reverse Trace](./SRS_SPEC_TRACEABILITY.md#reverse-trace) and the post-delivery synchronization duties in [SDD & Spec Kit Operating Guide §3.1](../../system/SDD_AND_SPECKIT_OPERATING_GUIDE.md#31-end-to-end-sdd-lifecycle).
 
 #### 3.5.7.1 Streaming Guardrail and Terminal Behavior
 

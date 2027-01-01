@@ -15,7 +15,7 @@
 | Project | DP Stock Investment Assistant |
 | Document Type | Domain Architecture Design |
 | Domain | Data |
-| Standards Stance | Aligned to ISO/IEC/IEEE 42010, arc42 §5/§8, and C4 Model (L2–L3) per [methodology](../../study-hub/project-documentation-and-specification-methodology.md) §5.5, §9.2–§9.3, §11.4.4 |
+| Standards Stance | Aligned to ISO/IEC/IEEE 42010, arc42 §5/§8, and C4 Model (L2–L3) per [Documentation Methodology](../../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#21-standards-stance--arc42--c4-mapping) (§2.1, §4–§5) |
 | Technology Baseline | Logical medallion on MongoDB + Redis live cache path |
 | Date | 2026-12-29 |
 | Status | v1.3 — Authoritative M-002 data architecture (accepted upload files land in bronze raw storage with silver evidence extracted from bronze; EODHD directory/EOD conform directly to provider silver; non-accepted payloads discarded with short-term lightweight outcome metadata only; [ADR-SYS-004](../../architecture/DECISIONS/ADR-SYS-004-DATA-PIPELINE-AND-RECORDS.md)). Generic platform scope (§2.1) stays target-labelled. |

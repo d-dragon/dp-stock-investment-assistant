@@ -1,0 +1,1366 @@
+{
+  "schema_version": 1,
+  "policy": "Existing baselined findings emit WARN; any unbaselined finding fails agent_check.py (Decision D22).",
+  "count": 151,
+  "entries": [
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/ARCHITECTURE_DESIGN.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#352-planned-prompt-compiler-path",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/ARCHITECTURE_DESIGN.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#352-planned-prompt-compiler-path",
+      "sample_line": 1343,
+      "message": "Anchor '#352-planned-prompt-compiler-path' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md|missing_doc_target|docs/domains/research/stategraph_migration_analysis.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/research/stategraph_migration_analysis.md",
+      "sample_line": 14,
+      "message": "Broken link target 'docs/domains/research/stategraph_migration_analysis.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md|missing_doc_target|docs/domains/research/structured_output_review_report.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/research/structured_output_review_report.md",
+      "sample_line": 14,
+      "message": "Broken link target 'docs/domains/research/structured_output_review_report.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md|missing_doc_target|docs/domains/research/structured_output_technical_analysis.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/DECISIONS/ADR-AGENT-005-STRUCTURED-OUTPUT-BOUNDARY-AND-RESPONSE-TOOL-PATTERN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/research/structured_output_technical_analysis.md",
+      "sample_line": 14,
+      "message": "Broken link target 'docs/domains/research/structured_output_technical_analysis.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/LANGCHAIN_AGENT_HOWTO.md|missing_doc_target|docs/domains/agent/PART3_ADVANCED_FEATURES.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/LANGCHAIN_AGENT_HOWTO.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/agent/PART3_ADVANCED_FEATURES.md",
+      "sample_line": 1974,
+      "message": "Broken link target 'docs/domains/agent/PART3_ADVANCED_FEATURES.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/LANGCHAIN_AGENT_HOWTO.md|missing_doc_target|docs/domains/agent/PART4_OPERATIONS.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/LANGCHAIN_AGENT_HOWTO.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/agent/PART4_OPERATIONS.md",
+      "sample_line": 3134,
+      "message": "Broken link target 'docs/domains/agent/PART4_OPERATIONS.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md|broken_doc_anchor|docs/research/stategraph_migration_analysis.md#2-architectural-impact-analysis",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/research/stategraph_migration_analysis.md#2-architectural-impact-analysis",
+      "sample_line": 331,
+      "message": "Anchor '#2-architectural-impact-analysis' not found in 'docs/research/stategraph_migration_analysis.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md|broken_doc_anchor|docs/research/stategraph_migration_analysis.md#4-target-stategraph-architecture--implementation-blueprint",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/research/stategraph_migration_analysis.md#4-target-stategraph-architecture--implementation-blueprint",
+      "sample_line": 298,
+      "message": "Anchor '#4-target-stategraph-architecture--implementation-blueprint' not found in 'docs/research/stategraph_migration_analysis.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md|broken_doc_anchor|docs/research/structured_output_technical_analysis.md#8-risk-register--technical-pitfalls",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/research/structured_output_technical_analysis.md#8-risk-register--technical-pitfalls",
+      "sample_line": 318,
+      "message": "Anchor '#8-risk-register--technical-pitfalls' not found in 'docs/research/structured_output_technical_analysis.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/PHASE_CDE_REQUIREMENT_ANALYSIS.md|missing_doc_target|docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/PHASE_CDE_REQUIREMENT_ANALYSIS.md",
+      "rule": "missing_doc_target",
+      "key": "docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "sample_line": 6,
+      "message": "Broken link target 'docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/PROMPT_SYSTEM_RESEARCH_PROPOSAL.md|missing_doc_target|docs/domains/LANGSMITH_STUDIO_GUIDE.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/PROMPT_SYSTEM_RESEARCH_PROPOSAL.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/LANGSMITH_STUDIO_GUIDE.md",
+      "sample_line": 1570,
+      "message": "Broken link target 'docs/domains/LANGSMITH_STUDIO_GUIDE.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md|missing_doc_target|docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "sample_line": 19,
+      "message": "Broken link target 'docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md|missing_doc_target|docs/research/structured_output_review_report.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/research/structured_output_review_report.md",
+      "sample_line": 26,
+      "message": "Broken link target 'docs/research/structured_output_review_report.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|broken_doc_anchor|docs/domains/agent/ARCHITECTURE_DESIGN.md#442-typed-payload-allocation",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/ARCHITECTURE_DESIGN.md#442-typed-payload-allocation",
+      "sample_line": 1651,
+      "message": "Anchor '#442-typed-payload-allocation' not found in 'docs/domains/agent/ARCHITECTURE_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|broken_doc_anchor|docs/domains/agent/ARCHITECTURE_DESIGN.md#484-output-contract-boundary",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/ARCHITECTURE_DESIGN.md#484-output-contract-boundary",
+      "sample_line": 1642,
+      "message": "Anchor '#484-output-contract-boundary' not found in 'docs/domains/agent/ARCHITECTURE_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|broken_doc_anchor|docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md#22-prompt-compiler-path--controlled-rollout",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md#22-prompt-compiler-path--controlled-rollout",
+      "sample_line": 1004,
+      "message": "Anchor '#22-prompt-compiler-path--controlled-rollout' not found in 'docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|missing_doc_target|docs/domains/frontend/adr-frontend-002-modernize-frontend-foundation.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/frontend/adr-frontend-002-modernize-frontend-foundation.md",
+      "sample_line": 1703,
+      "message": "Broken link target 'docs/domains/frontend/adr-frontend-002-modernize-frontend-foundation.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|missing_doc_target|docs/domains/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/openapi.yaml",
+      "sample_line": 84,
+      "message": "Broken link target 'docs/domains/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|missing_doc_target|docs/domains/research/stategraph_migration_analysis.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/research/stategraph_migration_analysis.md",
+      "sample_line": 1683,
+      "message": "Broken link target 'docs/domains/research/stategraph_migration_analysis.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/agent/TECHNICAL_DESIGN.md|missing_doc_target|docs/domains/research/structured_output_technical_analysis.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/agent/TECHNICAL_DESIGN.md",
+      "rule": "missing_doc_target",
+      "key": "docs/domains/research/structured_output_technical_analysis.md",
+      "sample_line": 1601,
+      "message": "Broken link target 'docs/domains/research/structured_output_technical_analysis.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md|missing_doc_target|docs/frontend/frontend-architecture-evolution-report.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/frontend/frontend-architecture-evolution-report.md",
+      "sample_line": 160,
+      "message": "Broken link target 'docs/frontend/frontend-architecture-evolution-report.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md|missing_doc_target|docs/frontend/frontend-modernization-and-modularization-strategy-research.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/frontend/DECISIONS/ADR-FRONTEND-001-MODULAR-APPLICATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/frontend/frontend-modernization-and-modularization-strategy-research.md",
+      "sample_line": 161,
+      "message": "Broken link target 'docs/frontend/frontend-modernization-and-modularization-strategy-research.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md|missing_doc_target|docs/frontend/frontend-architecture-evolution-report.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/frontend/frontend-architecture-evolution-report.md",
+      "sample_line": 175,
+      "message": "Broken link target 'docs/frontend/frontend-architecture-evolution-report.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md|missing_doc_target|docs/frontend/frontend-modernization-and-modularization-strategy-research.md",
+      "checker": "docs_anchors",
+      "file": "docs/domains/frontend/DECISIONS/ADR-FRONTEND-002-MODERNIZE-FRONTEND-FOUNDATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/frontend/frontend-modernization-and-modularization-strategy-research.md",
+      "sample_line": 174,
+      "message": "Broken link target 'docs/frontend/frontend-modernization-and-modularization-strategy-research.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/langchain-agent/LANGSMITH_STUDIO_GUIDE.md|missing_doc_target|docs/README.md",
+      "checker": "docs_anchors",
+      "file": "docs/langchain-agent/LANGSMITH_STUDIO_GUIDE.md",
+      "rule": "missing_doc_target",
+      "key": "docs/README.md",
+      "sample_line": 484,
+      "message": "Broken link target 'docs/README.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/langchain-agent/LANGSMITH_STUDIO_GUIDE.md|missing_doc_target|docs/src/core/stock_assistant_agent.py",
+      "checker": "docs_anchors",
+      "file": "docs/langchain-agent/LANGSMITH_STUDIO_GUIDE.md",
+      "rule": "missing_doc_target",
+      "key": "docs/src/core/stock_assistant_agent.py",
+      "sample_line": 485,
+      "message": "Broken link target 'docs/src/core/stock_assistant_agent.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md|broken_doc_anchor|docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md#10-viewpoint-6-operations-reliability--governance",
+      "checker": "docs_anchors",
+      "file": "docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md#10-viewpoint-6-operations-reliability--governance",
+      "sample_line": 67,
+      "message": "Anchor '#10-viewpoint-6-operations-reliability--governance' not found in 'docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md|broken_doc_anchor|docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md#9-viewpoint-5-ai-agent--service-integration",
+      "checker": "docs_anchors",
+      "file": "docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md#9-viewpoint-5-ai-agent--service-integration",
+      "sample_line": 63,
+      "message": "Anchor '#9-viewpoint-5-ai-agent--service-integration' not found in 'docs/research/DATA_PIPELINE_PROCESS_ELT_RESEARCH_AND_PROPOSAL.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/study-hub/frontend-architecture-evolution-report.md|missing_doc_target|docs/study-hub/adr-frontend-001-modular-application.md",
+      "checker": "docs_anchors",
+      "file": "docs/study-hub/frontend-architecture-evolution-report.md",
+      "rule": "missing_doc_target",
+      "key": "docs/study-hub/adr-frontend-001-modular-application.md",
+      "sample_line": 863,
+      "message": "Broken link target 'docs/study-hub/adr-frontend-001-modular-application.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/study-hub/frontend-modernization-and-modularization-strategy-research.md|missing_doc_target|docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "checker": "docs_anchors",
+      "file": "docs/study-hub/frontend-modernization-and-modularization-strategy-research.md",
+      "rule": "missing_doc_target",
+      "key": "docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "sample_line": 112,
+      "message": "Broken link target 'docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/study-hub/frontend-modernization-and-modularization-strategy-research.md|missing_doc_target|docs/study-hub/adr-frontend-001-modular-application.md",
+      "checker": "docs_anchors",
+      "file": "docs/study-hub/frontend-modernization-and-modularization-strategy-research.md",
+      "rule": "missing_doc_target",
+      "key": "docs/study-hub/adr-frontend-001-modular-application.md",
+      "sample_line": 107,
+      "message": "Broken link target 'docs/study-hub/adr-frontend-001-modular-application.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/study-hub/frontend-modernization-and-modularization-strategy-research.md|missing_doc_target|docs/study-hub/adr-frontend-002-modernize-frontend-foundation.md",
+      "checker": "docs_anchors",
+      "file": "docs/study-hub/frontend-modernization-and-modularization-strategy-research.md",
+      "rule": "missing_doc_target",
+      "key": "docs/study-hub/adr-frontend-002-modernize-frontend-foundation.md",
+      "sample_line": 108,
+      "message": "Broken link target 'docs/study-hub/adr-frontend-002-modernize-frontend-foundation.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/system/PRODUCT_SPECIFICATION.md|broken_doc_anchor|docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.1.1",
+      "checker": "docs_anchors",
+      "file": "docs/system/PRODUCT_SPECIFICATION.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.1.1",
+      "sample_line": 656,
+      "message": "Anchor '#snr-7.1.1' not found in 'docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/system/PRODUCT_SPECIFICATION.md|broken_doc_anchor|docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.2.1",
+      "checker": "docs_anchors",
+      "file": "docs/system/PRODUCT_SPECIFICATION.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md#snr-7.2.1",
+      "sample_line": 656,
+      "message": "Anchor '#snr-7.2.1' not found in 'docs/system/SYSTEM_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/.gitignore",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/.gitignore",
+      "sample_line": 86,
+      "message": "Broken link target 'docs/testing/.gitignore' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/docs/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/docs/openapi.yaml",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/docs/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "sample_line": 882,
+      "message": "Broken link target 'docs/testing/docs/postman/specs/Stock Investment Assistant API/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/pytest.ini",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/pytest.ini",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/pytest.ini' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/requirements.txt",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/requirements.txt",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/requirements.txt' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 660,
+      "message": "Broken link target 'docs/testing/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/tests",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/tests",
+      "sample_line": 558,
+      "message": "Broken link target 'docs/testing/tests' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/tests/conftest.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/tests/conftest.py",
+      "sample_line": 87,
+      "message": "Broken link target 'docs/testing/tests/conftest.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/tests/integration/test_management_api_contracts.py",
+      "sample_line": 85,
+      "message": "Broken link target 'docs/testing/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/tests/performance/test_management_api_latency.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/tests/performance/test_management_api_latency.py",
+      "sample_line": 85,
+      "message": "Broken link target 'docs/testing/tests/performance/test_management_api_latency.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/TESTING_CONSOLIDATION_FINDINGS.md|missing_doc_target|docs/instructions/testing.instructions.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/TESTING_CONSOLIDATION_FINDINGS.md",
+      "rule": "missing_doc_target",
+      "key": "docs/instructions/testing.instructions.md",
+      "sample_line": 112,
+      "message": "Broken link target 'docs/instructions/testing.instructions.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/TESTING_CONSOLIDATION_RESEARCH.md|missing_doc_target|docs/testing/testing.instructions.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/TESTING_CONSOLIDATION_RESEARCH.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/testing.instructions.md",
+      "sample_line": 395,
+      "message": "Broken link target 'docs/testing/testing.instructions.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/.gitignore",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/.gitignore",
+      "sample_line": 86,
+      "message": "Broken link target 'docs/testing/backend-api-service/.gitignore' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/docs/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/openapi.yaml",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "sample_line": 882,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/pytest.ini",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/pytest.ini",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/backend-api-service/pytest.ini' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/requirements.txt",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/requirements.txt",
+      "sample_line": 79,
+      "message": "Broken link target 'docs/testing/backend-api-service/requirements.txt' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 660,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/tests",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests",
+      "sample_line": 558,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/tests/conftest.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/conftest.py",
+      "sample_line": 87,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/conftest.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "sample_line": 85,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md|missing_doc_target|docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/API_TEST_TOOL_COMPARISON_REPORT.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "sample_line": 85,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/performance/test_management_api_latency.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_BRUNO_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/.gitignore",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_BRUNO_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/.gitignore",
+      "sample_line": 17,
+      "message": "Broken link target 'docs/testing/backend-api-service/.gitignore' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_BRUNO_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_BRUNO_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 18,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/.gitignore",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/.gitignore",
+      "sample_line": 22,
+      "message": "Broken link target 'docs/testing/backend-api-service/.gitignore' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/docs/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/openapi.yaml",
+      "sample_line": 25,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "sample_line": 348,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 17,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "sample_line": 340,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "sample_line": 342,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/performance/test_management_api_latency.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/QUICK_START.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/QUICK_START.md",
+      "sample_line": 70,
+      "message": "Broken link target 'docs/testing/backend-api-service/QUICK_START.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/docker-compose.yml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docker-compose.yml",
+      "sample_line": 117,
+      "message": "Broken link target 'docs/testing/backend-api-service/docker-compose.yml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/docs/testing/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/testing/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "sample_line": 45,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/testing/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/pytest.ini",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/pytest.ini",
+      "sample_line": 68,
+      "message": "Broken link target 'docs/testing/backend-api-service/pytest.ini' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/requirements.txt",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/requirements.txt",
+      "sample_line": 107,
+      "message": "Broken link target 'docs/testing/backend-api-service/requirements.txt' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 70,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/src/data/migration/db_setup.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/src/data/migration/db_setup.py",
+      "sample_line": 71,
+      "message": "Broken link target 'docs/testing/backend-api-service/src/data/migration/db_setup.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/src/data/repositories/redis_cache_repository.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/src/data/repositories/redis_cache_repository.py",
+      "sample_line": 73,
+      "message": "Broken link target 'docs/testing/backend-api-service/src/data/repositories/redis_cache_repository.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/src/main.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/src/main.py",
+      "sample_line": 52,
+      "message": "Broken link target 'docs/testing/backend-api-service/src/main.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/src/utils/config_loader.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/src/utils/config_loader.py",
+      "sample_line": 72,
+      "message": "Broken link target 'docs/testing/backend-api-service/src/utils/config_loader.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/src/web/api_server.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/src/web/api_server.py",
+      "sample_line": 74,
+      "message": "Broken link target 'docs/testing/backend-api-service/src/web/api_server.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/tests/conftest.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/conftest.py",
+      "sample_line": 69,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/conftest.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "sample_line": 59,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_stm_runtime_wiring.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_PYTEST_RUNTIME_API_INTEGRATION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_stm_runtime_wiring.py",
+      "sample_line": 60,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_stm_runtime_wiring.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/docs/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/openapi.yaml",
+      "sample_line": 17,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/pytest.ini",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/pytest.ini",
+      "sample_line": 18,
+      "message": "Broken link target 'docs/testing/backend-api-service/pytest.ini' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 85,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "sample_line": 19,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "sample_line": 19,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/performance/test_management_api_latency.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/.gitignore",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/.gitignore",
+      "sample_line": 78,
+      "message": "Broken link target 'docs/testing/backend-api-service/.gitignore' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/docs/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/openapi.yaml",
+      "sample_line": 16,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml",
+      "sample_line": 391,
+      "message": "Broken link target 'docs/testing/backend-api-service/docs/postman/specs/Stock Investment Assistant API/openapi.yaml' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/pytest.ini",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/pytest.ini",
+      "sample_line": 73,
+      "message": "Broken link target 'docs/testing/backend-api-service/pytest.ini' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md",
+      "sample_line": 126,
+      "message": "Broken link target 'docs/testing/backend-api-service/specs/stm-phase-cde/quickstart.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py",
+      "sample_line": 74,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/integration/test_management_api_contracts.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md|missing_doc_target|docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "checker": "docs_anchors",
+      "file": "docs/testing/backend-api-service/HOWTO_SCHEMATHESIS_NEWMAN_ADOPTION.md",
+      "rule": "missing_doc_target",
+      "key": "docs/testing/backend-api-service/tests/performance/test_management_api_latency.py",
+      "sample_line": 74,
+      "message": "Broken link target 'docs/testing/backend-api-service/tests/performance/test_management_api_latency.py' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/002-tool-system-integration-verification/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/002-tool-system-integration-verification/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 69,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/002-tool-system-integration-verification/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/002-tool-system-integration-verification/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 69,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/002-tool-system-integration-verification/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/002-tool-system-integration-verification/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 32,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/002-tool-system-integration-verification/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/002-tool-system-integration-verification/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 32,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/data-model.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/data-model.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 158,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "sample_line": 32,
+      "message": "Anchor '#125-structured-output-generation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "sample_line": 33,
+      "message": "Anchor '#126-control-plane-route-adapted-response-tools' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "sample_line": 34,
+      "message": "Anchor '#127-two-stage-service-layer-post-processing-formatter' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 35,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "sample_line": 36,
+      "message": "Anchor '#129-phased-architecture-strategy-and-stategraph-migration' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ac-10-structured-output-acceptance-criteria",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ac-10-structured-output-acceptance-criteria",
+      "sample_line": 37,
+      "message": "Anchor '#ac-10-structured-output-acceptance-criteria' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "sample_line": 39,
+      "message": "Anchor '#err-14-structured-extraction-failure-degradation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/plan.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "sample_line": 38,
+      "message": "Anchor '#ir-114-structured-output-transport-edge-serialization' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/quickstart.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/quickstart.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 70,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/quickstart.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/quickstart.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "sample_line": 58,
+      "message": "Anchor '#err-14-structured-extraction-failure-degradation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/quickstart.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/quickstart.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "sample_line": 111,
+      "message": "Anchor '#ir-114-structured-output-transport-edge-serialization' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "sample_line": 77,
+      "message": "Anchor '#125-structured-output-generation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "sample_line": 78,
+      "message": "Anchor '#126-control-plane-route-adapted-response-tools' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "sample_line": 79,
+      "message": "Anchor '#127-two-stage-service-layer-post-processing-formatter' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 56,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "sample_line": 81,
+      "message": "Anchor '#129-phased-architecture-strategy-and-stategraph-migration' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "sample_line": 43,
+      "message": "Anchor '#err-14-structured-extraction-failure-degradation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/research.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/research.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "sample_line": 67,
+      "message": "Anchor '#ir-114-structured-output-transport-edge-serialization' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/ARCHITECTURE_DESIGN.md#411-stockassistantagent",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/ARCHITECTURE_DESIGN.md#411-stockassistantagent",
+      "sample_line": 8,
+      "message": "Anchor '#411-stockassistantagent' not found in 'docs/domains/agent/ARCHITECTURE_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/ARCHITECTURE_DESIGN.md#484-output-contract-boundary",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/ARCHITECTURE_DESIGN.md#484-output-contract-boundary",
+      "sample_line": 28,
+      "message": "Anchor '#484-output-contract-boundary' not found in 'docs/domains/agent/ARCHITECTURE_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#12-functional-requirements",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#12-functional-requirements",
+      "sample_line": 7,
+      "message": "Anchor '#12-functional-requirements' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "sample_line": 15,
+      "message": "Anchor '#125-structured-output-generation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#126-control-plane-route-adapted-response-tools",
+      "sample_line": 16,
+      "message": "Anchor '#126-control-plane-route-adapted-response-tools' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "sample_line": 17,
+      "message": "Anchor '#127-two-stage-service-layer-post-processing-formatter' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 18,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#129-phased-architecture-strategy-and-stategraph-migration",
+      "sample_line": 19,
+      "message": "Anchor '#129-phased-architecture-strategy-and-stategraph-migration' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ac-10-structured-output-acceptance-criteria",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ac-10-structured-output-acceptance-criteria",
+      "sample_line": 20,
+      "message": "Anchor '#ac-10-structured-output-acceptance-criteria' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#err-14-structured-extraction-failure-degradation",
+      "sample_line": 22,
+      "message": "Anchor '#err-14-structured-extraction-failure-degradation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#ir-114-structured-output-transport-edge-serialization",
+      "sample_line": 21,
+      "message": "Anchor '#ir-114-structured-output-transport-edge-serialization' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/tasks.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/tasks.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#125-structured-output-generation",
+      "sample_line": 51,
+      "message": "Anchor '#125-structured-output-generation' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/tasks.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/tasks.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#127-two-stage-service-layer-post-processing-formatter",
+      "sample_line": 67,
+      "message": "Anchor '#127-two-stage-service-layer-post-processing-formatter' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/003-agent-structured-outputs/tasks.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "checker": "docs_anchors",
+      "file": "specs/003-agent-structured-outputs/tasks.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#128-stm-checkpointer-state-hygiene-and-payload-exclusion",
+      "sample_line": 83,
+      "message": "Anchor '#128-stm-checkpointer-state-hygiene-and-payload-exclusion' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/005-m000-b-frontend-foundation-shell-qa/spec.md|broken_doc_anchor|docs/domains/frontend/ARCHITECTURE.md#41-shell-zones-ia-26-design_lockmd",
+      "checker": "docs_anchors",
+      "file": "specs/005-m000-b-frontend-foundation-shell-qa/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/frontend/ARCHITECTURE.md#41-shell-zones-ia-26-design_lockmd",
+      "sample_line": 81,
+      "message": "Anchor '#41-shell-zones-ia-26-design_lockmd' not found in 'docs/domains/frontend/ARCHITECTURE.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/005-m000-b-frontend-foundation-shell-qa/spec.md|broken_doc_anchor|docs/domains/frontend/TECHNICAL_DESIGN.md#63-sse-client-target-g1-g6",
+      "checker": "docs_anchors",
+      "file": "specs/005-m000-b-frontend-foundation-shell-qa/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/frontend/TECHNICAL_DESIGN.md#63-sse-client-target-g1-g6",
+      "sample_line": 105,
+      "message": "Anchor '#63-sse-client-target-g1-g6' not found in 'docs/domains/frontend/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/005-m000-b-frontend-foundation-shell-qa/spec.md|broken_doc_anchor|docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md#32-w1-empty-adaptive-workspace-shell",
+      "checker": "docs_anchors",
+      "file": "specs/005-m000-b-frontend-foundation-shell-qa/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md#32-w1-empty-adaptive-workspace-shell",
+      "sample_line": 29,
+      "message": "Anchor '#32-w1-empty-adaptive-workspace-shell' not found in 'docs/system/USER_JOURNEYS_WITH_WIREFRAMES.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/agent-session-with-stm-wiring/plan.md|missing_doc_target|docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "checker": "docs_anchors",
+      "file": "specs/agent-session-with-stm-wiring/plan.md",
+      "rule": "missing_doc_target",
+      "key": "docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md",
+      "sample_line": 22,
+      "message": "Broken link target 'docs/High-level Design/AGENTIC_APP_WITH_STM_INTEGRATION_ROADMAP.md' does not exist."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/pitches/M-002-A-vietnam-symbol-directory-and-attachment.md|broken_doc_anchor|docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md#42-building-block-view",
+      "checker": "docs_anchors",
+      "file": "specs/pitches/M-002-A-vietnam-symbol-directory-and-attachment.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md#42-building-block-view",
+      "sample_line": 13,
+      "message": "Anchor '#42-building-block-view' not found in 'docs/architecture/SYSTEM_OVERVIEW_AND_BOUNDARIES.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-implementation-m2b.1/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#32-tool-system-realization-and-target-gateway-flow",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-implementation-m2b.1/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#32-tool-system-realization-and-target-gateway-flow",
+      "sample_line": 50,
+      "message": "Anchor '#32-tool-system-realization-and-target-gateway-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/plan.md|broken_doc_anchor|docs/domains/agent/ARCHITECTURE_DESIGN.md#53-tool-system-context-boundaries",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/ARCHITECTURE_DESIGN.md#53-tool-system-context-boundaries",
+      "sample_line": 45,
+      "message": "Anchor '#53-tool-system-context-boundaries' not found in 'docs/domains/agent/ARCHITECTURE_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 46,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 46,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#325-tool-system-persistence-and-data-model-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#325-tool-system-persistence-and-data-model-realization",
+      "sample_line": 46,
+      "message": "Anchor '#325-tool-system-persistence-and-data-model-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/spec.md|broken_doc_anchor|docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md#immediate-delivery-slice",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md#immediate-delivery-slice",
+      "sample_line": 27,
+      "message": "Anchor '#immediate-delivery-slice' not found in 'docs/domains/agent/PHASE_2_AGENT_ENHANCEMENT_ROADMAP.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 29,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 29,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.2/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#325-tool-system-persistence-and-data-model-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.2/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#325-tool-system-persistence-and-data-model-realization",
+      "sample_line": 29,
+      "message": "Anchor '#325-tool-system-persistence-and-data-model-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 46,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/plan.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/plan.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 46,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#fr-28-tradingview-visualization-tooling",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#fr-28-tradingview-visualization-tooling",
+      "sample_line": 18,
+      "message": "Anchor '#fr-28-tradingview-visualization-tooling' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/spec.md|broken_doc_anchor|docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#fr-41-core-semantic-routing",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md#fr-41-core-semantic-routing",
+      "sample_line": 19,
+      "message": "Anchor '#fr-41-core-semantic-routing' not found in 'docs/domains/agent/SOFTWARE_REQUIREMENTS_SPECIFICATION.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#322-target-phase-2b-runtime-flow",
+      "sample_line": 29,
+      "message": "Anchor '#322-target-phase-2b-runtime-flow' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "docs_anchors|specs/tool-system-m2b.3/spec.md|broken_doc_anchor|docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "checker": "docs_anchors",
+      "file": "specs/tool-system-m2b.3/spec.md",
+      "rule": "broken_doc_anchor",
+      "key": "docs/domains/agent/TECHNICAL_DESIGN.md#324-target-tool-contract-and-failure-realization",
+      "sample_line": 29,
+      "message": "Anchor '#324-target-tool-contract-and-failure-realization' not found in 'docs/domains/agent/TECHNICAL_DESIGN.md'."
+    },
+    {
+      "fingerprint": "mermaid_lint|docs/domains/frontend/ARCHITECTURE.md|sequence_semicolon|C-->>G: render outcome; invalidate Thesis / Position queries",
+      "checker": "mermaid_lint",
+      "file": "docs/domains/frontend/ARCHITECTURE.md",
+      "rule": "sequence_semicolon",
+      "key": "C-->>G: render outcome; invalidate Thesis / Position queries",
+      "sample_line": 330,
+      "message": "Literal ';' inside Mermaid sequenceDiagram breaks the parser (GOTCHA-001). Use ',' or '—'."
+    },
+    {
+      "fingerprint": "mermaid_lint|docs/research/AUTH0_BFF_VS_SPA_PKCE_RESEARCH.md|sequence_semicolon|Note over F: verify signature (SECRET_KEY, then fallbacks)<br/>check abs_exp; g.",
+      "checker": "mermaid_lint",
+      "file": "docs/research/AUTH0_BFF_VS_SPA_PKCE_RESEARCH.md",
+      "rule": "sequence_semicolon",
+      "key": "Note over F: verify signature (SECRET_KEY, then fallbacks)<br/>check abs_exp; g.",
+      "sample_line": 227,
+      "message": "Literal ';' inside Mermaid sequenceDiagram breaks the parser (GOTCHA-001). Use ',' or '—'."
+    },
+    {
+      "fingerprint": "spec_frontmatter|specs/001-stm-domain-service-refactor|missing_spec_md|001-stm-domain-service-refactor",
+      "checker": "spec_frontmatter",
+      "file": "specs/001-stm-domain-service-refactor",
+      "rule": "missing_spec_md",
+      "key": "001-stm-domain-service-refactor",
+      "sample_line": 1,
+      "message": "Feature directory 'specs/001-stm-domain-service-refactor' has no spec.md."
+    },
+    {
+      "fingerprint": "spec_frontmatter|specs/spec-driven-development-pilot|missing_spec_md|spec-driven-development-pilot",
+      "checker": "spec_frontmatter",
+      "file": "specs/spec-driven-development-pilot",
+      "rule": "missing_spec_md",
+      "key": "spec-driven-development-pilot",
+      "sample_line": 1,
+      "message": "Feature directory 'specs/spec-driven-development-pilot' has no spec.md."
+    }
+  ]
+}

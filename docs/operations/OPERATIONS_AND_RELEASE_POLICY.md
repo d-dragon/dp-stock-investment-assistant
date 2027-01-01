@@ -1,6 +1,6 @@
 # Operations and Release Policy
 
-> **Status**: Skeleton — to be drafted per [documentation methodology](../study-hub/project-documentation-and-specification-methodology.md) Section 12.4, Phase 3.
+> **Status**: Skeleton — to be drafted per [Documentation & Specification Methodology](../system/DOCUMENTATION_AND_SPECIFICATION_METHODOLOGY.md#61-arc42-upward-promotion-rules) (§2.2, §6.1).
 > **Standards Stance**: Aligned for policy; Practice-Based for runbooks
 
 ## Purpose

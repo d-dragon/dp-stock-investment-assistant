@@ -1,3 +1,8 @@
+> [!NOTE]
+> **DERIVED & NON-AUTHORITATIVE 4+1 VIEW (speckit-arch-reverse).**
+> Authoritative architecture lives in docs/architecture/ and docs/domains/*/ARCHITECTURE*.md.
+> Do not edit by hand; regenerate only via speckit-arch-reverse.
+
 # Architecture Synthesis: DP Stock Investment Assistant
 
 **Input Views**:

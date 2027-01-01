@@ -1,0 +1,37 @@
+schema_version: "1.0"
+
+extension:
+  id: "dp-sdd"
+  name: "DP Stock SDD Pitch Delivery"
+  version: "1.0.0"
+  description: "End-to-end Pitch + Slice to Completed Spec Kit orchestrator with deterministic intake, scope guardrails, bounded retries, and cross-vendor verification handoff."
+  author: "dp-stock-investment-assistant"
+  repository: "https://github.com/d-dragon/dp-stock-investment-assistant"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.5.0"
+  commands:
+    - "speckit.specify"
+    - "speckit.clarify"
+    - "speckit.plan"
+    - "speckit.tasks"
+    - "speckit.analyze"
+    - "speckit.implement"
+    - "speckit.verify.run"
+
+provides:
+  commands:
+    - name: "speckit.dp-sdd.deliver"
+      file: "commands/deliver.md"
+      description: "Deliver a Pitch + Slice(s) end-to-end from intake through Verified & Synced using shared deterministic intake, state, scope-isolation, and cross-vendor gates."
+    - name: "speckit.dp-sdd.resume"
+      file: "commands/resume.md"
+      description: "Resume an active or paused Pitch + Slice delivery from specs/<feature>/delivery-state.json (including cross-vendor Verify handoffs)."
+
+tags:
+  - "orchestration"
+  - "pitch-delivery"
+  - "sdd"
+  - "governance"
+  - "cross-vendor"
