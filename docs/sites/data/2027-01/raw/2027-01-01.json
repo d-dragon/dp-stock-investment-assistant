@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T08:35:00+07:00",
+  "briefKind": "eod_prev+overnight+preopen",
+  "market": {
+    "vnindex_prior": {
+      "date": "2026-12-31",
+      "last": 1579.95,
+      "change": 5.49,
+      "changePct": 0.35,
+      "volume": 652600000,
+      "valueVndBn": 11600.7,
+      "note": "Locked multiple sources (Tin nhanh CK, Tuổi Trẻ, StockBiz, Congluan). Phiên cuối năm 2026."
+    },
+    "vn30_prior": {
+      "last": 1675.51,
+      "change": 5.47,
+      "changePct": 0.33,
+      "source": "Tuổi Trẻ / multiple"
+    },
+    "foreign_hose": {
+      "netVndBn": 315.5,
+      "note": "Mua ròng phiên thứ 4 liên tiếp ~315-318 tỷ HoSE. VCB~81, ACB~73, SSI~66, MSB~55, SHB~42, TCB~39. Bán: HDB~78-86, VJC~33."
+    },
+    "proprietary": {
+      "note": "Chưa khóa print tự doanh cho 31/12. Phiên trước (30/12) ~+867 tỷ chủ yếu thỏa thuận."
+    },
+    "us": {
+      "spx": {"last": 7265.61, "changePct": -0.90, "note": "Close 31/12, phiên thứ 4 giảm"},
+      "dji": {"last": 49520.78, "changePct": -0.88},
+      "nasdaq_comp": {"last": 24493.17, "changePct": -0.96}
+    },
+    "asia": {
+      "nky_last": 61060,
+      "hsi": {"last": 22773.48, "changePct": 0.22, "note": "Close 31/12"},
+      "note": "Nikkei/Kospi đóng cửa New Year Eve"
+    },
+    "dxy": 107.45,
+    "wti": 80.87,
+    "btc_approx": 49350
+  },
+  "news_events": [
+    "VN-Index khép năm 2026 tại 1.579,95 (+5,49 / +0,35%), giảm ~11,46% cả năm từ ~1.784,49.",
+    "Ngoại mua ròng ~315-318 tỷ HoSE, tập trung ngân hàng (VCB, ACB, MSB, SHB, TCB) và SSI.",
+    "US SPX -0,90% về 7.265,61, dầu tăng mạnh trên tin Iran, DXY ~107,45.",
+    "Thị trường VN và US nghỉ 1/1/2027. Phiên tiếp theo VN 4/1/2027."
+  ],
+  "sentiment": {
+    "note": "Community thin quanh kỳ nghỉ. Không có print FireAnt/F247/newF319 đặc biệt."
+  },
+  "gaps": [
+    "Tự doanh 31/12 chưa khóa được print chính thức.",
+    "Một số nguồn volume/value chênh nhẹ (~11.600 tỷ vs khớp lệnh).",
+    "BTC sources dao động 49k-51k."
+  ]
+}
