@@ -23,6 +23,7 @@
 ## Changelog
 
 | Date | Version | Change |
+| 2027-01-02 | 2.6.1 | Run 2027-01-02: Saturday weekend preopen; VN prior 1.579,95 locked StockBiz/multiple; foreign ~+316 HoSE (VCB~81, ACB~73); proprietary not locked; US SPX -0.90% DJI -0.88%; Asia closed holiday; DXY ~107.45 WTI ~80.87; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2027-01-01 | 2.6.1 | Run 2027-01-01: Friday holiday preopen; VN prior locked multiple; foreign HoSE locked; proprietary not locked; US overnight risk-off oil/Iran; Asia thin; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-31 | 2.6.1 | Run 2026-12-31: Thursday preopen; VN prior 1.574,46 locked StockBiz/multiple; foreign ~+237 HoSE (TCB~106.5); proprietary ~+867 (put-through); US SPX -0.84% Nasdaq Comp -0.83%; Asia Nikkei soft Kospi -1.16% chip; DXY ~106.9; community thin; day/n/raw/a/week/catalog pushed via git. |
 | 2026-12-30 | 2.6.1 | Run 2026-12-30: Wednesday preopen; VN prior 1.571,66 locked Vietstock/multiple; foreign ~+557 HoSE (TCB~112, VCB~104, VIC~-324); proprietary ~-37 StockBiz (AMY put-through); US SPX -0.34% Nasdaq Comp -0.61%; Asia Nikkei soft Kospi -1.5% chip; DXY ~106.6; community thin; day/n/raw/a/week/catalog pushed via git. |

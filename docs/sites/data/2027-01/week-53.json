@@ -8,7 +8,7 @@
     "start": "2026-12-28",
     "end": "2027-01-03"
   },
-  "updatedAt": "2027-01-01T08:35:00+07:00",
+  "updatedAt": "2027-01-02T08:35:00+07:00",
   "storage": "day-shards",
   "days": [
     {
@@ -16,6 +16,13 @@
       "dayPath": "2027-01/d/2027-01-01.json",
       "newsPath": "2027-01/n/2027-01-01.json",
       "analysisPath": "2027-01/a/2027-01-01.md",
+      "status": "preopen"
+    },
+    {
+      "date": "2027-01-02",
+      "dayPath": "2027-01/d/2027-01-02.json",
+      "newsPath": "2027-01/n/2027-01-02.json",
+      "analysisPath": "2027-01/a/2027-01-02.md",
       "status": "preopen"
     }
   ]

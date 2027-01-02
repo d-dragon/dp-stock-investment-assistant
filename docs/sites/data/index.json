@@ -1,8 +1,20 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2027-01-01T08:35:00+07:00",
+  "updatedAt": "2027-01-02T08:35:00+07:00",
   "layout": "monthly-weekly",
   "reports": [
+    {
+      "id": "daily-brief-2027-01-02",
+      "date": "2027-01-02",
+      "title": "Nhật ký 02/01 — Prior 1.579,95 +5,49, ngoại ~+316 tỷ HoSE (VCB~81, ACB~73), US SPX -0,90%, nghỉ cuối tuần",
+      "status": "preopen",
+      "weekId": "2026-W53",
+      "weekPath": "2027-01/week-53.json",
+      "dayPath": "2027-01/d/2027-01-02.json",
+      "newsPath": "2027-01/n/2027-01-02.json",
+      "analysisPath": "2027-01/a/2027-01-02.md",
+      "path": "index.html#/2027-01-02"
+    },
     {
       "id": "daily-brief-2027-01-01",
       "date": "2027-01-01",

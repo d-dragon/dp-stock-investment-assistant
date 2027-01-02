@@ -1,0 +1,22 @@
+{
+  "market": {
+    "vnindex_prior": 1579.95,
+    "change": 5.49,
+    "foreign_net_hose": 316,
+    "liquidity_value": 11600,
+    "note": "Locked multiple sources 31/12"
+  },
+  "news_events": [
+    "US risk-off oil/Iran",
+    "Asia holiday closed",
+    "VN reopen 4/1"
+  ],
+  "sentiment": {
+    "community": "thin",
+    "sources": ["src-fireant", "src-newf319"]
+  },
+  "gaps": [
+    "proprietary net not locked for 31/12",
+    "no live Asia/US overnight on 1-2/1"
+  ]
+}
